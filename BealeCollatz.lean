@@ -7,3 +7,6 @@ import BealeCollatz.OrbitFejerCancel
 import BealeCollatz.UnconditionalClosure
 import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.PuristAudit
+import BealeCollatz.Block19ScalingBridge
+
+import BealeCollatz.ConcreteFejerGhostBridge
