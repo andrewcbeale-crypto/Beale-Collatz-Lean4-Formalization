@@ -10,3 +10,5 @@ import BealeCollatz.PuristAudit
 import BealeCollatz.Block19ScalingBridge
 
 import BealeCollatz.ConcreteFejerGhostBridge
+
+import BealeCollatz.ConcreteWitnessConstruction
