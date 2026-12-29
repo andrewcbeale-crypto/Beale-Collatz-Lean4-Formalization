@@ -28,3 +28,9 @@ import BealeCollatz.FejerSpectralSplit
 import BealeCollatz.MonotoneStreakBound
 
 import BealeCollatz.LoneWolfMeasureBound
+
+import BealeCollatz.FejerShellInstantiation
+
+import BealeCollatz.DiagonalShellClosure
+
+import BealeCollatz.WeylCarryGeometricBound

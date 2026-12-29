@@ -28,3 +28,10 @@ import BealeCollatz.MonotoneStreakBound
 
 import BealeCollatz.LoneWolfMeasureBound
 #print axioms BealeCollatz.LoneWolfMeasureBound.loneWolf_45step_measure_lt_slack
+
+import BealeCollatz.FejerShellInstantiation
+import BealeCollatz.DiagonalShellClosure
+import BealeCollatz.WeylCarryGeometricBound
+#print axioms BealeCollatz.FejerShellInstantiation.fejer_shell_instantiation_closure
+#print axioms BealeCollatz.DiagonalShellClosure.diagonal_shell_bound_of_partition
+#print axioms BealeCollatz.WeylCarryGeometricBound.weyl_cross_envelope_of_sin_floor
