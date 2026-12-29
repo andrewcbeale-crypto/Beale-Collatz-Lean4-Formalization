@@ -38,3 +38,6 @@ import BealeCollatz.WeylCarryGeometricBound
 
 import BealeCollatz.FejerRationalPolynomial
 #print axioms BealeCollatz.FejerRationalPolynomial.fejer_rational_polynomial_shell_closure
+
+import BealeCollatz.FejerShellClosure
+#print axioms BealeCollatz.FejerShellClosure.beale_collatz_item8_instantiated_closure

@@ -36,3 +36,5 @@ import BealeCollatz.DiagonalShellClosure
 import BealeCollatz.WeylCarryGeometricBound
 
 import BealeCollatz.FejerRationalPolynomial
+
+import BealeCollatz.FejerShellClosure
