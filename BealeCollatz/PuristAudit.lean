@@ -25,3 +25,6 @@ import BealeCollatz.MonotoneStreakBound
 #print axioms BealeCollatz.FejerSpectralSplit.fejer_shell_h_err_bound_of_spectral_bands
 #print axioms BealeCollatz.FejerShellBridge.fejer_shell_bridge_unconditional
 #print axioms BealeCollatz.MonotoneStreakBound.dyadicShell_climb_streak_ceiling
+
+import BealeCollatz.LoneWolfMeasureBound
+#print axioms BealeCollatz.LoneWolfMeasureBound.loneWolf_45step_measure_lt_slack
