@@ -41,3 +41,6 @@ import BealeCollatz.FejerRationalPolynomial
 
 import BealeCollatz.FejerShellClosure
 #print axioms BealeCollatz.FejerShellClosure.beale_collatz_item8_instantiated_closure
+
+import BealeCollatz.WaveShellClosure
+#print axioms BealeCollatz.WaveShellClosure.beale_collatz_step9a_wave_unified_closure
