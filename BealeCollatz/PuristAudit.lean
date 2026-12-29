@@ -50,3 +50,6 @@ import BealeCollatz.ZeroBaseFloorClosure
 
 import BealeCollatz.RatCosTaylorError
 #print axioms BealeCollatz.RatCosTaylorError.fejer200_taylor_fits_in_margin_quota
+
+import BealeCollatz.FejerRatPolyApprox
+#print axioms BealeCollatz.FejerRatPolyApprox.fejer200_real_sub_rat_poly_lt_margin
