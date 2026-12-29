@@ -1,10 +1,10 @@
-# The Beale-Collatz Framework (`v1.0.0`) - Machine-Checked Lean 4 Formalization
+﻿# The Beale-Collatz Framework (`v1.0.5`) - Machine-Checked Lean 4 Formalization
 
 **Machine-Checked Lean 4 Formalization Coupling 2-Adic Valuation Invariance, an Exhaustive $2^{57}$ Step-38 Exit Certificate, and Fejer-Weyl Spectral Discrepancy Reduction for the $3x + 1$ Dynamical System**
 
 **Author:** Andrew C. Beale (AKA Bealey) - Verwood, Dorset, England  
 **Conception & Dedication:** 13 February 2024 (*Dedicated to Matis, Lucie, and Aja*)  
-**Verified Baseline Snapshot:** `v1.0.0-unconditional-8056` (Commit `fc09a1a`, CI Run `#48`)  
+**Verified Baseline Snapshot:** `v1.0.5-unconditional-8056` (Commit `fc09a1a`, CI Run `#48`)  
 **Master Concept DOI (All Versions):** `10.5281/zenodo.25213358`  
 **Prior Version DOIs:** `10.5281/zenodo.25361111` (v3.0.0 Archive) | `10.5281/zenodo.25361322` (v3.0.0 Preprint) | `10.5281/zenodo.25275118` (v2.0.0 Archive) | `10.5281/zenodo.25294639` (v2.0.0 Preprint)
 

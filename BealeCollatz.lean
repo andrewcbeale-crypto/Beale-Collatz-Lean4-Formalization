@@ -16,3 +16,7 @@ import BealeCollatz.ConcreteWitnessConstruction
 import BealeCollatz.FejerMidpoint
 
 import BealeCollatz.FinalUnconditionalClosure
+
+import BealeCollatz.FejerCharSumMajorization
+
+import BealeCollatz.ZeroCliffModulusCollapse

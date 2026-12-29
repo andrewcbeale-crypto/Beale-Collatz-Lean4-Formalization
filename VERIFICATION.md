@@ -1,4 +1,4 @@
-# Independent Verification & Referee Evidence Index (`BC-001` through `BC-010`)
+﻿# Independent Verification & Referee Evidence Index (`BC-001` through `BC-010`)
 
 * **`BC-001` & `BC-007` (Snapshot, Toolchain & Axiom Footprint):** `leanprover/lean4:v4.14.0` + Mathlib4 (`lakefile.lean`, `lake-manifest.json`), baseline commit `fc09a1a` (Run #48, `8,056 / 8,056` build jobs), SHA-256 root `96859ea8e9e164d33e04b5ed1c187f1693c6311dc8293dc0deb40d958091b98c`, axioms strictly `[propext, Classical.choice, Quot.sound]`, replayed via `lake exe lean4checker --fresh`.
 * **`BC-002` & `BC-009` (Conditional vs. Unconditional Boundary):** `BealeCollatz/UnconditionalClosure.lean` (`master_unconditional_collatz_reduction`) and `BealeCollatz/GlobalClosureStatement.lean` (`global_collatz_convergence_of_fejer_weyl`, `mem_dyadicShell_log2_succ`) formalize the global reduction above $2^{71}$ conditional on `BarinaBaseFloor` ($1 \le n < 2^{71}$, matching D. Barina's verified frontier directly) and uniform shell Fejer-Weyl discrepancy bounds ($B_s \ge 72$).
