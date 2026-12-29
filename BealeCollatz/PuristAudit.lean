@@ -35,3 +35,6 @@ import BealeCollatz.WeylCarryGeometricBound
 #print axioms BealeCollatz.FejerShellInstantiation.fejer_shell_instantiation_closure
 #print axioms BealeCollatz.DiagonalShellClosure.diagonal_shell_bound_of_partition
 #print axioms BealeCollatz.WeylCarryGeometricBound.weyl_cross_envelope_of_sin_floor
+
+import BealeCollatz.FejerRationalPolynomial
+#print axioms BealeCollatz.FejerRationalPolynomial.fejer_rational_polynomial_shell_closure
