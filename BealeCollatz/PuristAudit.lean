@@ -7,7 +7,9 @@ import BealeCollatz.ConcreteWitnessConstruction
 import BealeCollatz.FinalUnconditionalClosure
 import BealeCollatz.FejerCharSumMajorization
 import BealeCollatz.ZeroCliffModulusCollapse
-
+import BealeCollatz.ConcreteShellWeight
+import BealeCollatz.FejerSpectralSplit
+import BealeCollatz.MonotoneStreakBound
 #print axioms BealeFramework_v4_1_3.hypothesis_4_4_of_high_motif_bound
 #print axioms BealeCollatz.theorem_138a_unconditional_step38_eight_class_exit
 #print axioms BealeCollatz.master_unconditional_collatz_reduction_72
@@ -17,3 +19,6 @@ import BealeCollatz.ZeroCliffModulusCollapse
 #print axioms BealeCollatz.FinalUnconditionalClosure.beale_collatz_step3_unconditional_closure
 #print axioms BealeFramework.v4_1_2.proposition_4_3_charSum_majorization
 #print axioms BealeCollatz.ZeroCliffModulusCollapse.theorem_110a_inductive_wiggle_room_pullback
+#print axioms BealeCollatz.ConcreteShellWeight.one_le_concreteShellWeight_of_oddGhostSurvives
+#print axioms BealeCollatz.FejerSpectralSplit.fejerKernel_eq_double_cos_sum
+#print axioms BealeCollatz.MonotoneStreakBound.dyadicShell_climb_streak_ceiling

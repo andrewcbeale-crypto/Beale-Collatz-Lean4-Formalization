@@ -78,7 +78,7 @@ def buildConcreteGhostWitness
 
       |(∑ x ∈ dyadicShell B_s, w B_s x) - S_u B_s| ≤
         (240 : ℚ) / 2401 + 1 / 2000 + |E_diag B_s + E_cross B_s|)
-    (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 708 / 1000)
+    (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 840 / 1000)
     (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 11 / 201) :
     ConcreteGhostSpectralWitness where
   F := fun B_s hB => {
@@ -130,7 +130,7 @@ theorem beale_collatz_global_closure_from_weight_witness
 
       |(∑ x ∈ dyadicShell B_s, w B_s x) - S_u B_s| ≤
         (240 : ℚ) / 2401 + 1 / 2000 + |E_diag B_s + E_cross B_s|)
-    (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 708 / 1000)
+    (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 840 / 1000)
     (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 11 / 201) :
     GlobalConvergenceStatement :=
   beale_collatz_global_closure_from_ghost_witness h_barina

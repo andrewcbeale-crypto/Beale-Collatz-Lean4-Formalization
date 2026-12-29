@@ -20,3 +20,9 @@ import BealeCollatz.FinalUnconditionalClosure
 import BealeCollatz.FejerCharSumMajorization
 
 import BealeCollatz.ZeroCliffModulusCollapse
+
+import BealeCollatz.ConcreteShellWeight
+
+import BealeCollatz.FejerSpectralSplit
+
+import BealeCollatz.MonotoneStreakBound
