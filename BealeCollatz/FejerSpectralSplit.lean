@@ -70,4 +70,22 @@ theorem fejer_four_band_exact_partition {α : Type*}
     _ = (∑ p ∈ A, f_zero p) + (∑ p ∈ A, f_low p) +
         (∑ p ∈ A, f_high p) + (∑ p ∈ A, f_trunc p) := by simp only [Finset.sum_add_distrib]
 
+theorem fejerKernel_diag_offdiag_split (H : ℕ) (hH : 1 ≤ H) (θ : ℝ) :
+    fejerKernel H θ = 1 + ((1 : ℝ) / (H : ℝ)) * ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n), Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
+  rw [fejerKernel_eq_double_cos_sum]
+  have h_split : ∑ m ∈ Finset.range H, ∑ n ∈ Finset.range H, Real.cos (((m : ℝ) - (n : ℝ)) * θ) =
+      (∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m = n), Real.cos (((m : ℝ) - (n : ℝ)) * θ)) +
+      (∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n), Real.cos (((m : ℝ) - (n : ℝ)) * θ)) := by
+    rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun m _ => (Finset.sum_filter_add_sum_filter_not (Finset.range H) (fun n => m = n) _).symm
+  have h_diag : (∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m = n), Real.cos (((m : ℝ) - (n : ℝ)) * θ)) = (H : ℝ) := by
+    have h_inner : ∀ m ∈ Finset.range H, (∑ n ∈ (Finset.range H).filter (fun n => m = n), Real.cos (((m : ℝ) - (n : ℝ)) * θ)) = 1 := by
+      intro m hm; have h_eq : (Finset.range H).filter (fun n => m = n) = {m} := by ext n; simp only [Finset.mem_filter, Finset.mem_singleton]; exact ⟨fun h => h.2.symm, fun h => by subst h; exact ⟨hm, rfl⟩⟩
+      rw [h_eq, Finset.sum_singleton]; simp
+    rw [Finset.sum_congr rfl h_inner, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+  rw [h_split, h_diag, mul_add]; have hH_ne : (H : ℝ) ≠ 0 := by positivity; congr 1; field_simp [hH_ne]
+theorem fejer_shell_h_err_bound_of_spectral_bands (shellSum S_zero S_low S_margin E_diag E_cross : ℚ)
+    (h_nonneg : 0 ≤ shellSum) (h_zero_lo : 0 ≤ S_zero) (h_zero_hi : S_zero ≤ (286 : ℚ) / 10 ^ 13)
+    (h_upper : shellSum ≤ S_zero + S_low + S_margin + |E_diag + E_cross|) (h_low : S_low ≤ (240 : ℚ) / 2401) (h_margin : S_margin ≤ (1 : ℚ) / 2000) :
+    |shellSum - (286 : ℚ) / 10 ^ 13| ≤ (240 : ℚ) / 2401 + 1 / 2000 + |E_diag + E_cross| := by
+  rw [abs_le]; have h_abs_nonneg : 0 ≤ |E_diag + E_cross| := abs_nonneg _; constructor <;> linarith
 end BealeCollatz.FejerSpectralSplit

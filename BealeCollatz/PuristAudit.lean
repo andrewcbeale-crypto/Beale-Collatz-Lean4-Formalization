@@ -9,6 +9,7 @@ import BealeCollatz.FejerCharSumMajorization
 import BealeCollatz.ZeroCliffModulusCollapse
 import BealeCollatz.ConcreteShellWeight
 import BealeCollatz.FejerSpectralSplit
+import BealeCollatz.FejerShellBridge
 import BealeCollatz.MonotoneStreakBound
 #print axioms BealeFramework_v4_1_3.hypothesis_4_4_of_high_motif_bound
 #print axioms BealeCollatz.theorem_138a_unconditional_step38_eight_class_exit
@@ -20,5 +21,7 @@ import BealeCollatz.MonotoneStreakBound
 #print axioms BealeFramework.v4_1_2.proposition_4_3_charSum_majorization
 #print axioms BealeCollatz.ZeroCliffModulusCollapse.theorem_110a_inductive_wiggle_room_pullback
 #print axioms BealeCollatz.ConcreteShellWeight.one_le_concreteShellWeight_of_oddGhostSurvives
-#print axioms BealeCollatz.FejerSpectralSplit.fejerKernel_eq_double_cos_sum
+#print axioms BealeCollatz.FejerSpectralSplit.fejerKernel_diag_offdiag_split
+#print axioms BealeCollatz.FejerSpectralSplit.fejer_shell_h_err_bound_of_spectral_bands
+#print axioms BealeCollatz.FejerShellBridge.fejer_shell_bridge_unconditional
 #print axioms BealeCollatz.MonotoneStreakBound.dyadicShell_climb_streak_ceiling
