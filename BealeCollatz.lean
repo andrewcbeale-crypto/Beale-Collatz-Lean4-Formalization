@@ -42,3 +42,5 @@ import BealeCollatz.FejerShellClosure
 import BealeCollatz.WaveShellClosure
 
 import BealeCollatz.ZeroBaseFloorClosure
+
+import BealeCollatz.RatCosTaylorError

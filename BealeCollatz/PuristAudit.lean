@@ -47,3 +47,6 @@ import BealeCollatz.WaveShellClosure
 
 import BealeCollatz.ZeroBaseFloorClosure
 #print axioms BealeCollatz.ZeroBaseFloorClosure.beale_collatz_zero_base_floor_closure
+
+import BealeCollatz.RatCosTaylorError
+#print axioms BealeCollatz.RatCosTaylorError.fejer200_taylor_fits_in_margin_quota
