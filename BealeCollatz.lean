@@ -40,3 +40,5 @@ import BealeCollatz.FejerRationalPolynomial
 import BealeCollatz.FejerShellClosure
 
 import BealeCollatz.WaveShellClosure
+
+import BealeCollatz.ZeroBaseFloorClosure

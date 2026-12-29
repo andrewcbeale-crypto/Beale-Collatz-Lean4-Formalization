@@ -44,3 +44,6 @@ import BealeCollatz.FejerShellClosure
 
 import BealeCollatz.WaveShellClosure
 #print axioms BealeCollatz.WaveShellClosure.beale_collatz_step9a_wave_unified_closure
+
+import BealeCollatz.ZeroBaseFloorClosure
+#print axioms BealeCollatz.ZeroBaseFloorClosure.beale_collatz_zero_base_floor_closure
