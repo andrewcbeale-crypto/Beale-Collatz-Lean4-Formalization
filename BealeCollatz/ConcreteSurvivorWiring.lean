@@ -6,15 +6,9 @@ open BealeCollatz BealeCollatz.TrustedCore
 
 lemma collatzIter_add : ∀ (a b x : ℕ),
     collatzIter (a + b) x = collatzIter a (collatzIter b x)
-  | a, 0, x => by simp [collatzIter]
+  | a, 0, x => rfl
   | a, b + 1, x => by
     rw [← Nat.add_assoc, collatzIter, collatzIter, collatzIter_add a b (collatz x)]
-
-lemma collatzIter_succ_outer (k x : ℕ) :
-    collatzIter (k + 1) x = collatz (collatzIter k x) := by
-  have h1 : k + 1 = 1 + k := by ring
-  rw [h1, collatzIter_add 1 k x]
-  simp [collatzIter]
 
 theorem syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     syracuseOdd x = collatzIter (1 + nu2 (3 * x + 1)) x := by
@@ -41,21 +35,24 @@ theorem syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
   have hdvd_nu : 2 ^ nu2 (3 * x + 1) ∣ 3 * x + 1 := ⟨syracuseOdd x, by linarith⟩
   have hadd : 1 + nu2 (3 * x + 1) = nu2 (3 * x + 1) + 1 := by ring
   rw [hadd, collatzIter_add (nu2 (3 * x + 1)) 1 x, hstep1, hdiv _ _ hdvd_nu]
-  exact Nat.div_eq_of_eq_mul_left (by positivity) hspec.symm
+  exact Nat.div_eq_of_eq_mul_right (by positivity) hspec.symm
 
 lemma odd_syracuseIter (n : ℕ) (hx : Odd n) : ∀ k : ℕ, Odd (syracuseIter k n)
   | 0 => hx
   | k + 1 => odd_syracuseIter (syracuseOdd n) (syracuseOdd_spec n hx).1 k
 
-lemma syracuseIter_succ_outer : ∀ (m n : ℕ),
+lemma syracuseIter_succ_outer : ∀ (m : ℕ) (n : ℕ),
     syracuseIter (m + 1) n = syracuseOdd (syracuseIter m n)
-  | 0, n => rfl
+  | 0, _ => rfl
   | m + 1, n => syracuseIter_succ_outer m (syracuseOdd n)
 
 theorem syracuseIter_eq_collatzIter (n S : ℕ) (hx : Odd n) :
     syracuseIter S n = collatzIter (S + cumNu2 n S) n := by
   induction S with
-  | zero => simp [syracuseIter, cumNu2]
+  | zero =>
+    have h0 : cumNu2 n 0 = 0 := rfl
+    rw [h0]
+    rfl
   | succ m ih =>
     have h_odd_m : Odd (syracuseIter m n) := odd_syracuseIter n hx m
     have h_step : syracuseIter (m + 1) n = syracuseOdd (syracuseIter m n) :=
