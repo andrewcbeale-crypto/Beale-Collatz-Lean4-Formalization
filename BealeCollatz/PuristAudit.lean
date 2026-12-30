@@ -98,3 +98,6 @@ import BealeCollatz.Step6Mod1024SurvivorElimination
 
 import BealeCollatz.MultiBlockLinearDrop
 #print axioms BealeCollatz.MultiBlockLinearDrop.not_ghostSurvives_block19_j1_to_j6
+
+import BealeCollatz.ZeroCliffShellBridge
+#print axioms BealeCollatz.ZeroCliffShellBridge.beale_collatz_zero_cliff_crt_shell_closure
