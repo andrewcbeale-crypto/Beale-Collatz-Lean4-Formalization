@@ -52,3 +52,5 @@ import BealeCollatz.RatCosAnalyticBound
 import BealeCollatz.FejerTentDischarge
 
 import BealeCollatz.WeylGeometricInstantiation
+
+import BealeCollatz.Diagonal44Instantiation

@@ -62,3 +62,6 @@ import BealeCollatz.FejerTentDischarge
 
 import BealeCollatz.WeylGeometricInstantiation
 #print axioms BealeCollatz.WeylGeometricInstantiation.beale_collatz_step9c_weyl_floor_instantiated_closure
+
+import BealeCollatz.Diagonal44Instantiation
+#print axioms BealeCollatz.Diagonal44Instantiation.beale_collatz_step10_diag44_instantiated_closure
