@@ -68,3 +68,5 @@ import BealeCollatz.FourBandFourierIdentity
 import BealeCollatz.ConcreteDiagonalWaveBounds
 
 import BealeCollatz.FinalSpectralClosureBridge
+
+import BealeCollatz.TwoAdicShellPeriodicity

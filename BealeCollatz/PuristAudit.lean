@@ -86,3 +86,6 @@ import BealeCollatz.ConcreteDiagonalWaveBounds
 
 import BealeCollatz.FinalSpectralClosureBridge
 #print axioms BealeCollatz.FinalSpectralClosureBridge.beale_collatz_phaseD_spectral_carry_closure
+
+import BealeCollatz.TwoAdicShellPeriodicity
+#print axioms BealeCollatz.TwoAdicShellPeriodicity.two_adic_zero_wave_global_reduction
