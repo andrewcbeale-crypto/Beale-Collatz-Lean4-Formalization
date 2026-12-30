@@ -1,79 +1,77 @@
-import BealeCollatz.ValuationInvariance
-import BealeCollatz.GlobalClosureStatement
-
-/-!
-# Key 2 Wiring: Concrete Ghost-Survivor Predicate & Trajectory Descent (`0 sorry`)
-
-Eliminates two structural parameters (`survives` and `h_not_survives_descends`) from
-`global_collatz_convergence_of_fejer_weyl` by instantiating:
-1. `ghostSurvives n`: `¬ ∃ S : ℕ, TrustedCore.syracuseIter S n < n` (the exact set of
-   non-descending trajectories in a dyadic shell).
-2. `not_ghostSurvives_descends`: proves unconditionally (`0 sorry`) that for every odd
-   `n ≥ 1` with `¬ ghostSurvives n`, there exists `1 ≤ m < n` and `j : ℕ` such that
-   `TrustedCore.collatzIter j n = m`.
--/
+import BealeCollatz.TrustedCore
+import BealeCollatz.ShellMeasureBridge
 
 namespace BealeCollatz.ConcreteSurvivorWiring
 
-open BealeCollatz.TrustedCore
+open BealeCollatz BealeCollatz.TrustedCore
 
-/-- A single odd Syracuse step `syracuseOdd x` equals `collatzIter (1 + nu2 (3*x + 1)) x`. -/
 private theorem beale_collatzIter_add (a b x : ℕ) :
     collatzIter (a + b) x = collatzIter a (collatzIter b x) := by
   induction a with
   | zero => simp [collatzIter]
   | succ a ih => simp [Nat.succ_add, collatzIter, ih]
-private theorem beale_collatzIter_succ (k x : ℕ) :
-    collatzIter (k + 1) x = collatzIter k (collatz x) := by
-  exact beale_collatzIter_add k 1 x
 
+private theorem beale_collatzStep_odd (x : ℕ) (hx : Odd x) :
+    collatzStep x = 3 * x + 1 := by
+  unfold collatzStep
+  have hmod : x % 2 ≠ 0 := by
+    rcases hx with ⟨m, rfl⟩
+    omega
+  exact if_neg hmod
+
+private theorem beale_collatzStep_even (x : ℕ) (he : Even x) :
+    collatzStep x = x / 2 := by
+  unfold collatzStep
+  have hmod : x % 2 = 0 := Nat.even_iff.mp he
+  exact if_pos hmod
+
+private theorem beale_collatzIter_div_two_pow (k m : ℕ) (hdvd : 2 ^ k ∣ m) :
+    collatzIter k m = m / 2 ^ k := by
+  induction k generalizing m with
+  | zero => simp [collatzIter]
+  | succ k ih =>
+    have hsplit : collatzIter (k + 1) m = collatzIter k (collatzIter 1 m) :=
+      beale_collatzIter_add k 1 m
+    have h2 : 2 ∣ m := dvd_trans (dvd_pow_self 2 (Nat.succ_ne_zero k)) hdvd
+    have heven : Even m := even_iff_two_dvd.mpr h2
+    have hstep1 : collatzIter 1 m = m / 2 := by
+      simpa [collatzIter] using beale_collatzStep_even m heven
+    have hsub : 2 ^ k ∣ m / 2 := by
+      rcases hdvd with ⟨q, rfl⟩
+      rw [pow_succ'] at *
+      have hmul : 2 * (2 ^ k * q) / 2 = 2 ^ k * q := Nat.mul_div_cancel_left _ (by norm_num)
+      rw [mul_assoc, hmul]
+      exact dvd_mul_right _ _
+    rw [hsplit, hstep1, ih (m / 2) hsub, Nat.div_div_eq_div_mul, ← pow_succ']
+
+/-- A single odd Syracuse step `syracuseOdd x` equals `collatzIter (1 + nu2 (3*x + 1)) x`. -/
 lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     syracuseOdd x = collatzIter (1 + nu2 (3 * x + 1)) x := by
-  have hodd_mod : x % 2 = 1 := Nat.odd_iff.mp hx
-  have hne : 3 * x + 1 ≠ 0 := by omega
-  have hspec := (syracuseOdd_spec x hx).2
-  -- First Collatz step on odd `x` produces `3 * x + 1`
+  have hspec : 2 ^ nu2 (3 * x + 1) * syracuseOdd x = 3 * x + 1 :=
+    syracuseOdd_spec x hx
+  have hdvd_nu : 2 ^ nu2 (3 * x + 1) ∣ 3 * x + 1 := ⟨syracuseOdd x, hspec⟩
   have hstep1 : collatzIter 1 x = 3 * x + 1 := by
-    simp [collatzIter, collatz, hodd_mod]
-  -- Dividing an even number by `2^k` via `k` Collatz steps
-  have hdiv : ∀ k m : ℕ, 2 ^ k ∣ m → collatzIter k m = m / 2 ^ k := by
-    intro k
-    induction k with
-    | zero => intro m _; simp [collatzIter]
-    | succ k ih =>
-      intro m hdv
-      have h2 : 2 ∣ m := dvd_trans ⟨2 ^ k, by rw [pow_succ']⟩ hdv
-      have heven : m % 2 = 0 := Nat.dvd_iff_mod_eq_zero.mp h2
-      have hsub : 2 ^ k ∣ m / 2 := by
-        rcases hdv with ⟨c, hc⟩
-        refine ⟨c, ?_⟩
-        rw [hc, pow_succ', mul_assoc, Nat.mul_div_cancel_left _ (by decide)]
-      rw [beale_collatzIter_succ]
-      unfold collatz
-      rw [if_pos heven, ih (m / 2) hsub, Nat.div_div_eq_div_mul, ← pow_succ']
-  have hdvd_nu : 2 ^ nu2 (3 * x + 1) ∣ 3 * x + 1 := by
-    unfold nu2
-    rw [if_neg hne]
-    exact pow_padicValNat_dvd
+    simpa [collatzIter] using beale_collatzStep_odd x hx
   have hadd : 1 + nu2 (3 * x + 1) = nu2 (3 * x + 1) + 1 := Nat.add_comm 1 _
-  unfold syracuseOdd; rw [hadd, beale_collatzIter_add, hstep1, hdiv _ _ hdvd_nu]
+  have hdiv := beale_collatzIter_div_two_pow (nu2 (3 * x + 1)) (3 * x + 1) hdvd_nu
+  have hsyr : syracuseOdd x = (3 * x + 1) / 2 ^ nu2 (3 * x + 1) := by
+    unfold syracuseOdd; rfl
+  rw [hsyr, hadd, beale_collatzIter_add, hstep1, hdiv]
 
 /-- Iterated Syracuse `syracuseIter S n` equals `collatzIter (S + cumNu2 n S) n`. -/
-
 lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     syracuseIter S n = collatzIter (S + cumNu2 n S) n := by
   induction S with
   | zero => simp [syracuseIter, cumNu2, collatzIter]
   | succ S ih =>
-    have h_step : syracuseIter (S + 1) n = syracuseOdd (syracuseIter S n) :=
-      step38_syracuseIter_succ_comm S n
+    have h_odd_S : Odd (syracuseIter S n) := syracuseIter_odd n S hn
+    have h_step : syracuseIter (S + 1) n = syracuseOdd (syracuseIter S n) := rfl
     have h_nu : cumNu2 n (S + 1) = cumNu2 n S + nu2 (3 * syracuseIter S n + 1) := rfl
-    have h_odd_S : Odd (syracuseIter S n) := odd_syracuseIter S n hn
     have h_idx : S + 1 + cumNu2 n (S + 1) =
         (1 + nu2 (3 * syracuseIter S n + 1)) + (S + cumNu2 n S) := by
       rw [h_nu]; ring
-    rw [h_idx, beale_collatzIter_add, ← ih]; exact h_step.trans (syracuseOdd_eq_collatzIter (syracuseIter S n) h_odd_S)
-
+    rw [h_idx, beale_collatzIter_add, ← ih]
+    exact h_step.trans (syracuseOdd_eq_collatzIter (syracuseIter S n) h_odd_S)
 /-- **Concrete Ghost-Survivor Predicate**:
 An integer `n` is a non-descending survivor if no accelerated Syracuse iterate `syracuseIter S n`
 drops strictly below `n`. -/
