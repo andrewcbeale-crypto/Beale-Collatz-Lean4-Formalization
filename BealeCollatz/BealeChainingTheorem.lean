@@ -56,4 +56,45 @@ theorem mod16_eq13_three_falls (x : ℕ) (hmod : x % 16 = 13) :
   rw [hfact, if_neg (by positivity), padicValNat.mul (by norm_num) hq, padicValNat.prime_pow 3]
   omega
 
+
+/-- **Beale Chaining Law 5 (Permanent Post-Step-1 Mod-3 Exclusion, `∀ s ≥ 0`, `∀ x` odd)**:
+After the first accelerated Syracuse step (`s + 1`), no trajectory for any odd starting
+number `x` (no matter how large) can ever land on a multiple of `3`. -/
+theorem syracuseIter_succ_mod_three_ne_zero (x s : ℕ) (hx : Odd x) :
+    syracuseIter (s + 1) x % 3 ≠ 0 := by
+  intro hmod
+  have hodd_s : Odd (syracuseIter s x) := by
+    induction s with
+    | zero => exact hx
+    | succ s ih =>
+      simp only [syracuseIter]
+      exact (syracuseOdd_spec (syracuseIter s x) ih).1
+  simp only [syracuseIter] at hmod
+  exact no_syracuseOdd_eq_three_mul (syracuseIter s x)
+    (syracuseOdd (syracuseIter s x) / 3) hodd_s (by omega)
+
+/-- **Beale Chaining Law 6 (Post-Step-1 Mod-6 Sieve, `2/6` Active Space)**:
+For every odd starting number `x` and every step `s + 1` (`s ≥ 0`), the iterate
+must satisfy `syracuseIter (s + 1) x % 6 = 1 ∨ syracuseIter (s + 1) x % 6 = 5`. -/
+theorem syracuseIter_succ_mod_six (x s : ℕ) (hx : Odd x) :
+    syracuseIter (s + 1) x % 6 = 1 ∨ syracuseIter (s + 1) x % 6 = 5 := by
+  have hodd_next : Odd (syracuseIter (s + 1) x) := by
+    induction s with
+    | zero => exact (syracuseOdd_spec x hx).1
+    | succ s ih =>
+      simp only [syracuseIter]
+      exact (syracuseOdd_spec (syracuseIter (s + 1) x) ih).1
+  have hmod2 : syracuseIter (s + 1) x % 2 = 1 := Nat.odd_iff.mp hodd_next
+  have hmod3 : syracuseIter (s + 1) x % 3 ≠ 0 := syracuseIter_succ_mod_three_ne_zero x s hx
+  omega
+
+/-- **Beale Chaining Law 7 (Climbing Post-Step-1 Mod-12 Sieve, `2/12` Active Space)**:
+Any post-step-1 iterate in the `3 (mod 4)` climbing lane (`y % 4 = 3`) is restricted
+to just `7 (mod 12)` or `11 (mod 12)` (`1/6` of all integers). -/
+theorem post_step1_climbing_mod_twelve (x s : ℕ) (hx : Odd x)
+    (hclimb : syracuseIter (s + 1) x % 4 = 3) :
+    syracuseIter (s + 1) x % 12 = 7 ∨ syracuseIter (s + 1) x % 12 = 11 := by
+  have h6 := syracuseIter_succ_mod_six x s hx
+  omega
+
 end BealeCollatz.BealeChainingTheorem

@@ -42,7 +42,7 @@ theorem beale_finite_fuel_pincer_theorem {B_s x : ℕ} (hB : 5 ≤ B_s)
         have hdvd : 2 ^ 1 ∣ 3 * syracuseIter k x + 1 := by
           have := Nat.odd_iff.mp (by
             induction k with
-            | zero => exact hx
+            | zero => exact hsurv.1
             | succ m ihm => simp only [syracuseIter]; exact (syracuseOdd_spec _ ihm).1)
           omega
         have hne : 3 * syracuseIter k x + 1 ≠ 0 := by omega
