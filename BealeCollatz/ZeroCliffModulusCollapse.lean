@@ -15,25 +15,15 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain
     simpa [← pow_mul] using hk25
   have h30 : 2 ^ (30 * L) < 3 ^ (19 * L) := by
     simpa [← pow_mul] using hL30
-  have h61 : (2 : ℕ) ^ 61 ≤ 2 ^ (61 * L) :=
-    Nat.pow_le_pow_right (by omega) (by omega)
-  have h_prod : 2 ^ (25 * k + 30 * L + 61) < 3 ^ (16 * k + 19 * L) := by
+  have h_prod : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
     rw [pow_add, pow_add]
-    calc
-      2 ^ (25 * k) * 2 ^ (30 * L) * 2 ^ 61
-          ≤ 2 ^ (25 * k) * 2 ^ (30 * L) * 2 ^ (61 * L) :=
-            Nat.mul_le_mul_left _ h61
-      _ < 3 ^ (16 * k) * 3 ^ (19 * L) * 1 := by
-            have h1 : 2 ^ (25 * k) * 2 ^ (30 * L) < 3 ^ (16 * k) * 3 ^ (19 * L) :=
-              Nat.mul_lt_mul_of_lt_of_lt h25 h30
-            omega
-      _ = 3 ^ (16 * k + 19 * L) := by rw [mul_one, ← pow_add]
-  have h_exp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L + 61) := by omega
+    exact Nat.mul_lt_mul_of_lt_of_lt h25 h30
+  have h_exp_le : 45 * k + 80 ≤ (20 * k + 31 * L + 19) + (25 * k + 30 * L) := by omega
   calc
     2 ^ (45 * k + 80)
-        ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L + 61)) :=
+        ≤ 2 ^ ((20 * k + 31 * L + 19) + (25 * k + 30 * L)) :=
           Nat.pow_le_pow_right (by omega) h_exp_le
-    _ = 2 ^ (20 * k + 31 * L + 19) * 2 ^ (25 * k + 30 * L + 61) := pow_add _ _ _
+    _ = 2 ^ (20 * k + 31 * L + 19) * 2 ^ (25 * k + 30 * L) := pow_add _ _ _
     _ < 2 ^ (20 * k + 31 * L + 19) * 3 ^ (16 * k + 19 * L) :=
           Nat.mul_lt_mul_of_pos_left h_prod (by positivity)
 
@@ -99,7 +89,7 @@ theorem theorem_110a_inductive_wiggle_room_pullback
     (h_growth n₀) (le_refl n₀) rfl
 
 theorem theorem_119a_zero_cliff_block_halving_synthesis
-    (n₀ : ℕ) (hn3 : 3 ≤ n₀) (hodd : Odd n₀) (h57 : inMod57EightClasses n₀)
+    (n₀ : ℕ) (_hn3 : 3 ≤ n₀) (_hodd : Odd n₀) (_h57 : inMod57EightClasses n₀)
     (h_quotas : ∃ k : ℕ, 1 ≤ k ∧
       29 * k ≤ cumNu2 n₀ (19 * k) ∧
       (∀ j < 7, 31 * k ≤
