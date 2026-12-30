@@ -116,3 +116,5 @@ import BealeCollatz.BealeFiniteFuelPincer
 
 import BealeCollatz.ValuationPathInjection
 #print axioms BealeCollatz.ValuationPathInjection.same_valuation_history_imp_mod_two_pow
+import BealeCollatz.ModTwoPowShellPoolBound
+#print axioms BealeCollatz.ModTwoPowShellPoolBound.mod19n_shell_pool_corollary

@@ -1,4 +1,4 @@
-import BealeCollatz.TrustedCore
+import BealeCollatz.Theorem115a
 
 namespace BealeCollatz.ConcreteSurvivorWiring
 
@@ -43,7 +43,7 @@ theorem syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
 theorem syracuseIter_eq_collatzIter (n S : ℕ) (hx : Odd n) :
     syracuseIter S n = collatzIter (S + cumNu2 n S) n := by
   induction S with
-  | zero => simp [syracuseIter, cumNu2, collatzIter]
+  | zero => simp [syracuseIter, cumNu2]
   | succ S ih =>
     have h_odd_S : Odd (syracuseIter S n) := by
       induction S with

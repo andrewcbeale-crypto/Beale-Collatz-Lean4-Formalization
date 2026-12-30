@@ -88,3 +88,4 @@ import BealeCollatz.EscapeeEradicationLock
 import BealeCollatz.BealeFiniteFuelPincer
 
 import BealeCollatz.ValuationPathInjection
+import BealeCollatz.ModTwoPowShellPoolBound
