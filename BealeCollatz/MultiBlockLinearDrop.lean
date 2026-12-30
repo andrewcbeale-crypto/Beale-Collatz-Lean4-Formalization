@@ -10,7 +10,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt {n S Q : ℕ}
   have h_bound := two_pow_cumNu2_mul_syracuseIter_le n S hn
   have h_powQ : 2 ^ Q ≤ 2 ^ cumNu2 n S := Nat.pow_le_pow_right (by norm_num) hnu
   have h_pow_half : 2 ^ (cumNu2 n S - 1) * 2 = 2 ^ cumNu2 n S := by
-    have h_eq : cumNu2 n S = (cumNu2 n S - 1) + 1 := by omega
+    have hQpos : 1 ≤ 2 ^ Q := Nat.one_le_two_pow; have hcum_ne : cumNu2 n S ≠ 0 := by intro h0; simp [h0] at h_powQ; omega; have h_eq : cumNu2 n S = (cumNu2 n S - 1) + 1 := by omega
     conv_rhs => rw [h_eq, pow_succ]
   have h_double : 2 ^ cumNu2 n S * (2 * syracuseIter S n) ≤
       2 * 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
@@ -21,7 +21,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt {n S Q : ℕ}
     exact Nat.mul_lt_mul_of_pos_right h1 (by positivity)
   have h_main : 2 * 3 ^ S * n < n * 2 ^ cumNu2 n S := by
     have h1 : 2 * 3 ^ S < 2 ^ cumNu2 n S := lt_of_lt_of_le h_thresh h_powQ
-    have hpos : 0 < n := by positivity
+    have hpos3 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num); have hpos : 0 < n := by omega
     nlinarith
   have h_tot : 2 ^ cumNu2 n S * (2 * syracuseIter S n) < 2 ^ cumNu2 n S * (2 * n) := by
     linarith
