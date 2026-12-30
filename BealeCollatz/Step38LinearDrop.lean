@@ -80,7 +80,7 @@ theorem syracuseIter38_lt_of_cumNu2_ge_62 {n : ℕ} (hn : Odd n) (h_large : 3 ^ 
     nlinarith
   have h_tot : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) < 2 ^ cumNu2 n 38 * (2 * n) := by
     linarith
-  exact Nat.lt_of_lt_of_mul_lt_mul_left h_tot (by positivity)
+  have h2 : 2 * syracuseIter _ n < 2 * n := Nat.lt_of_mul_lt_mul_left h_tot (Nat.zero_le _); omega
 
 theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (h_large : 3 ^ 38 ≤ n)
     (hnu : cumNu2 r 38 = 62) (h_cong : n % 2 ^ 63 = r % 2 ^ 63) :
