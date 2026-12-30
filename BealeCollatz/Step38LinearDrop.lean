@@ -72,7 +72,7 @@ theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (hn
   have h_nu_n : cumNu2 n 38 = 62 := by
     rw [← hnu]; exact (theorem_115a_cumNu2_congr_two_pow n r 38 hr h_mod1).1
   have hn_odd : Odd n := by
-    have h_mod2 : n % 2 = r % 2 := mod_two_pow_le (by norm_num) h_cong
+    have h_mod2 : n % 2 = r % 2 := by omega
     exact Nat.odd_iff.mpr (by rw [h_mod2]; exact Nat.odd_iff.mp hr)
   intro hsurv
   exact hsurv ⟨38, syracuseIter38_lt_of_cumNu2_ge_62 hn_odd hn2 (by omega)⟩
