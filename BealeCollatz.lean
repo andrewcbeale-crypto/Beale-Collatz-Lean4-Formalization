@@ -46,3 +46,5 @@ import BealeCollatz.ZeroBaseFloorClosure
 import BealeCollatz.RatCosTaylorError
 
 import BealeCollatz.FejerRatPolyApprox
+
+import BealeCollatz.RatCosAnalyticBound

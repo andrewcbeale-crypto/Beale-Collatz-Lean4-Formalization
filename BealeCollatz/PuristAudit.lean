@@ -53,3 +53,6 @@ import BealeCollatz.RatCosTaylorError
 
 import BealeCollatz.FejerRatPolyApprox
 #print axioms BealeCollatz.FejerRatPolyApprox.fejer200_real_sub_rat_poly_lt_margin
+
+import BealeCollatz.RatCosAnalyticBound
+#print axioms BealeCollatz.RatCosAnalyticBound.fejer200_driftPhase44_real_sub_rat_lt_margin
