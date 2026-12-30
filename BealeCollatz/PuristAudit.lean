@@ -92,3 +92,6 @@ import BealeCollatz.TwoAdicShellPeriodicity
 
 import BealeCollatz.Step38LinearDrop
 #print axioms BealeCollatz.Step38LinearDrop.not_ghostSurvives_of_mod_2_pow_63_cumNu2_62
+
+import BealeCollatz.Step6Mod1024SurvivorElimination
+#print axioms BealeCollatz.Step6Mod1024SurvivorElimination.not_ghostSurvives_of_mod1024_affine_drop
