@@ -80,3 +80,6 @@ import BealeCollatz.ZeroBaseFloorUnification
 
 import BealeCollatz.FourBandFourierIdentity
 #print axioms BealeCollatz.FourBandFourierIdentity.beale_collatz_phaseB_four_band_eliminated_closure
+
+import BealeCollatz.ConcreteDiagonalWaveBounds
+#print axioms BealeCollatz.ConcreteDiagonalWaveBounds.beale_collatz_phaseC_twin_hypercube_closure
