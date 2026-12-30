@@ -47,7 +47,7 @@ lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     rw [if_neg hne]
     exact pow_padicValNat_dvd
   have hadd : 1 + nu2 (3 * x + 1) = nu2 (3 * x + 1) + 1 := Nat.add_comm 1 _
-    have hadd : collatzIter (1 + nu2 (3 * syracuseIter S n + 1) + (S + cumNu2 n S)) n = collatzIter (1 + nu2 (3 * syracuseIter S n + 1)) (collatzIter (S + cumNu2 n S) n) := Function.iterate_add_apply collatz _ _ n; rw [hadd, ← ih]
+  rw [hadd, trusted_collatzIter_add, hstep1, hdiv _ _ hdvd_nu]
   rfl
 
 /-- Iterated Syracuse `syracuseIter S n` equals `collatzIter (S + cumNu2 n S) n`. -/
@@ -63,7 +63,7 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     have h_idx : S + 1 + cumNu2 n (S + 1) =
         (1 + nu2 (3 * syracuseIter S n + 1)) + (S + cumNu2 n S) := by
       rw [h_nu]; ring
-    have hadd : collatzIter (1 + nu2 (3 * syracuseIter S n + 1) + (S + cumNu2 n S)) n = collatzIter (1 + nu2 (3 * syracuseIter S n + 1)) (collatzIter (S + cumNu2 n S) n) := Function.iterate_add_apply collatz _ _ n; rw [hadd, ← ih]
+    rw [h_step, h_idx, trusted_collatzIter_add, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
 
 /-- **Concrete Ghost-Survivor Predicate**:
 An integer `n` is a non-descending survivor if no accelerated Syracuse iterate `syracuseIter S n`
