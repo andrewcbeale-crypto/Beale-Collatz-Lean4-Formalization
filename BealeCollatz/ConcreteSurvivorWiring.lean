@@ -69,7 +69,7 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     have h_idx : S + 1 + cumNu2 n (S + 1) =
         (1 + nu2 (3 * syracuseIter S n + 1)) + (S + cumNu2 n S) := by
       rw [h_nu]; ring
-    rw [h_idx, beale_collatzIter_add, ← ih]
+    rw [h_idx, beale_collatzIter_add, ← ih]; exact h_step.trans (syracuseOdd_eq_collatzIter (syracuseIter S n) h_odd_S)
 
 /-- **Concrete Ghost-Survivor Predicate**:
 An integer `n` is a non-descending survivor if no accelerated Syracuse iterate `syracuseIter S n`
