@@ -75,5 +75,5 @@ theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (hn
     have h_mod2 : n % 2 = r % 2 := mod_two_pow_le (by norm_num) h_cong
     exact Nat.odd_iff.mpr (by rw [h_mod2]; exact Nat.odd_iff.mp hr)
   intro hsurv
-  exact hsurv ⟨38, syracuseIter38_lt_of_cumNu2_ge_62 hn_odd hn2 (by omega)⟩
+  exact not_ghostSurvives_of_syracuse_lt hn_odd (syracuseIter38_lt_of_cumNu2_ge_62 hn_odd hn2 (by omega)) hsurv
 end BealeCollatz.Step38LinearDrop
