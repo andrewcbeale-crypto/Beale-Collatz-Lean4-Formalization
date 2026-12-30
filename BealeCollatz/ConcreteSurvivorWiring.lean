@@ -18,12 +18,6 @@ namespace BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.TrustedCore
 
 /-- A single odd Syracuse step `syracuseOdd x` equals `collatzIter (1 + nu2 (3*x + 1)) x`. -/
-private theorem beale_collatzIter_add (a b x : ℕ) :
-    collatzIter (a + b) x = collatzIter a (collatzIter b x) := by
-  induction a with
-  | zero => simp [collatzIter]
-  | succ a ih => simp [Nat.succ_add, collatzIter, ih]
-
 lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     syracuseOdd x = collatzIter (1 + nu2 (3 * x + 1)) x := by
   have hodd_mod : x % 2 = 1 := Nat.odd_iff.mp hx
@@ -53,10 +47,16 @@ lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     rw [if_neg hne]
     exact pow_padicValNat_dvd
   have hadd : 1 + nu2 (3 * x + 1) = nu2 (3 * x + 1) + 1 := Nat.add_comm 1 _
-    rw [beale_collatzIter_add, ← ih]
+  rw [hadd, trusted_collatzIter_add, hstep1, hdiv _ _ hdvd_nu]
   rfl
 
 /-- Iterated Syracuse `syracuseIter S n` equals `collatzIter (S + cumNu2 n S) n`. -/
+private theorem beale_collatzIter_add (a b x : ℕ) :
+    collatzIter (a + b) x = collatzIter a (collatzIter b x) := by
+  induction a with
+  | zero => simp [collatzIter]
+  | succ a ih => simp [Nat.succ_add, collatzIter, ih]
+
 lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     syracuseIter S n = collatzIter (S + cumNu2 n S) n := by
   induction S with
