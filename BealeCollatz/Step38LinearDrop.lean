@@ -1,7 +1,7 @@
 import BealeCollatz.Theorem115a
 import BealeCollatz.ConcreteSurvivorWiring
 namespace BealeCollatz.Step38LinearDrop
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
+open BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
 lemma one_le_nu2_three_mul_add_one {y : ℕ} (hy : Odd y) : 1 ≤ nu2 (3 * y + 1) := by
   have heven : Even (3 * y + 1) := by obtain ⟨k, rfl⟩ := hy; exact ⟨3 * k + 2, by ring⟩
   have hne : 3 * y + 1 ≠ 0 := by omega

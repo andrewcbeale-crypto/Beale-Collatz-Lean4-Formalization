@@ -80,7 +80,7 @@ theorem rawSurvivorCount_ghostSurvives_eq_zero [DecidablePred ghostSurvives]
     given `BarinaBaseFloor` (`x < 2^71`) and `ConcreteGhostSpectralWitness`. -/
 theorem beale_collatz_global_closure_from_ghost_witness
     [DecidablePred ghostSurvives]
-    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, collatzIter k x = 1))
+    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
     (W : ConcreteGhostSpectralWitness) :
     GlobalConvergenceStatement := by
   exact global_collatz_convergence_of_fejer_weyl
