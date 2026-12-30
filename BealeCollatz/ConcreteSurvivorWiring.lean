@@ -47,7 +47,7 @@ lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     rw [if_neg hne]
     exact pow_padicValNat_dvd
   have hadd : 1 + nu2 (3 * x + 1) = nu2 (3 * x + 1) + 1 := Nat.add_comm 1 _
-  rw [hadd, beale_collatzIter_add, hstep1, hdiv _ _ hdvd_nu]
+  unfold syracuseOdd; rw [hadd, beale_collatzIter_add, hstep1, hdiv _ _ hdvd_nu]
   rfl
 
 /-- Iterated Syracuse `syracuseIter S n` equals `collatzIter (S + cumNu2 n S) n`. -/
