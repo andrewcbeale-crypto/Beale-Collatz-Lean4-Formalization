@@ -89,3 +89,6 @@ import BealeCollatz.FinalSpectralClosureBridge
 
 import BealeCollatz.TwoAdicShellPeriodicity
 #print axioms BealeCollatz.TwoAdicShellPeriodicity.two_adic_zero_wave_global_reduction
+
+import BealeCollatz.Step38LinearDrop
+#print axioms BealeCollatz.Step38LinearDrop.not_ghostSurvives_of_mod_2_pow_63_cumNu2_62

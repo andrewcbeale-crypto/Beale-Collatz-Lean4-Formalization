@@ -70,3 +70,5 @@ import BealeCollatz.ConcreteDiagonalWaveBounds
 import BealeCollatz.FinalSpectralClosureBridge
 
 import BealeCollatz.TwoAdicShellPeriodicity
+
+import BealeCollatz.Step38LinearDrop
