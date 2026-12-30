@@ -18,8 +18,7 @@ theorem not_ghostSurvives_of_mod1024_affine_drop
   rw [← hdecomp] at hdesc
   have hpos : 0 < 2 ^ S := Nat.pow_pos (by decide)
   have hlt : collatzIter j n < n := by nlinarith
-  intro hsurv
-  exact hsurv ⟨j, hlt⟩
+  exact not_ghostSurvives_of_collatz_lt (Nat.odd_iff.mpr (by omega)) hlt
 theorem not_ghostSurvives_of_ge_71_mod1024_sieve
     (n : ℕ) (hn : 2 ^ 71 ≤ n) (hodd : n % 2 = 1)
     (h_sieve_bridge : ∀ q k : ℕ, 1 ≤ q → k < 512 →

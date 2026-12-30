@@ -116,7 +116,7 @@ def buildConcreteGhostWitness
     above `BarinaBaseFloor` directly from `buildConcreteGhostWitness`. -/
 theorem beale_collatz_global_closure_from_weight_witness
     [DecidablePred ghostSurvives]
-    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, collatzIter k x = 1))
+    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
     (w : ℕ → ℕ → ℚ)
     (S_u E_diag E_cross : ℕ → ℚ)
     (h_w_nonneg : ∀ B_s : ℕ, 72 ≤ B_s → ∀ x ∈ dyadicShell B_s, 0 ≤ w B_s x)

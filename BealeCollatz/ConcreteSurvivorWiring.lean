@@ -73,34 +73,84 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
       rw [h_nu]; ring
     rw [h_step, h_idx, beale_collatzIter_add, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
 
-/-- **Concrete Ghost-Survivor Predicate (`TrustedCore.collatzIter`)**: -/
+/-- **Concrete Ghost-Survivor Predicate**:
+    An integer `n` is a non-descending survivor if no accelerated Syracuse iterate
+    `TrustedCore.syracuseIter S n` drops strictly below `n`. -/
 def ghostSurvives (n : ℕ) : Prop :=
-  ¬ ∃ j : ℕ, TrustedCore.collatzIter j n < n
+  ¬ ∃ S : ℕ, TrustedCore.syracuseIter S n < n
 
-/-- Any strict Syracuse drop implies `¬ ghostSurvives n`. -/
-theorem not_ghostSurvives_of_syracuse_lt {n S : ℕ} (hn : Odd n)
-    (hlt : TrustedCore.syracuseIter S n < n) : ¬ ghostSurvives n := by
+private lemma exists_syracuse_lt_of_collatz_lt :
+    ∀ (j S n : ℕ), Odd n →
+      TrustedCore.collatzIter j (TrustedCore.syracuseIter S n) < n →
+      ∃ T : ℕ, TrustedCore.syracuseIter T n < n
+  | 0, S, n, _, hlt => ⟨S, hlt⟩
+  | j + 1, S, n, hn, hlt => by
+    let y := TrustedCore.syracuseIter S n
+    have hy_odd : Odd y := odd_syracuseIter S n hn
+    have hstep1 : TrustedCore.collatzIter 1 y = 3 * y + 1 := by
+      simpa [TrustedCore.collatzIter] using beale_collatzStep_odd y hy_odd
+    have hspec : 2 ^ TrustedCore.nu2 (3 * y + 1) * TrustedCore.syracuseOdd y = 3 * y + 1 :=
+      (syracuseOdd_spec y hy_odd).2
+    have hdvd : 2 ^ TrustedCore.nu2 (3 * y + 1) ∣ 3 * y + 1 :=
+      ⟨TrustedCore.syracuseOdd y, hspec.symm⟩
+    have hpos_nu : 1 ≤ TrustedCore.nu2 (3 * y + 1) := by
+      have h2 : 2 ^ 1 ∣ 3 * y + 1 := by have := Nat.odd_iff.mp hy_odd; omega
+      have hne : 3 * y + 1 ≠ 0 := by omega
+      haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+      unfold TrustedCore.nu2; rw [if_neg hne]
+      exact (padicValNat_dvd_iff_le hne).mp h2
+    have hdiv_syr : TrustedCore.collatzIter (TrustedCore.nu2 (3 * y + 1)) (3 * y + 1) =
+        TrustedCore.syracuseOdd y := by
+      rw [beale_collatzIter_div_two_pow _ _ hdvd]
+      exact Nat.div_eq_of_eq_mul_right (by positivity) hspec.symm
+    by_cases hle : j + 1 ≤ 1 + TrustedCore.nu2 (3 * y + 1)
+    · -- `collatzIter (j + 1) y` is `(3 * y + 1) / 2^j`, which is `≥ syracuseOdd y`
+      have hge_syr : TrustedCore.syracuseOdd y ≤ TrustedCore.collatzIter (j + 1) y := by
+        have h1 : TrustedCore.collatzIter (j + 1) y = TrustedCore.collatzIter j (3 * y + 1) := by
+          rw [show j + 1 = j + 1 from rfl, beale_collatzIter_add j 1 y, hstep1]
+        have hdvd_j : 2 ^ j ∣ 3 * y + 1 :=
+          dvd_trans (Nat.pow_dvd_pow 2 (by omega)) hdvd
+        rw [h1, beale_collatzIter_div_two_pow j _ hdvd_j]
+        have hpow_le : 2 ^ j ≤ 2 ^ TrustedCore.nu2 (3 * y + 1) :=
+          Nat.pow_le_pow_right (by norm_num) (by omega)
+        have h_eq : TrustedCore.syracuseOdd y = (3 * y + 1) / 2 ^ TrustedCore.nu2 (3 * y + 1) := by
+          unfold TrustedCore.syracuseOdd; rfl
+        rw [h_eq]
+        exact Nat.div_le_div_left hpow_le (by positivity)
+      have hsyr_lt : TrustedCore.syracuseIter (S + 1) n < n := by
+        rw [step38_syracuseIter_succ_comm S n]
+        exact lt_of_le_of_lt hge_syr hlt
+      exact ⟨S + 1, hsyr_lt⟩
+    · -- `j + 1 > 1 + nu2 (3 * y + 1)`, so we advance to `syracuseIter (S + 1) n`
+      push_neg at hle
+      have hsplit_idx : j + 1 = (j - TrustedCore.nu2 (3 * y + 1)) + (TrustedCore.nu2 (3 * y + 1) + 1) := by
+        omega
+      have h_adv : TrustedCore.collatzIter (j + 1) y =
+          TrustedCore.collatzIter (j - TrustedCore.nu2 (3 * y + 1)) (TrustedCore.syracuseIter (S + 1) n) := by
+        rw [hsplit_idx, beale_collatzIter_add, beale_collatzIter_add, hstep1, hdiv_syr,
+            step38_syracuseIter_succ_comm S n]
+      rw [h_adv] at hlt
+      exact exists_syracuse_lt_of_collatz_lt (j - TrustedCore.nu2 (3 * y + 1)) (S + 1) n hn hlt
+
+/-- Any strict `TrustedCore.collatzIter` drop implies `¬ ghostSurvives n` for odd `n`. -/
+theorem not_ghostSurvives_of_collatz_lt {n j : ℕ} (hn : Odd n)
+    (hlt : TrustedCore.collatzIter j n < n) : ¬ ghostSurvives n := by
   intro hsurv
-  apply hsurv
-  refine ⟨S + cumNu2 n S, ?_⟩
-  rw [← syracuseIter_eq_collatzIter S n hn]
-  exact hlt
-
-private lemma trusted_collatzIter_pos : ∀ (j m : ℕ), 1 ≤ m → 1 ≤ TrustedCore.collatzIter j m
-  | 0, _, hm => hm
-  | k + 1, m, hm => by
-    simp only [TrustedCore.collatzIter]
-    apply trusted_collatzIter_pos k
-    unfold TrustedCore.collatz
-    split_ifs <;> omega
+  exact hsurv (exists_syracuse_lt_of_collatz_lt j 0 n hn hlt)
 
 /-- **Key 2 Unconditional Descent Bridge (`0 sorry`)**: -/
-theorem not_ghostSurvives_descends (n : ℕ) (_hn : 2 ^ 71 ≤ n) (_hodd : n % 2 = 1)
+theorem not_ghostSurvives_descends (n : ℕ) (_hn : 2 ^ 71 ≤ n) (hodd : n % 2 = 1)
     (hnsurv : ¬ ghostSurvives n) :
     ∃ m : ℕ, m < n ∧ 1 ≤ m ∧ ∃ j : ℕ, TrustedCore.collatzIter j n = m := by
   unfold ghostSurvives at hnsurv
   push_neg at hnsurv
-  obtain ⟨j, hlt⟩ := hnsurv
-  exact ⟨TrustedCore.collatzIter j n, hlt, trusted_collatzIter_pos j n (by omega), j, rfl⟩
+  obtain ⟨S, hlt⟩ := hnsurv
+  have hn_odd : Odd n := Nat.odd_iff.mpr hodd
+  have hm_odd : Odd (TrustedCore.syracuseIter S n) := odd_syracuseIter S n hn_odd
+  have hm_pos : 1 ≤ TrustedCore.syracuseIter S n := by
+    rcases hm_odd with ⟨k, hk⟩
+    omega
+  refine ⟨TrustedCore.syracuseIter S n, hlt, hm_pos, S + cumNu2 n S, ?_⟩
+  exact (syracuseIter_eq_collatzIter S n hn_odd).symm
 
 end BealeCollatz.ConcreteSurvivorWiring
