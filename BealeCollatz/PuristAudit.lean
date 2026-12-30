@@ -95,3 +95,6 @@ import BealeCollatz.Step38LinearDrop
 
 import BealeCollatz.Step6Mod1024SurvivorElimination
 #print axioms BealeCollatz.Step6Mod1024SurvivorElimination.not_ghostSurvives_of_mod1024_affine_drop
+
+import BealeCollatz.MultiBlockLinearDrop
+#print axioms BealeCollatz.MultiBlockLinearDrop.not_ghostSurvives_block19_j1_to_j6

@@ -74,3 +74,5 @@ import BealeCollatz.TwoAdicShellPeriodicity
 import BealeCollatz.Step38LinearDrop
 
 import BealeCollatz.Step6Mod1024SurvivorElimination
+
+import BealeCollatz.MultiBlockLinearDrop
