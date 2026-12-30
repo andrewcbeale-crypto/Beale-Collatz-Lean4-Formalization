@@ -48,3 +48,5 @@ import BealeCollatz.RatCosTaylorError
 import BealeCollatz.FejerRatPolyApprox
 
 import BealeCollatz.RatCosAnalyticBound
+
+import BealeCollatz.FejerTentDischarge

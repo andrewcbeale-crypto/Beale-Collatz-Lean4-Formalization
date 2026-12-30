@@ -56,3 +56,6 @@ import BealeCollatz.FejerRatPolyApprox
 
 import BealeCollatz.RatCosAnalyticBound
 #print axioms BealeCollatz.RatCosAnalyticBound.fejer200_driftPhase44_real_sub_rat_lt_margin
+
+import BealeCollatz.FejerTentDischarge
+#print axioms BealeCollatz.FejerTentDischarge.beale_collatz_step9b_tent_free_closure
