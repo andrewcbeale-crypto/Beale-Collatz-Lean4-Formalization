@@ -43,7 +43,7 @@ jobs:
           set -o pipefail
           ulimit -s unlimited
           lake exe cache get
-          lake build BealeFramework_v4_1_3 BealeCollatz.OrbitFejerCancel BealeCollatz.UnconditionalClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
+          lake build BealeCollatz BealeFramework_v4_1_3 BealeCollatz.OrbitFejerCancel BealeCollatz.UnconditionalClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Lean Build Artifacts
         if: always()

@@ -18,7 +18,7 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain
   have h61 : (2 : ℕ) ^ 61 ≤ 2 ^ (61 * L) :=
     Nat.pow_le_pow_right (by omega) (by omega)
   have h_prod : 2 ^ (25 * k + 30 * L + 61) < 3 ^ (16 * k + 19 * L) := by
-    rw [pow_add, pow_add, pow_add]
+    rw [pow_add, pow_add]
     calc
       2 ^ (25 * k) * 2 ^ (30 * L) * 2 ^ 61
           ≤ 2 ^ (25 * k) * 2 ^ (30 * L) * 2 ^ (61 * L) :=
