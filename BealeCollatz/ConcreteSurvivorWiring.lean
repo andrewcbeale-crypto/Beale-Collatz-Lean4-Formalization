@@ -59,9 +59,8 @@ private theorem beale_collatzIter_div_two_pow (k m : ℕ) (hdvd : 2 ^ k ∣ m) :
 /-- A single odd Syracuse step `syracuseOdd x` equals `collatzIter (1 + nu2 (3*x + 1)) x`. -/
 lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     syracuseOdd x = collatzIter (1 + nu2 (3 * x + 1)) x := by
-  have hspec : 2 ^ nu2 (3 * x + 1) * syracuseOdd x = 3 * x + 1 :=
-    syracuseOdd_spec x hx
-  have hdvd_nu : 2 ^ nu2 (3 * x + 1) ∣ 3 * x + 1 := ⟨syracuseOdd x, hspec⟩
+  have hspec : 2 ^ nu2 (3 * x + 1) * syracuseOdd x = 3 * x + 1 := (syracuseOdd_spec x hx).2
+  have hdvd_nu : 2 ^ nu2 (3 * x + 1) ∣ 3 * x + 1 := ⟨syracuseOdd x, hspec.symm⟩
   have hstep1 : collatzIter 1 x = 3 * x + 1 := by
     simpa [collatzIter] using beale_collatzStep_odd x hx
   have hadd : 1 + nu2 (3 * x + 1) = nu2 (3 * x + 1) + 1 := Nat.add_comm 1 _
@@ -82,7 +81,7 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     have h_idx : S + 1 + cumNu2 n (S + 1) =
         (1 + nu2 (3 * syracuseIter S n + 1)) + (S + cumNu2 n S) := by
       rw [h_nu]; ring
-    rw [h_step, h_idx, trusted_beale_collatzIter_add, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
+    rw [h_step, h_idx, beale_collatzIter_add, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
 
 /-- **Concrete Ghost-Survivor Predicate**:
 An integer `n` is a non-descending survivor if no accelerated Syracuse iterate `syracuseIter S n`
