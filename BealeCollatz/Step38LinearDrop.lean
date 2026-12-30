@@ -53,7 +53,7 @@ theorem two_pow_cumNu2_mul_syracuseIter_le (n S : ℕ) (hn : Odd n) :
         _ ≤ 3 * (3 ^ (S' + 1) * n + (3 ^ (S' + 1) - 1) * 2 ^ (cumNu2 n (S' + 1) - 1)) + 2 ^ cumNu2 n (S' + 1) := by
             have := Nat.mul_le_mul_left 3 ih; omega
         _ = 3 ^ (S' + 1 + 1) * n + (3 * (3 ^ (S' + 1) - 1) + 2) * 2 ^ (cumNu2 n (S' + 1) - 1) := by
-            rw [h_pow_split, pow_succ (3 ^ (S' + 1))]; ring
+            rw [h_pow_split, pow_succ' 3 (S' + 1)]; ring
         _ = 3 ^ (S' + 1 + 1) * n + (3 ^ (S' + 1 + 1) - 1) * 2 ^ (cumNu2 n (S' + 1) - 1) := by
             rw [h_three_succ]
         _ ≤ 3 ^ (S' + 1 + 1) * n + (3 ^ (S' + 1 + 1) - 1) * 2 ^ (cumNu2 n (S' + 1 + 1) - 1) := by
