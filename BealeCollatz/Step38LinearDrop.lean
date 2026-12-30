@@ -1,7 +1,10 @@
 import BealeCollatz.Theorem115a
 import BealeCollatz.ConcreteSurvivorWiring
+
 namespace BealeCollatz.Step38LinearDrop
-open BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
+
+open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
+
 lemma one_le_nu2_three_mul_add_one {y : ℕ} (hy : Odd y) : 1 ≤ nu2 (3 * y + 1) := by
   have heven : Even (3 * y + 1) := by obtain ⟨k, rfl⟩ := hy; exact ⟨3 * k + 2, by ring⟩
   have hne : 3 * y + 1 ≠ 0 := by omega
@@ -10,10 +13,12 @@ lemma one_le_nu2_three_mul_add_one {y : ℕ} (hy : Odd y) : 1 ≤ nu2 (3 * y + 1
   rw [if_neg hne]
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact one_le_padicValNat_of_dvd hne hdvd
+
 lemma one_le_cumNu2_succ (n S : ℕ) (hn : Odd n) : 1 ≤ cumNu2 n (S + 1) := by
   have h_nu : cumNu2 n (S + 1) = cumNu2 n S + nu2 (3 * syracuseIter S n + 1) := rfl
   have hv : 1 ≤ nu2 (3 * syracuseIter S n + 1) := one_le_nu2_three_mul_add_one (odd_syracuseIter S n hn)
   omega
+
 theorem two_pow_cumNu2_mul_syracuseIter_le (n S : ℕ) (hn : Odd n) :
     2 ^ cumNu2 n S * syracuseIter S n ≤ 3 ^ S * n + (3 ^ S - 1) * 2 ^ (cumNu2 n S - 1) := by
   induction S with
@@ -53,30 +58,31 @@ theorem two_pow_cumNu2_mul_syracuseIter_le (n S : ℕ) (hn : Odd n) :
             rw [h_three_succ]
         _ ≤ 3 ^ (S' + 1 + 1) * n + (3 ^ (S' + 1 + 1) - 1) * 2 ^ (cumNu2 n (S' + 1 + 1) - 1) := by
             have := Nat.mul_le_mul_left (3 ^ (S' + 1 + 1) - 1) h_pow_mono; omega
-theorem syracuseIter38_lt_of_cumNu2_ge_62 {n : ℕ} (hn : Odd n) (hn2 : 2 ≤ n) (hnu : 62 ≤ cumNu2 n 38) :
+
+theorem syracuseIter38_lt_of_cumNu2_ge_62 {n : ℕ} (hn : Odd n) (h_large : 3 ^ 38 ≤ n)
+    (hnu : 62 ≤ cumNu2 n 38) :
     syracuseIter 38 n < n := by
   have h_bound := two_pow_cumNu2_mul_syracuseIter_le n 38 hn
   have h_pow62 : 2 ^ 62 ≤ 2 ^ cumNu2 n 38 := Nat.pow_le_pow_right (by norm_num) hnu
   have h_pow_half : 2 ^ (cumNu2 n 38 - 1) * 2 = 2 ^ cumNu2 n 38 := by
     have h_eq : cumNu2 n 38 = (cumNu2 n 38 - 1) + 1 := by omega
     conv_rhs => rw [h_eq, pow_succ]
-  have h_double : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) ≤ 2 * 3 ^ 38 * n + (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 := by
+  have h_double : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) ≤
+      2 * 3 ^ 38 * n + (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 := by
     nlinarith
-  have h_gap : 3 ^ 38 - 1 + 2 * (2 * 3 ^ 38) < 2 * 2 ^ 62 := by norm_num
-  have h_n_step : (3 ^ 38 - 1) + 2 * (2 * 3 ^ 38) < 2 * 2 ^ cumNu2 n 38 := by omega
-  have h_mul_n : (3 ^ 38 - 1) * n + 2 * 3 ^ 38 * (2 * n) < 2 ^ cumNu2 n 38 * (2 * n) := by
-    nlinarith
-  have h_strict : 2 * 3 ^ 38 * n + (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 < 2 ^ cumNu2 n 38 * (2 * n) := by
-    have h_2pow : 2 ^ 62 ≤ 2 ^ cumNu2 n 38 := h_pow62
-    have h_c1 : (3 ^ 38 - 1) < 2 * (2 ^ cumNu2 n 38 - 2 * 3 ^ 38) := by omega
-    nlinarith
-  have h_lt_mul : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) < 2 ^ cumNu2 n 38 * (2 * n) :=
-    lt_of_le_of_lt h_double h_strict
-  nlinarith
   have h_num : 2 * 3 ^ 38 < 2 ^ 62 := by norm_num
-  have h_gap : 3 ^ 38 - 1 < 2 * (2 ^ 62 - 2 * 3 ^ 38) := by norm_num
-  nlinarith
-theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (hn2 : 2 ≤ n)
+  have h_carry : (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 < n * 2 ^ cumNu2 n 38 := by
+    have h1 : 3 ^ 38 - 1 < n := by omega
+    exact Nat.mul_lt_mul_of_pos_right h1 (by positivity)
+  have h_main : 2 * 3 ^ 38 * n < n * 2 ^ cumNu2 n 38 := by
+    have h1 : 2 * 3 ^ 38 < 2 ^ cumNu2 n 38 := lt_of_lt_of_le h_num h_pow62
+    have hpos : 0 < n := by positivity
+    nlinarith
+  have h_tot : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) < 2 ^ cumNu2 n 38 * (2 * n) := by
+    linarith
+  exact Nat.lt_of_lt_of_mul_lt_mul_left h_tot (by positivity)
+
+theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (h_large : 3 ^ 38 ≤ n)
     (hnu : cumNu2 r 38 = 62) (h_cong : n % 2 ^ 63 = r % 2 ^ 63) :
     ¬ ghostSurvives n := by
   have h_mod1 : n % 2 ^ (1 + cumNu2 r 38) = r % 2 ^ (1 + cumNu2 r 38) := by
@@ -87,5 +93,6 @@ theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (hn
     have h_mod2 : n % 2 = r % 2 := by omega
     exact Nat.odd_iff.mpr (by rw [h_mod2]; exact Nat.odd_iff.mp hr)
   intro hsurv
-  exact hsurv ⟨38, syracuseIter38_lt_of_cumNu2_ge_62 hn_odd hn2 (by omega)⟩
+  exact hsurv ⟨38, syracuseIter38_lt_of_cumNu2_ge_62 hn_odd h_large (by omega)⟩
+
 end BealeCollatz.Step38LinearDrop
