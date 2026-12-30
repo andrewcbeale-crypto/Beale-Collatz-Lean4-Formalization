@@ -4,7 +4,6 @@ import BealeCollatz.FejerShellClosure
 namespace BealeCollatz.RatCosAnalyticBound
 open scoped BigOperators
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight
-open BealeCollatz.FejerSpectralSplit BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox BealeCollatz.FejerShellClosure
 theorem iteratedDeriv_cos_even (k : ℕ) : iteratedDeriv (2 * k) Real.cos = fun x => (-1 : ℝ) ^ k * Real.cos x := by
   induction k with
   | zero => simp

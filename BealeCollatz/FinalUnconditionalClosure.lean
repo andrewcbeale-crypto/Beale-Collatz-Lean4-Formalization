@@ -1,7 +1,5 @@
-import BealeCollatz.FejerMidpoint
 import BealeCollatz.ConcreteWitnessConstruction
 import BealeCollatz.ConcreteShellWeight
-import BealeCollatz.FejerSpectralSplit
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.Mod1024Sieve
 import BealeCollatz.SixAdicQuota

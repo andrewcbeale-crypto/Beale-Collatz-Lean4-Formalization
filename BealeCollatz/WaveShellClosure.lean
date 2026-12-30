@@ -9,7 +9,6 @@ theorem beale_collatz_step9a_wave_unified_closure
     (h_w_tent : ∀ B_s : ℕ, 72 ≤ B_s → ∀ x ∈ dyadicShell B_s, passes44StepCeiling x = true → 2 * (1 - |driftShiftReal B_s x| / driftWindowReal B_s x) ≤ (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ))
     (h_shell_decomp : ∀ B_s : ℕ, 72 ≤ B_s → ∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x) ≤ (286 : ℚ) / 10 ^ 13 + (240 : ℚ) / 2401 + (1 : ℚ) / 2000 + |E_diag B_s + E_cross B_s|)
     (hk : ∀ B_s : ℕ, 72 ≤ B_s → 44 ≤ k B_s)
-    (h_diag_decomp : ∀ B_s : ℕ, 72 ≤ B_s → (|E_diag B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ (r B_s) : ℕ) : ℝ) / 4))| + (((LoneWolfMeasureBound.loneWolfStep (k B_s)).1 + (LoneWolfMeasureBound.loneWolfStep (k B_s)).2 : ℚ) : ℝ))
     (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ W_env B_s + |R_trunc B_s|)
     (h_geom : ∀ B_s : ℕ, 72 ≤ B_s → W_env B_s ≤ (1 : ℚ) / (((H B_s : ℚ) + 1) * s_inv B_s))
     (hH : ∀ B_s : ℕ, 72 ≤ B_s → 200 ≤ H B_s)

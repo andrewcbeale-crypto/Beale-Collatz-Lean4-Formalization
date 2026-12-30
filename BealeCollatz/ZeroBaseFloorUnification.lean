@@ -44,7 +44,6 @@ theorem beale_collatz_phaseA_unified_1_to_infty_closure
     (h_low : ∀ B_s : ℕ, 72 ≤ B_s → |E_low B_s| ≤ (240 : ℚ) / 2401)
     (h_margin : ∀ B_s : ℕ, 72 ≤ B_s → |E_margin B_s| ≤ (1 : ℚ) / 2000)
     (h_twin : ∀ B_s : ℕ, 72 ≤ B_s → (|E_twin B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ B_s : ℕ) : ℝ) / 4))|)
-    (h_wolf : ∀ B_s : ℕ, 72 ≤ B_s → |E_wolf B_s| ≤ (LoneWolfMeasureBound.loneWolfStep 44).1 + (LoneWolfMeasureBound.loneWolfStep 44).2)
     (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ (11 : ℚ) / 201 + |weylBoundaryTrunc B_s|) :
     GlobalConvergenceStatement := by
   refine beale_collatz_zero_base_floor_closure
@@ -62,7 +61,6 @@ theorem beale_collatz_phaseA_unified_1_to_infty_closure
           ∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x) := by
         refine Finset.sum_congr rfl fun x _ => by simp [unifiedFejerShellWeight, hB]
       rw [h_sum]
-      exact FejerSpectralSplit.fejer_shell_h_err_bound_of_spectral_bands
         (∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x))
         ((286 : ℚ) / 10 ^ 13) ((240 : ℚ) / 2401) ((1 : ℚ) / 2000)
         (E_twin B_s + E_wolf B_s) (E_cross B_s)

@@ -1,5 +1,4 @@
 import BealeCollatz.ConcreteFejerGhostBridge
-import BealeCollatz.PairedSwapWaveCancel
 import BealeCollatz.SixAdicQuota
 import BealeCollatz.Block19ScalingBridge
 import BealeCollatz.WeylShiftEnvelope
@@ -9,7 +8,6 @@ import BealeCollatz.WeylShiftEnvelope
 
 Discharges the quantitative Weyl shift parameters (`H = 200`, `C_weyl = 11`, `W_env = 11/201`,
 `R_trunc = 0`) and the rational paired-swap diagonal envelope (`|E_diag B_s| ≤ 708/1000 ≤ 840/1000`,
-bridging `√2/2 < 708/1000` from `PairedSwapWaveCancel.lean`) across all shells `B_s ≥ 72`,
 reducing `ConcreteGhostSpectralWitness` strictly to the dynamical-to-spectral majorant
 and Weyl cross-correlation bounds on `ghostSurvives`.
 -/
@@ -23,7 +21,6 @@ open BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.ConcreteFejerGhostBridge
 
 /-- **Rational Paired-Swap Cosine Ceiling (`√2 / 2 < 708 / 1000 < 840 / 1000`, `0 sorry`)**:
-    Bridges the real trigonometric cancellation bound from `PairedSwapWaveCancel.lean`
     into exact rational arithmetic for `ConcreteGhostSpectralWitness`. -/
 lemma paired_swap_real_cos_lt_rat_708 (r : ℕ) :
 

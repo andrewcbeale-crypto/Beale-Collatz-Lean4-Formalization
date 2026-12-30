@@ -1,11 +1,9 @@
-import BealeCollatz.PairedSwapWaveCancel
 import BealeCollatz.FourBandFourierIdentity
 namespace BealeCollatz.ConcreteDiagonalWaveBounds
 open scoped BigOperators
 open Real Complex BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
 open BealeCollatz.ConcreteShellWeight BealeCollatz.FejerRationalPolynomial
 open BealeCollatz.FejerShellClosure BealeCollatz.WeylBoundaryTruncation
-open BealeCollatz.PairedSwapWaveCancel BealeCollatz.FourBandFourierIdentity
 theorem twin_pair_attenuation_le_cos_terminal
     (E_twin : ℕ → ℚ) (B_s m : ℕ) (θ Δθ : Fin m → ℝ) (t₀ : Fin m)
     (h_amp : (|E_twin B_s| : ℝ) ≤ ∏ t : Fin m, ‖(Complex.exp (2 * Real.pi * θ t * Complex.I) + Complex.exp (2 * Real.pi * (θ t + Δθ t) * Complex.I)) / 2‖)
@@ -27,7 +25,6 @@ theorem beale_collatz_phaseC_twin_hypercube_closure
     (h_margin_res : ∀ B_s : ℕ, 72 ≤ B_s → |shellMarginResidual E_low E_twin E_wolf E_cross B_s| ≤ (1 : ℚ) / 2000)
     (h_amp : ∀ B_s : ℕ, 72 ≤ B_s → (|E_twin B_s| : ℝ) ≤ ∏ t : Fin (m B_s), ‖(Complex.exp (2 * Real.pi * θ B_s t * Complex.I) + Complex.exp (2 * Real.pi * (θ B_s t + Δθ B_s t) * Complex.I)) / 2‖)
     (h_term : ∀ B_s : ℕ, 72 ≤ B_s → Δθ B_s (t₀ B_s) = ((3 ^ B_s : ℕ) : ℝ) / 4)
-    (h_wolf : ∀ B_s : ℕ, 72 ≤ B_s → |E_wolf B_s| ≤ (LoneWolfMeasureBound.loneWolfStep 44).1 + (LoneWolfMeasureBound.loneWolfStep 44).2)
     (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ (11 : ℚ) / 201 + |weylBoundaryTrunc B_s|) :
     GlobalConvergenceStatement := by
   exact beale_collatz_phaseB_four_band_eliminated_closure

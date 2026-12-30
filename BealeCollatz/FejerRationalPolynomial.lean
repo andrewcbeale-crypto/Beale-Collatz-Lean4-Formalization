@@ -1,7 +1,6 @@
 import BealeCollatz.FejerShellInstantiation
 namespace BealeCollatz.FejerRationalPolynomial
 open scoped BigOperators
-open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight BealeCollatz.FejerMidpoint BealeCollatz.FejerSpectralSplit BealeCollatz.FejerShellInstantiation
 def ratCosTaylor16 (t : ℚ) : ℚ :=
   ∑ k ∈ Finset.range 9, ((-1 : ℚ) ^ k * t ^ (2 * k)) / (Nat.factorial (2 * k) : ℚ)
 def fejerRatPoly (H : ℕ) (θ : ℚ) : ℚ :=
