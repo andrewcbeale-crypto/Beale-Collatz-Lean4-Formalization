@@ -74,3 +74,6 @@ import BealeCollatz.WeylBoundaryTruncation
 
 import BealeCollatz.DiagonalPairedSwapPartition
 #print axioms BealeCollatz.DiagonalPairedSwapPartition.beale_collatz_step9_1_diag_split_closure
+
+import BealeCollatz.ZeroBaseFloorUnification
+#print axioms BealeCollatz.ZeroBaseFloorUnification.beale_collatz_phaseA_unified_1_to_infty_closure
