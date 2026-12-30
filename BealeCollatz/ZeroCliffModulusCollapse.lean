@@ -12,9 +12,9 @@ theorem theorem_92_crt_modulus_surplus_over_height_gain
   have hL30 : (2 ^ 30) ^ L < (3 ^ 19) ^ L :=
     Nat.pow_lt_pow_left (by norm_num) (by omega)
   have h25 : 2 ^ (25 * k) < 3 ^ (16 * k) := by
-    simpa [← pow_mul] using hk25
+    rw [pow_mul, pow_mul]; exact hk25
   have h30 : 2 ^ (30 * L) < 3 ^ (19 * L) := by
-    simpa [← pow_mul] using hL30
+    rw [pow_mul, pow_mul]; exact hL30
   have h_prod : 2 ^ (25 * k + 30 * L) < 3 ^ (16 * k + 19 * L) := by
     rw [pow_add, pow_add]
     exact Nat.mul_lt_mul_of_lt_of_lt h25 h30

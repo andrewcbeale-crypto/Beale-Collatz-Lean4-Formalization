@@ -80,3 +80,5 @@ import BealeCollatz.MultiBlockLinearDrop
 import BealeCollatz.ZeroCliffShellBridge
 
 import BealeCollatz.ConcreteCRTFilter
+
+import BealeCollatz.BealeChainingTheorem

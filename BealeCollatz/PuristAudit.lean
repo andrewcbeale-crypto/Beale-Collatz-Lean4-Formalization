@@ -104,3 +104,6 @@ import BealeCollatz.ZeroCliffShellBridge
 
 import BealeCollatz.ConcreteCRTFilter
 #print axioms BealeCollatz.ConcreteCRTFilter.beale_collatz_concrete_crt_sieve_closure
+
+import BealeCollatz.BealeChainingTheorem
+#print axioms BealeCollatz.BealeChainingTheorem.syracuseOdd_four_mul_add_one
