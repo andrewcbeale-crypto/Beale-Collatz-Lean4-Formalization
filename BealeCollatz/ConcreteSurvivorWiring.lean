@@ -24,8 +24,8 @@ private theorem beale_collatzIter_add (a b x : ℕ) :
   | zero => simp [collatzIter]
   | succ a ih => simp [Nat.succ_add, collatzIter, ih]
 private theorem beale_collatzIter_succ (k x : ℕ) :
-    collatzIter (k + 1) x = collatz (collatzIter k x) := by
-  rw [Nat.add_comm]; rfl
+    collatzIter (k + 1) x = collatzIter k (collatz x) := by
+  exact beale_collatzIter_add k 1 x
 
 lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     syracuseOdd x = collatzIter (1 + nu2 (3 * x + 1)) x := by
