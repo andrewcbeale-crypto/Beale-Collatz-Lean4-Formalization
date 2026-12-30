@@ -62,6 +62,17 @@ theorem syracuseIter38_lt_of_cumNu2_ge_62 {n : ℕ} (hn : Odd n) (hn2 : 2 ≤ n)
     conv_rhs => rw [h_eq, pow_succ]
   have h_double : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) ≤ 2 * 3 ^ 38 * n + (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 := by
     nlinarith
+  have h_gap : 3 ^ 38 - 1 + 2 * (2 * 3 ^ 38) < 2 * 2 ^ 62 := by norm_num
+  have h_n_step : (3 ^ 38 - 1) + 2 * (2 * 3 ^ 38) < 2 * 2 ^ cumNu2 n 38 := by omega
+  have h_mul_n : (3 ^ 38 - 1) * n + 2 * 3 ^ 38 * (2 * n) < 2 ^ cumNu2 n 38 * (2 * n) := by
+    nlinarith
+  have h_strict : 2 * 3 ^ 38 * n + (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 < 2 ^ cumNu2 n 38 * (2 * n) := by
+    have h_2pow : 2 ^ 62 ≤ 2 ^ cumNu2 n 38 := h_pow62
+    have h_c1 : (3 ^ 38 - 1) < 2 * (2 ^ cumNu2 n 38 - 2 * 3 ^ 38) := by omega
+    nlinarith
+  have h_lt_mul : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) < 2 ^ cumNu2 n 38 * (2 * n) :=
+    lt_of_le_of_lt h_double h_strict
+  nlinarith
   have h_num : 2 * 3 ^ 38 < 2 ^ 62 := by norm_num
   have h_gap : 3 ^ 38 - 1 < 2 * (2 ^ 62 - 2 * 3 ^ 38) := by norm_num
   nlinarith
