@@ -59,3 +59,6 @@ import BealeCollatz.RatCosAnalyticBound
 
 import BealeCollatz.FejerTentDischarge
 #print axioms BealeCollatz.FejerTentDischarge.beale_collatz_step9b_tent_free_closure
+
+import BealeCollatz.WeylGeometricInstantiation
+#print axioms BealeCollatz.WeylGeometricInstantiation.beale_collatz_step9c_weyl_floor_instantiated_closure

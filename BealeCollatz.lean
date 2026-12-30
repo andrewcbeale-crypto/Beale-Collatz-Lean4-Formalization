@@ -50,3 +50,5 @@ import BealeCollatz.FejerRatPolyApprox
 import BealeCollatz.RatCosAnalyticBound
 
 import BealeCollatz.FejerTentDischarge
+
+import BealeCollatz.WeylGeometricInstantiation
