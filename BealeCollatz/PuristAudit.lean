@@ -71,3 +71,6 @@ import BealeCollatz.FourBandShellSplit
 
 import BealeCollatz.WeylBoundaryTruncation
 #print axioms BealeCollatz.WeylBoundaryTruncation.beale_collatz_step9_3_trunc_discharged_closure
+
+import BealeCollatz.DiagonalPairedSwapPartition
+#print axioms BealeCollatz.DiagonalPairedSwapPartition.beale_collatz_step9_1_diag_split_closure

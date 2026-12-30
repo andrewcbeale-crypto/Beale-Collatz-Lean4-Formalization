@@ -58,3 +58,5 @@ import BealeCollatz.Diagonal44Instantiation
 import BealeCollatz.FourBandShellSplit
 
 import BealeCollatz.WeylBoundaryTruncation
+
+import BealeCollatz.DiagonalPairedSwapPartition
