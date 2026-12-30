@@ -37,8 +37,8 @@ theorem not_ghostSurvives_of_mod_four_eq_one {x : ℕ} (hx5 : 5 ≤ x) (hmod : x
 def concreteCRTSurvivor (_B_s x : ℕ) : Prop :=
   Odd x ∧
   x % 4 = 3 ∧
-  ¬ (32 ≤ cumNu2 x 19 ∨ 62 ≤ cumNu2 x 38 ∨ 92 ≤ cumNu2 x 57 ∨
-     122 ≤ cumNu2 x 76 ∨ 152 ≤ cumNu2 x 95 ∨ 182 ≤ cumNu2 x 114) ∧
+  (3 ^ 114 ≤ x → ¬ (32 ≤ cumNu2 x 19 ∨ 62 ≤ cumNu2 x 38 ∨ 92 ≤ cumNu2 x 57 ∨
+     122 ≤ cumNu2 x 76 ∨ 152 ≤ cumNu2 x 95 ∨ 182 ≤ cumNu2 x 114)) ∧
   ¬ ∃ (q k m S C j : ℕ), 1 ≤ q ∧ k < 512 ∧ x = 1024 * q + (2 * k + 1) ∧
       3 ^ m < 2 ^ S ∧ C < (2 ^ S - 3 ^ m) * 1024 ∧ 2 ^ S * collatzIter j x = 3 ^ m * x + C
 
@@ -57,8 +57,8 @@ theorem oddGhostSurvives_imp_concreteCRTSurvivor
       exact not_ghostSurvives_of_mod_four_eq_one hx5 h1 hsurv.2
     · omega
   refine ⟨hsurv.1, hmod3, ?_, ?_⟩
-  · intro h_drop
-    exact not_ghostSurvives_block19_j1_to_j6 hsurv.1 hx2 h_drop hsurv.2
+  · intro h_large h_drop
+    exact not_ghostSurvives_block19_j1_to_j6 hsurv.1 h_large h_drop hsurv.2
   · rintro ⟨q, k, m, S, C, j, hq, hk, hdecomp, hpow, hC, haff⟩
     exact not_ghostSurvives_of_mod1024_affine_drop x q k m S C j hq hk hdecomp hpow hC haff hsurv.2
 
