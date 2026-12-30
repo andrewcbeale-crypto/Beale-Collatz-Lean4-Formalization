@@ -118,3 +118,6 @@ import BealeCollatz.ValuationPathInjection
 #print axioms BealeCollatz.ValuationPathInjection.same_valuation_history_imp_mod_two_pow
 import BealeCollatz.ModTwoPowShellPoolBound
 #print axioms BealeCollatz.ModTwoPowShellPoolBound.mod19n_shell_pool_corollary
+
+import BealeCollatz.BealeMod6nCycleGate
+#print axioms BealeCollatz.BealeMod6nCycleGate.beale_mod6n_cycle_gate

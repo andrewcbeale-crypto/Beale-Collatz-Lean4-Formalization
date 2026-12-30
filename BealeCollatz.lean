@@ -89,3 +89,5 @@ import BealeCollatz.BealeFiniteFuelPincer
 
 import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ModTwoPowShellPoolBound
+
+import BealeCollatz.BealeMod6nCycleGate
