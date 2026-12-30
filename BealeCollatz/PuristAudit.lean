@@ -65,3 +65,6 @@ import BealeCollatz.WeylGeometricInstantiation
 
 import BealeCollatz.Diagonal44Instantiation
 #print axioms BealeCollatz.Diagonal44Instantiation.beale_collatz_step10_diag44_instantiated_closure
+
+import BealeCollatz.FourBandShellSplit
+#print axioms BealeCollatz.FourBandShellSplit.beale_collatz_step11_four_band_split_closure
