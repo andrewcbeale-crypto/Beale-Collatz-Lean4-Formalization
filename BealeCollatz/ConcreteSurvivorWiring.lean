@@ -61,10 +61,14 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     have h_nu : cumNu2 n (S + 1) = cumNu2 n S + nu2 (3 * syracuseIter S n + 1) := rfl
     have h_odd_S : Odd (syracuseIter S n) := odd_syracuseIter S n hn
     have h_idx : S + 1 + cumNu2 n (S + 1) =
-        (S + cumNu2 n S) + (1 + nu2 (3 * syracuseIter S n + 1)) := by
+        (1 + nu2 (3 * syracuseIter S n + 1)) + (S + cumNu2 n S) := by
       rw [h_nu]; ring
-    rw [h_step, h_idx]
-    rw [trusted_collatzIter_add, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
+    have h_add_iter : ∀ a b y : ℕ, collatzIter (a + b) y = collatzIter a (collatzIter b y) := by
+      intro a b y
+      induction a with
+      | zero => simp [collatzIter]
+      | succ a iha => simp [Nat.succ_add, collatzIter, iha]
+    rw [h_step, h_idx, h_add_iter, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
 
 /-- **Concrete Ghost-Survivor Predicate**:
 An integer `n` is a non-descending survivor if no accelerated Syracuse iterate `syracuseIter S n`
