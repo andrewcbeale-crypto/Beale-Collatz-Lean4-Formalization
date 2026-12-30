@@ -66,3 +66,5 @@ import BealeCollatz.ZeroBaseFloorUnification
 import BealeCollatz.FourBandFourierIdentity
 
 import BealeCollatz.ConcreteDiagonalWaveBounds
+
+import BealeCollatz.FinalSpectralClosureBridge

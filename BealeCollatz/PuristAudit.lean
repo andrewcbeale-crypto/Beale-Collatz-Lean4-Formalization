@@ -83,3 +83,6 @@ import BealeCollatz.FourBandFourierIdentity
 
 import BealeCollatz.ConcreteDiagonalWaveBounds
 #print axioms BealeCollatz.ConcreteDiagonalWaveBounds.beale_collatz_phaseC_twin_hypercube_closure
+
+import BealeCollatz.FinalSpectralClosureBridge
+#print axioms BealeCollatz.FinalSpectralClosureBridge.beale_collatz_phaseD_spectral_carry_closure
