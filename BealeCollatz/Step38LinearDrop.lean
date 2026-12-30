@@ -63,6 +63,7 @@ theorem syracuseIter38_lt_of_cumNu2_ge_62 {n : ℕ} (hn : Odd n) (hn2 : 2 ≤ n)
   have h_double : 2 ^ cumNu2 n 38 * (2 * syracuseIter 38 n) ≤ 2 * 3 ^ 38 * n + (3 ^ 38 - 1) * 2 ^ cumNu2 n 38 := by
     nlinarith
   have h_num : 2 * 3 ^ 38 < 2 ^ 62 := by norm_num
+  have h_gap : 3 ^ 38 - 1 < 2 * (2 ^ 62 - 2 * 3 ^ 38) := by norm_num
   nlinarith
 theorem not_ghostSurvives_of_mod_2_pow_63_cumNu2_62 {n r : ℕ} (hr : Odd r) (hn2 : 2 ≤ n)
     (hnu : cumNu2 r 38 = 62) (h_cong : n % 2 ^ 63 = r % 2 ^ 63) :

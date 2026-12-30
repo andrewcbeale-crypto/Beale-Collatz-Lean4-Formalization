@@ -5,7 +5,7 @@ import BealeCollatz.ShellMeasureBridge
 
 namespace BealeCollatz.ConcreteShellWeight
 
-open BealeCollatz.TrustedCore
+open BealeCollatz BealeCollatz.TrustedCore
 open BealeCollatz.ShellMeasureBridge
 open BealeCollatz.ConcreteSurvivorWiring
 
