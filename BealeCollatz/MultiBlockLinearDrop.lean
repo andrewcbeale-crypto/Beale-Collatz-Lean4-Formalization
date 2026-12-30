@@ -22,7 +22,7 @@ theorem not_ghostSurvives_of_mod_two_pow_linear_drop {n r S Q : ℕ}
   have h_nu_n : cumNu2 n S = Q := by
     rw [← hnu]; exact (theorem_115a_cumNu2_congr_two_pow n r S hr h_mod1).1
   have hn_odd : Odd n := by
-    have h_mod2 : n % 2 = r % 2 := by omega
+    have h_mod2 : n % 2 = r % 2 := mod_two_pow_le (Nat.succ_pos Q) h_cong
     exact Nat.odd_iff.mpr (by rw [h_mod2]; exact Nat.odd_iff.mp hr)
   intro hsurv
   exact hsurv ⟨S, syracuseIter_lt_of_two_mul_three_pow_lt hn_odd hn2 h_thresh (by omega)⟩
