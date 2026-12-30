@@ -82,3 +82,5 @@ import BealeCollatz.ZeroCliffShellBridge
 import BealeCollatz.ConcreteCRTFilter
 
 import BealeCollatz.BealeChainingTheorem
+
+import BealeCollatz.Block19nGeneralization

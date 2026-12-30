@@ -107,3 +107,6 @@ import BealeCollatz.ConcreteCRTFilter
 
 import BealeCollatz.BealeChainingTheorem
 #print axioms BealeCollatz.BealeChainingTheorem.syracuseOdd_four_mul_add_one
+
+import BealeCollatz.Block19nGeneralization
+#print axioms BealeCollatz.Block19nGeneralization.beale_collatz_block19n_half_contraction_closure
