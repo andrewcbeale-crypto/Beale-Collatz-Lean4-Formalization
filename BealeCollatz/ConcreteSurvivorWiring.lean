@@ -61,7 +61,7 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
     have h_nu : cumNu2 n (S + 1) = cumNu2 n S + nu2 (3 * syracuseIter S n + 1) := rfl
     have h_odd_S : Odd (syracuseIter S n) := odd_syracuseIter S n hn
     have h_idx : S + 1 + cumNu2 n (S + 1) =
-        (1 + nu2 (3 * syracuseIter S n + 1)) + (S + cumNu2 n S) := by
+        (S + cumNu2 n S) + (1 + nu2 (3 * syracuseIter S n + 1)) := by
       rw [h_nu]; ring
     rw [h_step, h_idx]
     rw [trusted_collatzIter_add, ← ih, syracuseOdd_eq_collatzIter _ h_odd_S]
