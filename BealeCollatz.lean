@@ -86,3 +86,5 @@ import BealeCollatz.BealeChainingTheorem
 import BealeCollatz.Block19nGeneralization
 
 import BealeCollatz.OddMod4ShellBound
+
+import BealeCollatz.EscapeeEradicationLock

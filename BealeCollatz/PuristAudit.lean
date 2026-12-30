@@ -113,3 +113,6 @@ import BealeCollatz.Block19nGeneralization
 
 import BealeCollatz.OddMod4ShellBound
 #print axioms BealeCollatz.OddMod4ShellBound.rawSurvivorCount_concreteCRT_le_quarter_shell
+
+import BealeCollatz.EscapeeEradicationLock
+#print axioms BealeCollatz.EscapeeEradicationLock.potential_escapee_complete_lock
