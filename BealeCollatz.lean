@@ -56,3 +56,5 @@ import BealeCollatz.WeylGeometricInstantiation
 import BealeCollatz.Diagonal44Instantiation
 
 import BealeCollatz.FourBandShellSplit
+
+import BealeCollatz.WeylBoundaryTruncation

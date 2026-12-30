@@ -68,3 +68,6 @@ import BealeCollatz.Diagonal44Instantiation
 
 import BealeCollatz.FourBandShellSplit
 #print axioms BealeCollatz.FourBandShellSplit.beale_collatz_step11_four_band_split_closure
+
+import BealeCollatz.WeylBoundaryTruncation
+#print axioms BealeCollatz.WeylBoundaryTruncation.beale_collatz_step9_3_trunc_discharged_closure
