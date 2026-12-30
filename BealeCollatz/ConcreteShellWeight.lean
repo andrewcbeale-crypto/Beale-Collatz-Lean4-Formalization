@@ -27,7 +27,7 @@ lemma concreteShellWeight_nonneg (x : ℕ) : 0 ≤ concreteShellWeight x := by
 
 theorem not_oddGhostSurvives_descends (n : ℕ) (hn : 2 ^ 71 ≤ n) (hodd : n % 2 = 1)
     (hnsurv : ¬ oddGhostSurvives n) :
-    ∃ m : ℕ, m < n ∧ 1 ≤ m ∧ ∃ j : ℕ, collatzIter j n = m := by
+    ∃ m : ℕ, m < n ∧ 1 ≤ m ∧ ∃ j : ℕ, TrustedCore.collatzIter j n = m := by
   have hn_odd : Odd n := Nat.odd_iff.mpr hodd
   have hns : ¬ ghostSurvives n := fun hs => hnsurv ⟨hn_odd, hs⟩
   exact not_ghostSurvives_descends n hn hodd hns

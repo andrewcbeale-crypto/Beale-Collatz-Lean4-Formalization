@@ -1,5 +1,6 @@
 import BealeCollatz.ConcreteWitnessConstruction
 namespace BealeCollatz.DiagonalShellClosure
+open BealeCollatz.ConcreteWitnessConstruction
 theorem diagonal_twin_plus_lone_wolf_lt_840 (r k : ℕ) (hk : 44 ≤ k) :
     |Real.cos (Real.pi * (((3 ^ r : ℕ) : ℝ) / 4))| + (((loneWolfStep k).1 + (loneWolfStep k).2 : ℚ) : ℝ) < ((840 / 1000 : ℚ) : ℝ) := by
   have htwin := paired_swap_real_cos_lt_rat_708 r
