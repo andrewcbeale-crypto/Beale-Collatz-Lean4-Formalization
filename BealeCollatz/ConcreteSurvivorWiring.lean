@@ -6,10 +6,8 @@ namespace BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.TrustedCore
 
 private theorem beale_collatzIter_add (a b x : ℕ) :
-    TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) := by
-  induction a with
-  | zero => simp [TrustedCore.collatzIter]
-  | succ a _ => simp [Nat.succ_add, TrustedCore.collatzIter]
+    TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) :=
+  trusted_collatzIter_add a b x
 
 private theorem beale_collatzStep_odd (x : ℕ) (hx : Odd x) :
     TrustedCore.collatz x = 3 * x + 1 := by
