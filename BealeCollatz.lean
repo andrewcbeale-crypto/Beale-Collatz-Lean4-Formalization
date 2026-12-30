@@ -84,3 +84,5 @@ import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.BealeChainingTheorem
 
 import BealeCollatz.Block19nGeneralization
+
+import BealeCollatz.OddMod4ShellBound
