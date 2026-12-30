@@ -23,6 +23,10 @@ private theorem beale_collatzIter_add (a b x : ℕ) :
   induction a with
   | zero => simp [collatzIter]
   | succ a ih => simp [Nat.succ_add, collatzIter, ih]
+private theorem beale_collatzIter_succ (k x : ℕ) :
+    collatzIter (k + 1) x = collatz (collatzIter k x) := by
+  rw [Nat.add_comm]; rfl
+
 lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
     syracuseOdd x = collatzIter (1 + nu2 (3 * x + 1)) x := by
   have hodd_mod : x % 2 = 1 := Nat.odd_iff.mp hx
@@ -44,7 +48,7 @@ lemma syracuseOdd_eq_collatzIter (x : ℕ) (hx : Odd x) :
         rcases hdv with ⟨c, hc⟩
         refine ⟨c, ?_⟩
         rw [hc, pow_succ', mul_assoc, Nat.mul_div_cancel_left _ (by decide)]
-      rw [trusted_collatzIter_succ]
+      rw [beale_collatzIter_succ]
       unfold collatz
       rw [if_pos heven, ih (m / 2) hsub, Nat.div_div_eq_div_mul, ← pow_succ']
   have hdvd_nu : 2 ^ nu2 (3 * x + 1) ∣ 3 * x + 1 := by
