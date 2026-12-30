@@ -88,3 +88,5 @@ import BealeCollatz.Block19nGeneralization
 import BealeCollatz.OddMod4ShellBound
 
 import BealeCollatz.EscapeeEradicationLock
+
+import BealeCollatz.BealeFiniteFuelPincer

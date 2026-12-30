@@ -116,3 +116,6 @@ import BealeCollatz.OddMod4ShellBound
 
 import BealeCollatz.EscapeeEradicationLock
 #print axioms BealeCollatz.EscapeeEradicationLock.potential_escapee_complete_lock
+
+import BealeCollatz.BealeFiniteFuelPincer
+#print axioms BealeCollatz.BealeFiniteFuelPincer.beale_finite_fuel_pincer_theorem
