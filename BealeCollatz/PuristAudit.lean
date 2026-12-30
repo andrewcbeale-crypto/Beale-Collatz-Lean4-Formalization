@@ -119,3 +119,6 @@ import BealeCollatz.EscapeeEradicationLock
 
 import BealeCollatz.BealeFiniteFuelPincer
 #print axioms BealeCollatz.BealeFiniteFuelPincer.beale_finite_fuel_pincer_theorem
+
+import BealeCollatz.ValuationPathInjection
+#print axioms BealeCollatz.ValuationPathInjection.same_valuation_history_imp_mod_two_pow

@@ -90,3 +90,5 @@ import BealeCollatz.OddMod4ShellBound
 import BealeCollatz.EscapeeEradicationLock
 
 import BealeCollatz.BealeFiniteFuelPincer
+
+import BealeCollatz.ValuationPathInjection
