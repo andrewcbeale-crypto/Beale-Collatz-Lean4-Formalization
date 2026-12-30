@@ -9,7 +9,7 @@ private theorem beale_collatzIter_add (a b x : ℕ) :
     TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) := by
   induction a with
   | zero => simp [TrustedCore.collatzIter]
-  | succ a ih => simp [Nat.succ_add, TrustedCore.collatzIter, ih]
+  | succ a _ => simp [Nat.succ_add, TrustedCore.collatzIter]
 
 private theorem beale_collatzStep_odd (x : ℕ) (hx : Odd x) :
     TrustedCore.collatz x = 3 * x + 1 := by
@@ -88,23 +88,21 @@ theorem not_ghostSurvives_of_syracuse_lt {n S : ℕ} (hn : Odd n)
   rw [← syracuseIter_eq_collatzIter S n hn]
   exact hlt
 
+private lemma trusted_collatzIter_pos : ∀ (j m : ℕ), 1 ≤ m → 1 ≤ TrustedCore.collatzIter j m
+  | 0, _, hm => hm
+  | k + 1, m, hm => by
+    simp only [TrustedCore.collatzIter]
+    apply trusted_collatzIter_pos k
+    unfold TrustedCore.collatz
+    split_ifs <;> omega
+
 /-- **Key 2 Unconditional Descent Bridge (`0 sorry`)**: -/
-theorem not_ghostSurvives_descends (n : ℕ) (_hn : 2 ^ 71 ≤ n) (hodd : n % 2 = 1)
+theorem not_ghostSurvives_descends (n : ℕ) (_hn : 2 ^ 71 ≤ n) (_hodd : n % 2 = 1)
     (hnsurv : ¬ ghostSurvives n) :
     ∃ m : ℕ, m < n ∧ 1 ≤ m ∧ ∃ j : ℕ, TrustedCore.collatzIter j n = m := by
   unfold ghostSurvives at hnsurv
   push_neg at hnsurv
   obtain ⟨j, hlt⟩ := hnsurv
-  have hm_pos : 1 ≤ TrustedCore.collatzIter j n := by
-    have hn_pos : 1 ≤ n := by omega
-    clear hlt
-    induction j generalizing n with
-    | zero => exact hn_pos
-    | succ k ih =>
-      simp only [TrustedCore.collatzIter]
-      apply ih
-      unfold TrustedCore.collatz
-      split_ifs with hev <;> omega
-  exact ⟨TrustedCore.collatzIter j n, hlt, hm_pos, j, rfl⟩
+  exact ⟨TrustedCore.collatzIter j n, hlt, trusted_collatzIter_pos j n (by omega), j, rfl⟩
 
 end BealeCollatz.ConcreteSurvivorWiring
