@@ -13,21 +13,17 @@ import BealeCollatz.ConcreteFejerGhostBridge
 
 import BealeCollatz.ConcreteWitnessConstruction
 
-import BealeCollatz.FejerMidpoint
 
 import BealeCollatz.FinalUnconditionalClosure
 
-import BealeCollatz.FejerCharSumMajorization
 
 import BealeCollatz.ZeroCliffModulusCollapse
 
 import BealeCollatz.ConcreteShellWeight
 
-import BealeCollatz.FejerSpectralSplit
 
 import BealeCollatz.MonotoneStreakBound
 
-import BealeCollatz.LoneWolfMeasureBound
 
 import BealeCollatz.FejerShellInstantiation
 
