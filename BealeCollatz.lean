@@ -62,3 +62,5 @@ import BealeCollatz.WeylBoundaryTruncation
 import BealeCollatz.DiagonalPairedSwapPartition
 
 import BealeCollatz.ZeroBaseFloorUnification
+
+import BealeCollatz.FourBandFourierIdentity

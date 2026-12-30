@@ -77,3 +77,6 @@ import BealeCollatz.DiagonalPairedSwapPartition
 
 import BealeCollatz.ZeroBaseFloorUnification
 #print axioms BealeCollatz.ZeroBaseFloorUnification.beale_collatz_phaseA_unified_1_to_infty_closure
+
+import BealeCollatz.FourBandFourierIdentity
+#print axioms BealeCollatz.FourBandFourierIdentity.beale_collatz_phaseB_four_band_eliminated_closure
