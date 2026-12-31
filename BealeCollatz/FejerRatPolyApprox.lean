@@ -114,13 +114,13 @@ theorem abs_real_fejer_sub_rat_poly_le
           have h_card : ∀ m ∈ Finset.range H, ((Finset.range H).filter (fun n => m ≠ n)).card = H - 1 := by
             intro m hm
             have h_eq : (Finset.range H).filter (fun n => m ≠ n) = (Finset.range H).erase m := by
-              ext n; simp [ne_comm]
+              ext n; simp only [Finset.mem_filter, Finset.mem_erase, ne_comm, and_comm]
             rw [h_eq, Finset.card_erase_of_mem hm, Finset.card_range]
           simp only [Finset.sum_const, nsmul_eq_mul]
           have h_inner : ∑ m ∈ Finset.range H, (((Finset.range H).filter (fun n => m ≠ n)).card : ℝ) * ε =
               ∑ m ∈ Finset.range H, ((H - 1 : ℕ) : ℝ) * ε := by
             refine Finset.sum_congr rfl fun m hm => by rw [h_card m hm]
-          rw [h_inner, Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast
+          rw [h_inner, Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← Nat.cast_mul]
           ring
   calc |((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) - max 0 R_val|
     _ ≤ |((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) - R_val| := h_max_dist
