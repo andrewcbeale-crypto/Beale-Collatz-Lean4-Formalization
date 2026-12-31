@@ -62,12 +62,7 @@ theorem beale_collatz_step3_unconditional_closure
     11
     (fun _ _ => le_rfl)
     h_err_bound
-    (fun B_s hB _ => by
-      have h1 := h_diag_paired_swap B_s hB
-      linarith)
-    (fun B_s hB => by
-      have h1 := h_diag_paired_swap B_s (by omega)
-      linarith)
+    h_diag_paired_swap
     (fun B_s hB => by
       have h1 := h_cross_weyl B_s hB
       simp only [abs_zero, add_zero]
