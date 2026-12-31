@@ -90,7 +90,8 @@ theorem abs_real_fejer_sub_rat_poly_le
     rcases le_total R_val 0 with hR | hR
     · rw [max_eq_left hR, sub_zero]
       have h_sub : 0 ≤ ((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) - R_val := by linarith
-      rw [abs_of_nonneg hfk_nonneg, abs_of_nonneg h_sub]; linarith
+      have hfk_nonneg' : 0 ≤ ((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) := by simpa [fejerKernel_diag_offdiag_split H hH (θ : ℝ)] using hfk_nonneg
+      rw [abs_of_nonneg hfk_nonneg', abs_of_nonneg h_sub]; linarith
     · rw [max_eq_right hR]
   have h_diff : ((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) - R_val =
       ((2 : ℝ) / (H : ℝ)) * ((1 : ℝ) / (H : ℝ)) * (S_real - (S_rat : ℝ)) := by
@@ -122,7 +123,7 @@ theorem abs_real_fejer_sub_rat_poly_le
             refine Finset.sum_congr rfl fun m hm => by rw [h_card m hm]
           rw [h_inner, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
           push_cast
-          ring
+          exact le_rfl
   calc |((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) - max 0 R_val|
     _ ≤ |((2 : ℝ) / (H : ℝ)) * (1 + ((1 : ℝ) / (H : ℝ)) * S_real) - R_val| := h_max_dist
     _ = |((2 : ℝ) / (H : ℝ)) * ((1 : ℝ) / (H : ℝ)) * (S_real - (S_rat : ℝ))| := by rw [h_diff]
