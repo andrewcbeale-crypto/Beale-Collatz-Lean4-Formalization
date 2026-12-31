@@ -12,9 +12,9 @@ lemma collatzStep_pos {n : ℕ} (hn : 1 ≤ n) : 1 ≤ TrustedCore.collatz n := 
   split_ifs <;> omega
 
 lemma collatzIter_pos (k : ℕ) {n : ℕ} (hn : 1 ≤ n) : 1 ≤ TrustedCore.collatzIter k n := by
-  induction k with
+  induction k generalizing n with
   | zero => exact hn
-  | succ k ih => simpa [TrustedCore.collatzIter] using collatzStep_pos ih
+  | succ k ih => exact ih (collatzStep_pos hn)
 
 private lemma rawSurvivorCount_eq_zero_of_lt_one
     (B_s : ℕ) (S : ℕ → Prop) [DecidablePred S] (w : ℕ → ℚ)
@@ -46,7 +46,7 @@ theorem beale_collatz_zero_base_floor_closure
       · obtain ⟨k, hk⟩ := ih (n / 2) (Nat.div_lt_self (by omega) (by decide)) (by omega)
         have hstep1 : TrustedCore.collatzIter 1 n = n / 2 := by
           unfold TrustedCore.collatzIter TrustedCore.collatz
-          simp
+          simp [heven]
         exact ⟨k + 1, by rw [trusted_collatzIter_add, hstep1, hk]⟩
       · have hodd : n % 2 = 1 := by omega
         have hlog1 : 1 ≤ Nat.log2 n := (Nat.le_log2 (by omega)).mpr (by simpa using hn2)
