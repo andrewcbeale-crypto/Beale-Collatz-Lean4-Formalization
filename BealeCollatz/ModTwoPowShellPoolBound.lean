@@ -18,11 +18,11 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (c
     dsimp only at hpair
     have hm : x % 2 ^ k = y % 2 ^ k := (Prod.mk.inj hpair).1
     have hq : x / 2 ^ k = y / 2 ^ k := (Prod.mk.inj hpair).2
-    omega
+    rw [← Nat.div_add_mod x (2 ^ k), ← Nat.div_add_mod y (2 ^ k), hm, hq]
   have hsub : F.image (fun x => (x % 2 ^ k, x / 2 ^ k)) ⊆ S_rem ×ˢ Q := by
     intro p hp
     rcases Finset.mem_image.mp hp with ⟨x, hx, rfl⟩
-    simp only [Finset.mem_filter] at hx
+    rw [Finset.mem_filter] at hx
     have hx_shell := hx.1
     have hx_surv := hx.2
     have hx_bounds := Finset.mem_Ico.mp hx_shell
