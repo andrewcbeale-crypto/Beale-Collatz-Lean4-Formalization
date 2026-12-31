@@ -47,7 +47,7 @@ theorem beale_collatz_zero_base_floor_closure
         have hstep1 : TrustedCore.collatzIter 1 n = n / 2 := by
           unfold TrustedCore.collatzIter TrustedCore.collatz
           simp
-        exact ⟨k + 1, by rw [Nat.add_comm, trusted_collatzIter_add, hstep1, hk]⟩
+        exact ⟨k + 1, by rw [trusted_collatzIter_add, hstep1, hk]⟩
       · have hodd : n % 2 = 1 := by omega
         have hlog1 : 1 ≤ Nat.log2 n := (Nat.le_log2 (by omega)).mpr (by simpa using hn2)
         have hB : 2 ≤ Nat.log2 n + 1 := by omega
@@ -64,7 +64,7 @@ theorem beale_collatz_zero_base_floor_closure
           linarith
         have hzero := rawSurvivorCount_eq_zero_of_lt_one (Nat.log2 n + 1) oddGhostSurvives (w (Nat.log2 n + 1)) (h_w_nonneg _ hB) (h_w_surv _ hB) h_lt_one
         have hng : ¬ ghostSurvives n := fun hg =>
-          not_survives_of_rawSurvivorCount_eq_zero hzero n hmem ⟨Nat.odd_iff.mpr hodd, hg⟩
+          not_survives_of_rawSurvivorCount_eq_zero (Nat.log2 n + 1) n oddGhostSurvives hmem hzero ⟨Nat.odd_iff.mpr hodd, hg⟩
         unfold ghostSurvives at hng
         push_neg at hng
         obtain ⟨S, hlt⟩ := hng
