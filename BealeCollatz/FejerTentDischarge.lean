@@ -29,7 +29,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
       _ = ∑ m ∈ Finset.range 200, ∑ n ∈ (Finset.range 200).filter (fun n => m ≠ n), ((1 : ℝ) / 2) := by
           have h_card : ∀ m ∈ Finset.range 200, ((Finset.range 200).filter (fun n => m ≠ n)).card = 199 := by
             intro m hm
-            have h_eq : (Finset.range 200).filter (fun n => m ≠ n) = (Finset.range 200).erase m := by ext n; simp [ne_comm]
+            have h_eq : (Finset.range 200).filter (fun n => m ≠ n) = (Finset.range 200).erase m := by ext n; simp only [Finset.mem_filter, Finset.mem_erase, ne_comm, and_comm]
             rw [h_eq, Finset.card_erase_of_mem hm, Finset.card_range]
           simp only [Finset.sum_const, nsmul_eq_mul]
           have h_in : ∑ m ∈ Finset.range 200, (((Finset.range 200).filter (fun n => m ≠ n)).card : ℝ) * ((1 : ℝ) / 2) =
@@ -49,6 +49,10 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
   exact_mod_cast h_rat_real
 theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ fejerRatPoly 200 (driftPhase44Rat B_s x) := by
+  have h1 : (1 : ℚ) ≤ concreteShellWeight x := one_le_concreteShellWeight_of_oddGhostSurvives B_s hB x hx hsurv
+  have hpass : passes44StepCeiling x = true := by
+    unfold concreteShellWeight at h1; split_ifs at h1 with hp; exact hp; norm_num at h1
+  exact one_le_fejerRatPoly200_of_passes44 hB hx hpass
 theorem beale_collatz_step9b_tent_free_closure
     (E_diag E_cross : ℕ → ℚ) (r k : ℕ → ℕ)
     (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
