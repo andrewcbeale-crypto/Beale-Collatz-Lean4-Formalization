@@ -28,7 +28,7 @@ lemma fejer_mid_j3_envelope_le_rat {q : ℚ}
   lt_of_lt_of_le fejer_mid_j3_rational_bound hq
 
 theorem beale_collatz_step3_unconditional_closure
-    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, collatzIter k x = 1))
+    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
     (E_diag E_cross : ℕ → ℚ)
 
 
