@@ -29,7 +29,7 @@ theorem same_valuation_history_imp_mod_two_pow :
     ∀ (S x y : ℕ), Odd x → Odd y →
       (∀ i < S, nu2 (3 * syracuseIter i x + 1) = nu2 (3 * syracuseIter i y + 1)) →
       cumNu2 x S = cumNu2 y S ∧ x % 2 ^ cumNu2 x S = y % 2 ^ cumNu2 x S
-  | 0, x, y, _, _, _ => by simp [cumNu2]
+  | 0, x, y, _, _, _ => by simp [cumNu2, Nat.mod_one]
   | S + 1, x, y, hx, hy, hval => by
     have hv0 : nu2 (3 * x + 1) = nu2 (3 * y + 1) := by
       simpa [syracuseIter] using hval 0 (Nat.zero_lt_succ S)
@@ -92,6 +92,7 @@ theorem same_valuation_history_imp_mod_two_pow :
     have hdvd_xy : 2 ^ (nu2 (3 * y + 1) + cumNu2 (syracuseOdd x) S) ∣ (x - y) + (y - x) :=
       h_cop.dvd_of_dvd_mul_left hdvd_3diff
     rw [pow_add] at hdvd_xy
+    rw [hv0]
     by_cases hxy : y ≤ x
     · rw [Nat.sub_eq_zero_of_le hxy, add_zero] at hdvd_xy
       exact mod_eq_of_dvd_sub hxy hdvd_xy
