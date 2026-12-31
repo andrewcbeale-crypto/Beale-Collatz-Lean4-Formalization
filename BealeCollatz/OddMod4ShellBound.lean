@@ -27,10 +27,9 @@ theorem rawSurvivorCount_concreteCRT_le_quarter_shell (B_s : ℕ) [DecidablePred
     have hpow_hi : 2 ^ B_s = 4 * 2 ^ (B_s - 2) := by
       have hexp : B_s = 2 + (B_s - 2) := by omega
       rw [hexp, pow_add]; norm_num
-    have hx_div : x = 4 * (x / 4) + 3 := by omega
-    have hlo : 2 ^ (B_s - 3) ≤ x / 4 := by omega
-    have hhi : x / 4 < 2 ^ (B_s - 2) := by omega
-    exact Finset.mem_Ico.mpr ⟨hlo, hhi⟩
+    have hx_ge4 : 4 * 2 ^ (B_s - 3) ≤ x := by linarith [hx_bounds.1, hpow_lo]
+    have hx_lt4 : x < 4 * 2 ^ (B_s - 2) := by linarith [hx_bounds.2, hpow_hi]
+    exact Finset.mem_Ico.mpr ⟨by omega, by omega⟩
   have hcard_eq := Finset.card_image_of_injOn hinj
   have hcard_le := Finset.card_le_card hsub
   rw [Nat.card_Ico] at hcard_le
