@@ -15,7 +15,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt {n S Q : ℕ}
     simp [h0] at h_powQ
     omega
   have h_pow_half : 2 ^ (cumNu2 n S - 1) * 2 = 2 ^ cumNu2 n S := by
-    have h_eq : cumNu2 n S = (cumNu2 n S - 1) + 1 := by omega
+    have h_eq : cumNu2 n S = (cumNu2 n S - 1) + 1 := (Nat.sub_add_cancel (Nat.pos_of_ne_zero hcum_ne)).symm
     conv_rhs => rw [h_eq, pow_succ]
   have h_double : 2 ^ cumNu2 n S * (2 * syracuseIter S n) ≤
       2 * 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
