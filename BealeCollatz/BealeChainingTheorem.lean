@@ -63,12 +63,7 @@ number `x` (no matter how large) can ever land on a multiple of `3`. -/
 theorem syracuseIter_succ_mod_three_ne_zero (x s : ℕ) (hx : Odd x) :
     syracuseIter (s + 1) x % 3 ≠ 0 := by
   intro hmod
-  have hodd_s : Odd (syracuseIter s x) := by
-    induction s with
-    | zero => exact hx
-    | succ s ih =>
-      simp only [syracuseIter]
-      exact (syracuseOdd_spec (syracuseIter s x) ih).1
+  have hodd_s : Odd (syracuseIter s x) := odd_syracuseIter s x hx
   simp only [syracuseIter] at hmod
   exact no_syracuseOdd_eq_three_mul (syracuseIter s x)
     (syracuseOdd (syracuseIter s x) / 3) hodd_s (by omega)
@@ -78,12 +73,7 @@ For every odd starting number `x` and every step `s + 1` (`s ≥ 0`), the iterat
 must satisfy `syracuseIter (s + 1) x % 6 = 1 ∨ syracuseIter (s + 1) x % 6 = 5`. -/
 theorem syracuseIter_succ_mod_six (x s : ℕ) (hx : Odd x) :
     syracuseIter (s + 1) x % 6 = 1 ∨ syracuseIter (s + 1) x % 6 = 5 := by
-  have hodd_next : Odd (syracuseIter (s + 1) x) := by
-    induction s with
-    | zero => exact (syracuseOdd_spec x hx).1
-    | succ s ih =>
-      simp only [syracuseIter]
-      exact (syracuseOdd_spec (syracuseIter (s + 1) x) ih).1
+  have hodd_next : Odd (syracuseIter (s + 1) x) := odd_syracuseIter (s + 1) x hx
   have hmod2 : syracuseIter (s + 1) x % 2 = 1 := Nat.odd_iff.mp hodd_next
   have hmod3 : syracuseIter (s + 1) x % 3 ≠ 0 := syracuseIter_succ_mod_three_ne_zero x s hx
   omega

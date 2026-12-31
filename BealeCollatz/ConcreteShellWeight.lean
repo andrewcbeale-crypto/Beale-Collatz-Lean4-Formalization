@@ -49,6 +49,7 @@ theorem one_le_concreteShellWeight_of_oddGhostSurvives
     Nat.mul_le_mul_right _ hge44
   have h_sub : (x - (3 ^ 44 - 1)) * 2 ^ cumNu2 x 44 ≤ 3 ^ 44 * x := by
     rw [Nat.sub_mul]
+    have h_pos44 : 1 ≤ 3 ^ 44 := by norm_num
     omega
   have hodd_mod : x % 2 = 1 := Nat.odd_iff.mp hodd
   have hpass : passes44StepCeiling x = true := by
