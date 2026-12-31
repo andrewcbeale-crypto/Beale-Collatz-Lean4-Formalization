@@ -17,7 +17,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
     have h_abs := driftPhase44_offdiag_abs_le_one hB hx hpass hm' hn'
     have h_u_le : |((m : ℝ) - (n : ℝ)) * (driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
       have h_q : |((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x| ≤ 1 := by exact_mod_cast h_abs
-      have h_r : |(((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
+      have h_r : |Rat.cast (((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x)| ≤ 1 := by
         rw [← Rat.cast_abs]; exact Rat.cast_le.mpr h_q
       have h_eq : ((m : ℝ) - (n : ℝ)) * (driftPhase44Rat B_s x : ℝ) =
           (((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ) := by push_cast; ring
