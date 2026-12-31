@@ -40,10 +40,10 @@ theorem beale_collatz_step3_unconditional_closure
     (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 840 / 1000)
     (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 11 / 201) :
     GlobalConvergenceStatement := by
-  refine beale_global_collatz_convergence_of_fejer_weyl
+  refine global_collatz_convergence_of_fejer_weyl
+    h_barina
     oddGhostSurvives
     not_oddGhostSurvives_descends
-    h_barina
     (fun B_s hB => {
       mainTerm := (286 : ℚ) / 10 ^ 13
       errorTerm := (∑ x ∈ dyadicShell B_s, concreteShellWeight x) - (286 : ℚ) / 10 ^ 13
