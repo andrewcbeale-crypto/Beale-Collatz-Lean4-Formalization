@@ -37,6 +37,9 @@ theorem rawSurvivorCount_concreteCRT_le_quarter_shell (B_s : ℕ) (hB : 3 ≤ B_
   have hdiff : 2 ^ (B_s - 2) - 2 ^ (B_s - 3) = 2 ^ (B_s - 3) := by
     have hexp : B_s - 2 = (B_s - 3) + 1 := by omega
     rw [hexp, pow_succ]; omega
+  have hcard_congr : ((dyadicShell B_s).filter (fun x => concreteCRTSurvivor B_s x)).card =
+      (Finset.filter (concreteCRTSurvivor B_s) (dyadicShell B_s)).card := by
+    congr 1; ext x; simp
   omega
 
 end BealeCollatz.OddMod4ShellBound
