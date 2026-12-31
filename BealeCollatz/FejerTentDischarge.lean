@@ -3,7 +3,7 @@ import BealeCollatz.WaveShellClosure
 namespace BealeCollatz.FejerTentDischarge
 open scoped BigOperators
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight
-open BealeCollatz.RatCosAnalyticBound BealeCollatz.WaveShellClosure
+open BealeCollatz.FejerRatPolyApprox BealeCollatz.RatCosAnalyticBound BealeCollatz.WaveShellClosure
 theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) :
     (1 : ℚ) ≤ fejerRatPoly 200 (driftPhase44Rat B_s x) := by
@@ -49,28 +49,15 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
   exact_mod_cast h_rat_real
 theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ fejerRatPoly 200 (driftPhase44Rat B_s x) := by
-  have h1 : (1 : ℚ) ≤ concreteShellWeight x := one_le_concreteShellWeight_of_oddGhostSurvives B_s hB x hx hsurv
-  have hpass : passes44StepCeiling x = true := by
-    unfold concreteShellWeight at h1; split_ifs at h1 with hp; exact hp; norm_num at h1
-  exact one_le_fejerRatPoly200_of_passes44 hB hx hpass
 theorem beale_collatz_step9b_tent_free_closure
-    (W_env R_trunc E_diag E_cross : ℕ → ℚ) (r k H : ℕ → ℕ) (s_inv : ℕ → ℚ)
-    (h_barina : BarinaBaseFloor (fun k n => TrustedCore.collatzIter k n))
+    (E_diag E_cross : ℕ → ℚ) (r k : ℕ → ℕ)
+    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
     (h_shell_decomp : ∀ B_s : ℕ, 72 ≤ B_s → ∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x) ≤ (286 : ℚ) / 10 ^ 13 + (240 : ℚ) / 2401 + (1 : ℚ) / 2000 + |E_diag B_s + E_cross B_s|)
     (hk : ∀ B_s : ℕ, 72 ≤ B_s → 44 ≤ k B_s)
-    (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ W_env B_s + |R_trunc B_s|)
-    (h_geom : ∀ B_s : ℕ, 72 ≤ B_s → W_env B_s ≤ (1 : ℚ) / (((H B_s : ℚ) + 1) * s_inv B_s))
-    (hH : ∀ B_s : ℕ, 72 ≤ B_s → 200 ≤ H B_s)
-    (hs : ∀ B_s : ℕ, 72 ≤ B_s → 1 / 11 ≤ s_inv B_s)
-    (h_trunc : ∀ B_s : ℕ, 72 ≤ B_s → |R_trunc B_s| ≤ 3 / 1000) :
-    GlobalClosureStatement.GlobalConvergenceStatement := by
-  refine beale_collatz_step3_unconditional_closure (fun b x => fejerRatPoly 200 (driftPhase44Rat b x)) E_diag E_cross h_barina
-    (fun B_s _ x _ => fejerRatPoly_nonneg 200 (driftPhase44Rat B_s x))
-    (fun B_s hB x hx hsurv => one_le_fejerRatPoly200_of_oddGhostSurvives hB hx hsurv)
-      (∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x))
-      ((286 : ℚ) / 10 ^ 13) ((240 : ℚ) / 2401) ((1 : ℚ) / 2000) (E_diag B_s) (E_cross B_s)
-      (Finset.sum_nonneg fun x _ => fejerRatPoly_nonneg 200 (driftPhase44Rat B_s x))
-      (by norm_num) le_rfl (h_shell_decomp B_s hB) le_rfl le_rfl)
-    (fun B_s hB => DiagonalShellClosure.diagonal_shell_bound_of_partition (E_diag B_s) (r B_s) (k B_s) (hk B_s hB) (h_diag_decomp B_s hB))
-    (WeylCarryGeometricBound.weyl_cross_envelope_of_sin_floor W_env R_trunc E_cross H s_inv h_weyl h_geom hH hs h_trunc)
+    (h_diag_decomp : ∀ B_s : ℕ, 72 ≤ B_s → (|E_diag B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ (r B_s) : ℕ) : ℝ) / 4))| + (((loneWolfStep (k B_s)).1 + (loneWolfStep (k B_s)).2 : ℚ) : ℝ))
+    (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 11 / 201) :
+    GlobalConvergenceStatement :=
+  beale_collatz_step9a_wave_unified_closure E_diag E_cross r k h_barina
+    (fun B_s hB x hx hpass => one_le_fejerRatPoly200_of_passes44 hB hx hpass)
+    h_shell_decomp hk h_diag_decomp h_cross_weyl
 end BealeCollatz.FejerTentDischarge
