@@ -64,7 +64,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
           Real.cos (((m : ℝ) - (n : ℝ)) * θ) =
         ((H : ℝ) + ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
           Real.cos (((m : ℝ) - (n : ℝ)) * θ)) / (H : ℝ) := by
-      field_simp [ne_of_gt hH_pos]; ring_nf
+      field_simp [ne_of_gt hH_pos]; congr 1; refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_; congr 1; ring
     linarith
 theorem abs_real_fejer_sub_rat_poly_le
     (H : ℕ) (hH : 1 ≤ H) (θ : ℚ) (ε : ℝ) (_hε : 0 ≤ ε)
