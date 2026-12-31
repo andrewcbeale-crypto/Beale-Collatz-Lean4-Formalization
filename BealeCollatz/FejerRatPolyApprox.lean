@@ -43,7 +43,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
         have harg : Complex.I * ((m : ℝ) * θ) + -Complex.I * ((n : ℝ) * θ) =
             (((m : ℝ) - (n : ℝ)) * θ : ℝ) * Complex.I := by push_cast; ring
         rw [harg, Complex.exp_mul_I, Complex.add_re, Complex.cos_ofReal_re]
-        simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, sub_zero, add_left_eq_self]; exact Complex.sin_ofReal_im _
+        simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, mul_one, sub_zero, add_left_eq_self]; simp [Complex.sin_ofReal_im]
       rw [hdouble]
       have hsplit : ∑ m ∈ Finset.range H, ∑ n ∈ Finset.range H, Real.cos (((m : ℝ) - (n : ℝ)) * θ) =
           (∑ m ∈ Finset.range H, Real.cos (((m : ℝ) - (m : ℝ)) * θ)) +
