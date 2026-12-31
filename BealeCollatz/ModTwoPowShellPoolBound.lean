@@ -39,7 +39,8 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (c
   rw [Finset.card_product, Nat.card_Ico] at hcard_le
   have hdiff : 2 ^ (B_s - k) - 2 ^ (B_s - k - 1) = 2 ^ (B_s - k - 1) := by
     have hexp : B_s - k = (B_s - k - 1) + 1 := by omega
-    conv_lhs => arg 1; rw [hexp, pow_succ]; omega
+    conv_lhs => arg 1; rw [hexp, pow_succ]
+    omega
   rw [hcard_eq, hdiff] at hcard_le
   exact hcard_le
 
