@@ -1,10 +1,12 @@
 import BealeCollatz.FejerRatPolyApprox
 import BealeCollatz.FejerRatPolyApprox
 import BealeCollatz.FejerRatPolyApprox
+import BealeCollatz.FejerRatPolyApprox
 import Mathlib.Analysis.Calculus.Taylor
 import BealeCollatz.FejerRatPolyApprox
 import BealeCollatz.FejerShellClosure
 namespace BealeCollatz.RatCosAnalyticBound
+open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
 open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
 open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
 open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
