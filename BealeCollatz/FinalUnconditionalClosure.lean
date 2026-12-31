@@ -14,6 +14,7 @@ open BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.ConcreteFejerGhostBridge
 open BealeCollatz.ConcreteWitnessConstruction
 open BealeCollatz.ConcreteShellWeight
+open BealeCollatz.ConcreteWitnessConstruction
 
 lemma midpoint_fejer_rat_weight_ge_one {w_x : ℚ} {s M : ℝ}
     (hM : 0 < M) (hs : |s| ≤ M / 2)
