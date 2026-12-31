@@ -5,8 +5,8 @@ namespace BealeCollatz.ModTwoPowShellPoolBound
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
 open BealeCollatz.Block19nGeneralization
 
-theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) (_hk : 1 ≤ k)
-    (hB : k + 1 ≤ B_s)
+theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (concreteCRTSurvivor B_s)]
+    (_hk : 1 ≤ k) (hB : k + 1 ≤ B_s)
     (S_rem : Finset ℕ)
     (h_rem_cover : ∀ x ∈ dyadicShell B_s, concreteCRTSurvivor B_s x → x % 2 ^ k ∈ S_rem) :
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ S_rem.card * 2 ^ (B_s - k - 1) := by
@@ -22,7 +22,7 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) (_hk : 1 ≤ k)
     omega
   have hsub : F.image (fun x => (x % M, x / M)) ⊆ S_rem ×ˢ Q := by
     intro p hp
-    rcases Finset.mem_image.mp hq with ⟨x, hx, rfl⟩
+    rcases Finset.mem_image.mp hp with ⟨x, hx, rfl⟩
     have hx_shell := (Finset.mem_filter.mp hx).1
     have hx_surv := (Finset.mem_filter.mp hx).2
     have hx_bounds := Finset.mem_Ico.mp hx_shell
@@ -43,8 +43,8 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) (_hk : 1 ≤ k)
   rw [hcard_eq, hdiff] at hcard_le
   exact hcard_le
 
-theorem rawSurvivorCount_le_two_pow_of_card_le_two_pow (B_s k m : ℕ)
-    (hk : 1 ≤ k) (hmk : m ≤ k) (hB : k + 1 ≤ B_s)
+theorem rawSurvivorCount_le_two_pow_of_card_le_two_pow (B_s k m : ℕ) [DecidablePred (concreteCRTSurvivor B_s)]
+    (hk : 1 ≤ k) (_hmk : m ≤ k) (hB : k + 1 ≤ B_s)
     (S_rem : Finset ℕ) (hS_card : S_rem.card ≤ 2 ^ m)
     (h_rem_cover : ∀ x ∈ dyadicShell B_s, concreteCRTSurvivor B_s x → x % 2 ^ k ∈ S_rem) :
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ 2 ^ (B_s + m - k - 1) := by
@@ -56,13 +56,14 @@ theorem rawSurvivorCount_le_two_pow_of_card_le_two_pow (B_s k m : ℕ)
     rw [hexp, pow_add]
   linarith
 
-theorem quarter_shell_corollary (B_s : ℕ) (hB : 3 ≤ B_s) :
+theorem quarter_shell_corollary (B_s : ℕ) [DecidablePred (concreteCRTSurvivor B_s)] (hB : 3 ≤ B_s) :
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ 2 ^ (B_s - 3) := by
   have h := rawSurvivorCount_le_two_pow_of_card_le_two_pow B_s 2 0 (by norm_num) (by norm_num) hB
     {3} (by simp) (fun x _ hsurv => by simp [hsurv.2.1])
   simpa using h
 
-theorem mod19n_shell_pool_corollary (B_s n : ℕ) (hn : 1 ≤ n) (hB : 19 * n + 1 ≤ B_s)
+theorem mod19n_shell_pool_corollary (B_s n : ℕ) [DecidablePred (concreteCRTSurvivor B_s)]
+    (hn : 1 ≤ n) (hB : 19 * n + 1 ≤ B_s)
     (S_rem : Finset ℕ) (hS_card : S_rem.card ≤ 2 ^ n)
     (h_rem_cover : ∀ x ∈ dyadicShell B_s, concreteCRTSurvivor B_s x → x % 2 ^ (19 * n) ∈ S_rem) :
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ 2 ^ (B_s - 18 * n - 1) := by
