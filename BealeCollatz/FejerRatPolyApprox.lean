@@ -112,7 +112,7 @@ theorem abs_real_fejer_sub_rat_poly_le
           exact Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n), ε := by
           refine Finset.sum_le_sum fun m hm => Finset.sum_le_sum fun n hn => hcos m hm n hn
-      _ = ((H * (H - 1) : ℕ) : ℝ) * ε := by
+      _ = (H : ℝ) * ((H - 1 : ℕ) : ℝ) * ε := by
           have h_card : ∀ m ∈ Finset.range H, ((Finset.range H).filter (fun n => m ≠ n)).card = H - 1 := by
             intro m hm
             have h_eq : (Finset.range H).filter (fun n => m ≠ n) = (Finset.range H).erase m := by
