@@ -1,5 +1,5 @@
 import BealeCollatz.ConcreteWitnessConstruction
-import BealeCollatz.FejerMidpoint
+import BealeCollatz.FejerShellInstantiation
 import BealeCollatz.ConcreteShellWeight
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.Mod1024Sieve
