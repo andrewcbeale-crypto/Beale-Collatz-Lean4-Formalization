@@ -64,9 +64,16 @@ theorem beale_collatz_zero_base_floor_closure
           linarith
         have hzero := rawSurvivorCount_eq_zero_of_lt_one (Nat.log2 n + 1) oddGhostSurvives (w (Nat.log2 n + 1)) (h_w_nonneg _ hB) (h_w_surv _ hB) h_lt_one
         have hng : ¬ ghostSurvives n := fun hg =>
-          not_survives_of_rawSurvivorCount_eq_zero _ _ hzero n hmem ⟨Nat.odd_iff.mpr hodd, hg⟩
-        obtain ⟨m, hmlt, hmpos, j, hj⟩ := not_ghostSurvives_descends n (le_refl _) hodd hng
-        obtain ⟨k, hk⟩ := ih m hmlt hmpos
-        exact ⟨k + j, by rw [Nat.add_comm, trusted_collatzIter_add, hj, hk]⟩
+          not_survives_of_rawSurvivorCount_eq_zero hzero n hmem ⟨Nat.odd_iff.mpr hodd, hg⟩
+        unfold ghostSurvives at hng
+        push_neg at hng
+        obtain ⟨S, hlt⟩ := hng
+        have hn_odd : Odd n := Nat.odd_iff.mpr hodd
+        have hm_odd : Odd (TrustedCore.syracuseIter S n) := odd_syracuseIter S n hn_odd
+        have hmpos : 1 ≤ TrustedCore.syracuseIter S n := by rcases hm_odd with ⟨q, hq⟩; omega
+        have hj : TrustedCore.collatzIter (S + cumNu2 n S) n = TrustedCore.syracuseIter S n :=
+          (syracuseIter_eq_collatzIter S n hn_odd).symm
+        obtain ⟨k, hk⟩ := ih (TrustedCore.syracuseIter S n) hlt hmpos
+        exact ⟨k + (S + cumNu2 n S), by rw [Nat.add_comm, trusted_collatzIter_add, hj, hk]⟩
 
 end BealeCollatz.ZeroBaseFloorClosure
