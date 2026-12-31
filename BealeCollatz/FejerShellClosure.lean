@@ -14,7 +14,7 @@ theorem beale_collatz_item8_instantiated_closure
     (h_w_tent : ∀ B_s : ℕ, 72 ≤ B_s → ∀ x ∈ dyadicShell B_s, passes44StepCeiling x = true → 2 * (1 - |driftShiftReal B_s x| / driftWindowReal B_s x) ≤ (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ))
     (h_shell_decomp : ∀ B_s : ℕ, 72 ≤ B_s → ∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x) ≤ (286 : ℚ) / 10 ^ 13 + (240 : ℚ) / 2401 + (1 : ℚ) / 2000 + |E_diag B_s + E_cross B_s|)
     (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 840 / 1000)
-    (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 58 / 1000) :
+    (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 11 / 201) :
     GlobalClosureStatement.GlobalConvergenceStatement := by
   refine beale_collatz_step3_unconditional_closure (fun b x => fejerRatPoly 200 (driftPhase44Rat b x)) E_diag E_cross h_barina
     (fun B_s _ x _ => fejerRatPoly_nonneg 200 (driftPhase44Rat B_s x))

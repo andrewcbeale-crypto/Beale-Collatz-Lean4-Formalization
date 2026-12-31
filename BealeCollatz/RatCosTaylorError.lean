@@ -4,7 +4,7 @@ open BealeCollatz.FejerRationalPolynomial
 def cosRatLower16 (t : ℚ) : ℚ := ratCosTaylor16 t - 1 / 10 ^ 15
 def cosRatUpper16 (t : ℚ) : ℚ := ratCosTaylor16 t + 1 / 10 ^ 15
 theorem cosRatLower16_lt_upper (t : ℚ) : cosRatLower16 t < cosRatUpper16 t := by
-  unfold cosRatLower16 cosRatUpper16; norm_num
+  unfold cosRatLower16 cosRatUpper16; linarith
 theorem fejer200_offdiag_pairs_count : 200 * 199 = 39800 := rfl
 theorem fejer200_total_taylor_rounding_lt :
     ((2 : ℚ) / 200) * ((1 : ℚ) / 200) * (39800 : ℚ) * ((1 : ℚ) / 10 ^ 15) < (1 : ℚ) / 10 ^ 14 := by
