@@ -33,7 +33,7 @@ theorem shell_half_contraction_lt_one (B_s : ℕ) (hB : 5 ≤ B_s)
   have h_eq : ((2 : ℚ) ^ (B_s - 5)) * (1 / 2 : ℚ) ^ B_s = 1 / 32 := by
     have h_split : B_s = (B_s - 5) + 5 := by omega
     conv_lhs => rw [h_split]
-    rw [pow_add, one_div, inv_pow, mul_inv_rev]
+    rw [pow_add, one_div, inv_pow]
     have h_ne : ((2 : ℚ) ^ (B_s - 5)) ≠ 0 := by positivity
     field_simp [h_ne]
     norm_num
