@@ -26,7 +26,7 @@ theorem fejer_shell_bridge_unconditional (B_s : ℕ) (hB : 72 ≤ B_s) (w_rat : 
       · exact hp
       · norm_num at h1
     have hdiv : |s_shift x| / M_win x ≤ 1 / 2 :=
-      (div_le_div_iff_of_pos_right (hM_pos x hx)).mpr (by linarith [h_win x hx hpass])
+      (div_le_iff₀ (hM_pos x hx)).mpr (by linarith [h_win x hx hpass])
     have hr : (1 : ℝ) ≤ (w_rat B_s x : ℝ) := by linarith [h_w_tent x hx hpass]
     exact_mod_cast hr
   · have hsum_nonneg : 0 ≤ ∑ x ∈ dyadicShell B_s, w_rat B_s x := Finset.sum_nonneg fun x hx => h_w_nonneg x hx
