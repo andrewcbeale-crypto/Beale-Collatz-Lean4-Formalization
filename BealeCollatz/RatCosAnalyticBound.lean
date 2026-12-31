@@ -123,8 +123,7 @@ theorem driftPhase44_offdiag_abs_le_one {B_s x m n : ℕ} (hB : 72 ≤ B_s) (hx 
     rw [abs_le]; constructor <;> linarith
   have h_prod : |(m : ℝ) - (n : ℝ)| * |44 * ((1584962500721156 : ℝ) / 10 ^ 15) - (cumNu2 x 44 : ℝ)| ≤ 199 * 70 := by
     exact mul_le_mul h_mn h_num (abs_nonneg _) (by norm_num)
-  rw [div_le_one h_den]
-  linarith
+  exact (div_le_iff₀ h_den).mpr (by linarith)
 theorem fejer200_driftPhase44_real_sub_rat_lt_margin {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) :
     |((2 : ℝ) / 200) * fejerKernel 200 (driftPhase44Rat B_s x : ℝ) - (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ)| < (1 : ℝ) / 2000 := by
@@ -136,5 +135,5 @@ theorem fejer200_driftPhase44_real_sub_rat_lt_margin {B_s x : ℕ} (hB : 72 ≤ 
   have h_cast : (((m : ℝ) - (n : ℝ)) * (driftPhase44Rat B_s x : ℝ)) = ((((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℚ) : ℝ) := by
     push_cast; ring
   rw [h_cast]
-  exact abs_cos_sub_ratCosTaylor16_le _ (by simpa [h_cast] using h_abs)
+  exact abs_cos_sub_ratCosTaylor16_le _ h_abs
 end BealeCollatz.RatCosAnalyticBound
