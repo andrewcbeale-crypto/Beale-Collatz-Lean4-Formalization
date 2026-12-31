@@ -21,7 +21,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
     have h_expand : Complex.normSq (∑ m ∈ Finset.range H, Complex.exp (Complex.I * ((m : ℝ) * θ))) =
         (H : ℝ) + ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
           Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
-      have h_c := Complex.normSq_eq_conj_mul_self (∑ m ∈ Finset.range H, Complex.exp (Complex.I * ((m : ℝ) * θ)))
+      have h_c := @Complex.normSq_eq_conj_mul_self (∑ m ∈ Finset.range H, Complex.exp (Complex.I * ((m : ℝ) * θ)))
       have h_re := congrArg Complex.re h_c
       simp only [Complex.ofReal_re] at h_re
       rw [h_re]
