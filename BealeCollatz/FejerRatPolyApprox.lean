@@ -37,7 +37,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
           Complex.exp (Complex.I * ((m : ℝ) * θ)) *
             ∑ n ∈ Finset.range H, Complex.exp (-Complex.I * ((n : ℝ) * θ))).re =
           ∑ m ∈ Finset.range H, ∑ n ∈ Finset.range H, Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
-        simp only [Finset.mul_sum, Complex.sum_re]
+        simp only [Finset.mul_sum, map_sum Complex.reAddGroupHom, Complex.reAddGroupHom_apply]
         refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_
         rw [← Complex.exp_add]
         have harg : Complex.I * ((m : ℝ) * θ) + -Complex.I * ((n : ℝ) * θ) =
@@ -52,7 +52,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun m hm => ?_
         have h_erase : Finset.range H = insert m ((Finset.range H).filter (fun n => m ≠ n)) := by
-          ext n; simp [eq_comm]; tauto
+          ext n; by_cases hmn : m = n <;> simp [hmn]
         have h_not_mem : m ∉ (Finset.range H).filter (fun n => m ≠ n) := by simp
         conv_lhs => rw [h_erase]
         rw [Finset.sum_insert h_not_mem]
