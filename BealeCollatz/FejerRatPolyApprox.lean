@@ -1,5 +1,5 @@
 import BealeCollatz.RatCosTaylorError
-import BealeCollatzLemmas
+import BealeCollatz.ConcreteFejerGhostBridge
 namespace BealeCollatz.FejerRatPolyApprox
 open scoped BigOperators
 open BealeCollatz BealeCollatz.FejerRationalPolynomial BealeCollatzLemmas
