@@ -1,14 +1,7 @@
 import BealeCollatz.FejerRatPolyApprox
-import BealeCollatz.FejerRatPolyApprox
-import BealeCollatz.FejerRatPolyApprox
-import BealeCollatz.FejerRatPolyApprox
 import Mathlib.Analysis.Calculus.Taylor
-import BealeCollatz.FejerRatPolyApprox
 import BealeCollatz.FejerShellClosure
 namespace BealeCollatz.RatCosAnalyticBound
-open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
-open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
-open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
 open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
 open scoped BigOperators
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight
@@ -134,7 +127,7 @@ theorem driftPhase44_offdiag_abs_le_one {B_s x m n : ℕ} (hB : 72 ≤ B_s) (hx 
   linarith
 theorem fejer200_driftPhase44_real_sub_rat_lt_margin {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) :
-    |((2 : ℝ) / 200) * fejerKernel 200 (driftShiftReal B_s x) - (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ)| < (1 : ℝ) / 2000 := by
+    |((2 : ℝ) / 200) * fejerKernel 200 (driftPhase44Rat B_s x : ℝ) - (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ)| < (1 : ℝ) / 2000 := by
   apply fejer200_real_sub_rat_poly_lt_margin (driftPhase44Rat B_s x)
   intro m hm n hn
   have hm' : m < 200 := Finset.mem_range.mp hm
