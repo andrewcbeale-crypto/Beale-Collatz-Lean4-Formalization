@@ -6,14 +6,27 @@ namespace BealeCollatz.BealeMod6nCycleGate
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.BealeChainingTheorem BealeCollatz.ZeroBaseFloorClosure
 
-/-- **Universal `Mod-6n` Cycle Gate Theorem (`∀ n ≥ 1`, `0 sorry`)**:
-For any odd integer `x ≥ 5` lying on a periodic orbit of length `6 * n` (`n = 1 → ∞`,
-`syracuseIter (6 * n) x = x`), `x` must simultaneously satisfy:
-1. Post-step-1 `Mod-6` exclusion (`x % 6 = 1 ∨ x % 6 = 5`),
-2. Climbing `Mod-12` gate (`x % 4 = 3 → x % 12 = 7 ∨ x % 12 = 11`),
-3. Strict exponential valuation bound (`3 ^ (6 * n) < 2 ^ cumNu2 x (6 * n)`), and
-4. Exact cycle divisibility (`(2 ^ cumNu2 x (6 * n) - 3 ^ (6 * n)) * x = affineCarry x (6 * n)`). -/
-theorem beale_mod6n_cycle_gate {x n : ℕ} (hx : Odd x) (hx5 : 5 ≤ x) (hn : 1 ≤ n)
+def affineCarry (x : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | S + 1 => 3 * affineCarry x S + 2 ^ cumNu2 x S
+
+lemma syracuseIter_affine_formula (x : ℕ) (S : ℕ) (hx : Odd x) :
+    2 ^ cumNu2 x S * syracuseIter S x = 3 ^ S * x + affineCarry x S := by
+  induction S with
+  | zero => simp [cumNu2, syracuseIter, affineCarry]
+  | succ S ih =>
+    have hodd_S : Odd (syracuseIter S x) := odd_syracuseIter S x hx
+    have hspec := (syracuseOdd_spec (syracuseIter S x) hodd_S).2
+    simp only [cumNu2, syracuseIter, affineCarry, pow_add, pow_succ]
+    calc
+      2 ^ cumNu2 x S * 2 ^ nu2 (3 * syracuseIter S x + 1) * syracuseOdd (syracuseIter S x)
+          = 2 ^ cumNu2 x S * (2 ^ nu2 (3 * syracuseIter S x + 1) * syracuseOdd (syracuseIter S x)) := by ring
+      _ = 2 ^ cumNu2 x S * (3 * syracuseIter S x + 1) := by rw [hspec]
+      _ = 3 * (2 ^ cumNu2 x S * syracuseIter S x) + 2 ^ cumNu2 x S := by ring
+      _ = 3 * (3 ^ S * x + affineCarry x S) + 2 ^ cumNu2 x S := by rw [ih]
+      _ = 3 ^ S * 3 * x + (3 * affineCarry x S + 2 ^ cumNu2 x S) := by ring
+
+theorem beale_mod6n_cycle_gate {x n : ℕ} (hx : Odd x) (_hx5 : 5 ≤ x) (hn : 1 ≤ n)
     (hcyc : syracuseIter (6 * n) x = x) :
     (x % 6 = 1 ∨ x % 6 = 5) ∧
     (x % 4 = 3 → x % 12 = 7 ∨ x % 12 = 11) ∧
@@ -32,7 +45,6 @@ theorem beale_mod6n_cycle_gate {x n : ℕ} (hx : Odd x) (hx5 : 5 ≤ x) (hn : 1 
   have haff := syracuseIter_affine_formula x (6 * n) hx
   rw [hcyc] at haff
   have hC_pos : 1 ≤ affineCarry x (6 * n) := by
-    have h6n_ne : 6 * n ≠ 0 := by omega
     cases h6n : 6 * n with
     | zero => omega
     | succ k =>
