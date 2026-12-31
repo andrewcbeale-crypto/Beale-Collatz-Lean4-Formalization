@@ -1,4 +1,5 @@
 import BealeCollatz.ConcreteWitnessConstruction
+import BealeCollatz.FejerMidpoint
 import BealeCollatz.ConcreteShellWeight
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.Mod1024Sieve
@@ -13,8 +14,10 @@ open BealeCollatz.ShellMeasureBridge
 open BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.ConcreteFejerGhostBridge
 open BealeCollatz.ConcreteWitnessConstruction
+open BealeCollatz.FejerMidpoint
 open BealeCollatz.ConcreteShellWeight
 open BealeCollatz.ConcreteWitnessConstruction
+open BealeCollatz.FejerMidpoint
 
 lemma midpoint_fejer_rat_weight_ge_one {w_x : ℚ} {s M : ℝ}
     (hM : 0 < M) (hs : |s| ≤ M / 2)
