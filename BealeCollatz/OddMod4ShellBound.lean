@@ -11,14 +11,16 @@ theorem rawSurvivorCount_concreteCRT_le_quarter_shell (B_s : ℕ) [DecidablePred
       (Finset.filter (concreteCRTSurvivor B_s) (dyadicShell B_s)) := by
     intro x hx y hy hdiv
     dsimp only at hdiv
-    have hx4 : x % 4 = 3 := (Finset.mem_filter.mp hx).2.2.1
-    have hy4 : y % 4 = 3 := (Finset.mem_filter.mp hy).2.2.1
+    simp only [Finset.mem_filter] at hx hy
+    have hx4 : x % 4 = 3 := hx.2.2.1
+    have hy4 : y % 4 = 3 := hy.2.2.1
     omega
   have hsub : (Finset.filter (concreteCRTSurvivor B_s) (dyadicShell B_s)).image (fun x => x / 4) ⊆
       Finset.Ico (2 ^ (B_s - 3)) (2 ^ (B_s - 2)) := by
     intro q hq
     rcases Finset.mem_image.mp hq with ⟨x, hx, rfl⟩
-    have hx_mem := Finset.mem_Ico.mp (Finset.mem_filter.mp hx).1
+    simp only [Finset.mem_filter] at hx
+    have hx_mem := Finset.mem_Ico.mp hx.1
     have hpow_lo : 2 ^ (B_s - 1) = 4 * 2 ^ (B_s - 3) := by
       have hexp : B_s - 1 = 2 + (B_s - 3) := by omega
       rw [hexp, pow_add]; norm_num
