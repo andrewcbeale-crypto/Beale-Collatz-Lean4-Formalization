@@ -1,8 +1,8 @@
 import BealeCollatz.Block19nGeneralization
 
-namespace BealeCollatz.ModTwoPowShellPoolBound
+namespace BealeCollatz.2 ^ kodTwoPowShellPoolBound
 
-open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
+open BealeCollatz BealeCollatz.Shell2 ^ keasureBridge BealeCollatz.ConcreteCRTFilter
 open BealeCollatz.Block19nGeneralization
 
 theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (concreteCRTSurvivor B_s)]
@@ -11,28 +11,26 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (c
     (h_rem_cover : ∀ x ∈ dyadicShell B_s, concreteCRTSurvivor B_s x → x % 2 ^ k ∈ S_rem) :
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ S_rem.card * 2 ^ (B_s - k - 1) := by
   unfold rawSurvivorCount
-  let M := 2 ^ k
   let F := Finset.filter (concreteCRTSurvivor B_s) (dyadicShell B_s)
   let Q := Finset.Ico (2 ^ (B_s - k - 1)) (2 ^ (B_s - k))
-  have hinj : Set.InjOn (fun x => (x % M, x / M)) F := by
+  have hinj : Set.InjOn (fun x => (x % 2 ^ k, x / 2 ^ k)) F := by
     intro x _ y _ hpair
     dsimp only at hpair
-    have hm : x % M = y % M := (Prod.mk.inj hpair).1
-    have hq : x / M = y / M := (Prod.mk.inj hpair).2
+    have hm : x % 2 ^ k = y % 2 ^ k := (Prod.mk.inj hpair).1
+    have hq : x / 2 ^ k = y / 2 ^ k := (Prod.mk.inj hpair).2
     omega
-  have hsub : F.image (fun x => (x % M, x / M)) ⊆ S_rem ×ˢ Q := by
+  have hsub : F.image (fun x => (x % 2 ^ k, x / 2 ^ k)) ⊆ S_rem ×ˢ Q := by
     intro p hp
     rcases Finset.mem_image.mp hp with ⟨x, hx, rfl⟩
     have hx_shell := (Finset.mem_filter.mp hx).1
     have hx_surv := (Finset.mem_filter.mp hx).2
     have hx_bounds := Finset.mem_Ico.mp hx_shell
-    have hpow_lo : 2 ^ (B_s - 1) = M * 2 ^ (B_s - k - 1) := by
+    have hpow_lo : 2 ^ (B_s - 1) = 2 ^ k * 2 ^ (B_s - k - 1) := by
       have hexp : B_s - 1 = k + (B_s - k - 1) := by omega
       rw [hexp, pow_add]
-    have hpow_hi : 2 ^ B_s = M * 2 ^ (B_s - k) := by
+    have hpow_hi : 2 ^ B_s = 2 ^ k * 2 ^ (B_s - k) := by
       have hexp : B_s = k + (B_s - k) := by omega
       conv_lhs => rw [hexp, pow_add]
-      rfl
     exact Finset.mem_product.mpr
       ⟨h_rem_cover x hx_shell hx_surv, Finset.mem_Ico.mpr ⟨(Nat.le_div_iff_mul_le (by positivity)).mpr (by linarith [hx_bounds.1, hpow_lo]), (Nat.div_lt_iff_lt_mul (by positivity)).mpr (by linarith [hx_bounds.2, hpow_hi])⟩⟩
   have hcard_eq := Finset.card_image_of_injOn hinj
@@ -74,4 +72,4 @@ theorem mod19n_shell_pool_corollary (B_s n : ℕ) [DecidablePred (concreteCRTSur
   have hexp : B_s + n - 19 * n - 1 = B_s - 18 * n - 1 := by omega
   rwa [hexp] at h
 
-end BealeCollatz.ModTwoPowShellPoolBound
+end BealeCollatz.2 ^ kodTwoPowShellPoolBound
