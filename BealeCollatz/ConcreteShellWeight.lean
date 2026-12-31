@@ -54,7 +54,8 @@ theorem one_le_concreteShellWeight_of_oddGhostSurvives
   have hodd_mod : x % 2 = 1 := Nat.odd_iff.mp hodd
   have hpass : passes44StepCeiling x = true := by
     unfold passes44StepCeiling
-    simp [hodd_mod, h_sub]
+    simp [hodd_mod]
+    exact h_sub
   unfold concreteShellWeight
   rw [if_pos hpass]
 
