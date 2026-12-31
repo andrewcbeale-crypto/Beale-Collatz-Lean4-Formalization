@@ -13,6 +13,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt {n S Q : ℕ}
   have hcum_ne : cumNu2 n S ≠ 0 := by
     intro h0
     simp [h0] at h_powQ
+    have hpos3 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
     omega
   have h_pow_half : 2 ^ (cumNu2 n S - 1) * 2 = 2 ^ cumNu2 n S := by
     have h_eq : cumNu2 n S = (cumNu2 n S - 1) + 1 := (Nat.sub_add_cancel (Nat.pos_of_ne_zero hcum_ne)).symm
