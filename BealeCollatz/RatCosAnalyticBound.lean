@@ -1,7 +1,9 @@
+import BealeCollatz.FejerRatPolyApprox
 import Mathlib.Analysis.Calculus.Taylor
 import BealeCollatz.FejerRatPolyApprox
 import BealeCollatz.FejerShellClosure
 namespace BealeCollatz.RatCosAnalyticBound
+open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerRatPolyApprox
 open scoped BigOperators
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight
 theorem iteratedDeriv_cos_even (k : ℕ) : iteratedDeriv (2 * k) Real.cos = fun x => (-1 : ℝ) ^ k * Real.cos x := by
