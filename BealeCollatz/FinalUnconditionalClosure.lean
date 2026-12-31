@@ -28,7 +28,14 @@ lemma midpoint_fejer_rat_weight_ge_one {w_x : ℚ} {s M : ℝ}
 lemma fejer_mid_j3_envelope_le_rat {q : ℚ}
     (hq : ((1067 : ℚ) / 1250 : ℝ) ≤ (q : ℝ)) :
     2 / (16 * (Real.sin (Real.pi / 8)) ^ 2) < (q : ℝ) :=
-  lt_of_lt_of_le (by norm_num) hq
+  lt_of_lt_of_le (by
+    have hsqrt2_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    have hsqrt2_lt : Real.sqrt 2 < 1415 / 1000 := by nlinarith [Real.sqrt_nonneg 2]
+    have hinner_sq : Real.sqrt (2 - Real.sqrt 2) ^ 2 = 2 - Real.sqrt 2 :=
+      Real.sq_sqrt (by linarith)
+    have hden_pos : 0 < 16 * (Real.sqrt (2 - Real.sqrt 2) / 2) ^ 2 := by positivity
+    rw [div_lt_div_iff₀ hden_pos (by norm_num)]
+    nlinarith) hq
 
 theorem beale_collatz_step3_unconditional_closure
     (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
