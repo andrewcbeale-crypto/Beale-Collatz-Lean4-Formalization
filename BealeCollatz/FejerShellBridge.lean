@@ -1,5 +1,5 @@
 import BealeCollatz.ConcreteShellWeight
-import BealeCollatz.FejerShellInstantiation
+import BealeCollatz.ConcreteWitnessConstruction
 namespace BealeCollatz.FejerShellBridge
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteSurvivorWiring BealeCollatz.ConcreteShellWeight BealeCollatz.ConcreteWitnessConstruction
 theorem fejer_shell_bridge_unconditional (B_s : ℕ) (hB : 72 ≤ B_s) (w_rat : ℕ → ℕ → ℚ) (s_shift M_win : ℕ → ℝ)
