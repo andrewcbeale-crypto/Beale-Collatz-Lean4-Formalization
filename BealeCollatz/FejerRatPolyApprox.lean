@@ -1,8 +1,71 @@
 import BealeCollatz.RatCosTaylorError
-import BealeCollatz.ConcreteFejerGhostBridge
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Complex.Exponential
 namespace BealeCollatz.FejerRatPolyApprox
 open scoped BigOperators
-open BealeCollatz BealeCollatz.FejerRationalPolynomial BealeCollatz.ConcreteFejerGhostBridge
+open BealeCollatz.FejerRationalPolynomial
+noncomputable def fejerKernel (H : ℕ) (θ : ℝ) : ℝ :=
+  1 + ((1 : ℝ) / (H : ℝ)) *
+    ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+      Real.cos (((m : ℝ) - (n : ℝ)) * θ)
+lemma fejerKernel_diag_offdiag_split (H : ℕ) (_hH : 1 ≤ H) (θ : ℝ) :
+    fejerKernel H θ = 1 + ((1 : ℝ) / (H : ℝ)) *
+      ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+        Real.cos (((m : ℝ) - (n : ℝ)) * θ) := rfl
+lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
+  by_cases hH0 : H = 0
+  · subst hH0; simp [fejerKernel]
+  · have hH_pos : (0 : ℝ) < (H : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hH0)
+    have hnorm : 0 ≤ Complex.normSq (∑ m ∈ Finset.range H, Complex.exp (Complex.I * ((m : ℝ) * θ))) :=
+      Complex.normSq_nonneg _
+    have h_expand : Complex.normSq (∑ m ∈ Finset.range H, Complex.exp (Complex.I * ((m : ℝ) * θ))) =
+        (H : ℝ) + ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+          Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
+      rw [Complex.normSq_eq_conj_mul_self]
+      have hconj : starRingEnd ℂ (∑ m ∈ Finset.range H, Complex.exp (Complex.I * ((m : ℝ) * θ))) =
+          ∑ n ∈ Finset.range H, Complex.exp (-Complex.I * ((n : ℝ) * θ)) := by
+        rw [map_sum]
+        refine Finset.sum_congr rfl fun n _ => ?_
+        rw [← Complex.exp_conj]
+        congr 1
+        simp [Complex.conj_ofReal, mul_comm]
+      rw [hconj, Finset.sum_mul]
+      have hdouble : (∑ m ∈ Finset.range H,
+          Complex.exp (Complex.I * ((m : ℝ) * θ)) *
+            ∑ n ∈ Finset.range H, Complex.exp (-Complex.I * ((n : ℝ) * θ))).re =
+          ∑ m ∈ Finset.range H, ∑ n ∈ Finset.range H, Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
+        simp only [Finset.mul_sum, Complex.add_re, Complex.sum_re]
+        refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_
+        rw [← Complex.exp_add]
+        have harg : Complex.I * ((m : ℝ) * θ) + -Complex.I * ((n : ℝ) * θ) =
+            (((m : ℝ) - (n : ℝ)) * θ : ℝ) * Complex.I := by push_cast; ring
+        rw [harg, Complex.exp_mul_I, Complex.add_re, Complex.cos_ofReal_re]
+        simp [Complex.mul_re, Complex.sin_ofReal_im]
+      rw [hdouble]
+      have hsplit : ∑ m ∈ Finset.range H, ∑ n ∈ Finset.range H, Real.cos (((m : ℝ) - (n : ℝ)) * θ) =
+          (∑ m ∈ Finset.range H, Real.cos (((m : ℝ) - (m : ℝ)) * θ)) +
+          ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+            Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun m hm => ?_
+        have h_erase : Finset.range H = insert m ((Finset.range H).filter (fun n => m ≠ n)) := by
+          ext n; simp [ne_comm, eq_comm]; tauto
+        have h_not_mem : m ∉ (Finset.range H).filter (fun n => m ≠ n) := by simp
+        conv_lhs => rw [h_erase]
+        rw [Finset.sum_insert h_not_mem]
+      rw [hsplit]
+      simp [Finset.sum_const, nsmul_eq_mul]
+    unfold fejerKernel
+    rw [h_expand] at hnorm
+    have hdiv : 0 ≤ ((H : ℝ) + ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+        Real.cos (((m : ℝ) - (n : ℝ)) * θ)) / (H : ℝ) := div_nonneg hnorm (le_of_lt hH_pos)
+    have heq : 1 + ((1 : ℝ) / (H : ℝ)) *
+        ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+          Real.cos (((m : ℝ) - (n : ℝ)) * θ) =
+        ((H : ℝ) + ∑ m ∈ Finset.range H, ∑ n ∈ (Finset.range H).filter (fun n => m ≠ n),
+          Real.cos (((m : ℝ) - (n : ℝ)) * θ)) / (H : ℝ) := by
+      field_simp [ne_of_gt hH_pos]; ring
+    linarith
 theorem abs_real_fejer_sub_rat_poly_le
     (H : ℕ) (hH : 1 ≤ H) (θ : ℚ) (ε : ℝ) (hε : 0 ≤ ε)
     (hcos : ∀ m ∈ Finset.range H, ∀ n ∈ (Finset.range H).filter (fun n => m ≠ n),
@@ -50,7 +113,6 @@ theorem abs_real_fejer_sub_rat_poly_le
       _ = ((H * (H - 1) : ℕ) : ℝ) * ε := by
           have h_card : ∀ m ∈ Finset.range H, ((Finset.range H).filter (fun n => m ≠ n)).card = H - 1 := by
             intro m hm
-            have hm_lt : m < H := Finset.mem_range.mp hm
             have h_eq : (Finset.range H).filter (fun n => m ≠ n) = (Finset.range H).erase m := by
               ext n; simp [ne_comm]
             rw [h_eq, Finset.card_erase_of_mem hm, Finset.card_range]
