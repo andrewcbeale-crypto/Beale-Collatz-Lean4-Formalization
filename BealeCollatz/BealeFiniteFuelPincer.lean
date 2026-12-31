@@ -28,7 +28,7 @@ theorem beale_finite_fuel_pincer_theorem {B_s x : ℕ} (hB : 5 ≤ B_s)
     intro j
     induction j with
     | zero => exact hsurv.1
-    | succ m ihm => simp only [syracuseIter]; exact (syracuseOdd_spec _ ihm).1
+    | succ m ihm => rw [syracuseIter_shift]; exact odd_syracuseIter m (syracuseOdd x) (syracuseOdd_spec x hsurv.1).1
   have hval_lo : ∀ k, k ≤ cumNu2 x k := by
     intro k
     induction k with
