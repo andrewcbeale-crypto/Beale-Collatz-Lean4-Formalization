@@ -37,7 +37,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
           Complex.exp (Complex.I * ((m : ℝ) * θ)) *
             ∑ n ∈ Finset.range H, Complex.exp (-Complex.I * ((n : ℝ) * θ))).re =
           ∑ m ∈ Finset.range H, ∑ n ∈ Finset.range H, Real.cos (((m : ℝ) - (n : ℝ)) * θ) := by
-        simp only [Finset.mul_sum, Complex.reAddGroupHom_apply]
+        simp only [Finset.mul_sum, Complex.re_sum]
         refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_
         rw [← Complex.exp_add]
         have harg : Complex.I * ((m : ℝ) * θ) + -Complex.I * ((n : ℝ) * θ) =
