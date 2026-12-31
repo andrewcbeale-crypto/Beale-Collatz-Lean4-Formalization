@@ -64,7 +64,7 @@ theorem syracuseIter_succ_mod_three_ne_zero (x s : ℕ) (hx : Odd x) :
     syracuseIter (s + 1) x % 3 ≠ 0 := by
   intro hmod
   have hodd_s : Odd (syracuseIter s x) := odd_syracuseIter s x hx
-  simp only [syracuseIter] at hmod
+  rw [syracuseIter_succ_comm] at hmod
   exact no_syracuseOdd_eq_three_mul (syracuseIter s x)
     (syracuseOdd (syracuseIter s x) / 3) hodd_s (by omega)
 
