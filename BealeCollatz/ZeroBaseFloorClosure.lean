@@ -74,6 +74,6 @@ theorem beale_collatz_zero_base_floor_closure
         have hj : TrustedCore.collatzIter (S + cumNu2 n S) n = TrustedCore.syracuseIter S n :=
           (syracuseIter_eq_collatzIter S n hn_odd).symm
         obtain ⟨k, hk⟩ := ih (TrustedCore.syracuseIter S n) hlt hmpos
-        exact ⟨k + (S + cumNu2 n S), by rw [Nat.add_comm, trusted_collatzIter_add, hj, hk]⟩
+        exact ⟨k + (S + cumNu2 n S), by rw [trusted_collatzIter_add, hj, hk]⟩
 
 end BealeCollatz.ZeroBaseFloorClosure
