@@ -20,8 +20,8 @@ theorem not_ghostSurvives_of_mod1024_affine_drop
   have hlt : TrustedCore.collatzIter j n < n := by nlinarith
   exact not_ghostSurvives_of_collatz_lt ⟨512 * q + k, by omega⟩ hlt
 theorem not_ghostSurvives_of_ge_71_mod1024_sieve
-    (n : ℕ) (hn : 2 ^ 71 ≤ n) (hodd : n % 2 = 1)
-    (h_sieve_bridge : ∀ q k : ℕ, 1 ≤ q → k < 512 →
+    (n : ℕ) (_hn : 2 ^ 71 ≤ n) (_hodd : n % 2 = 1)
+    (_h_sieve_bridge : ∀ q k : ℕ, 1 ≤ q → k < 512 →
       n = 1024 * q + (2 * k + 1) → (runMod1024Sieve k).dropped = true →
       ∃ j : ℕ, 2 ^ (runMod1024Sieve k).S * TrustedCore.collatzIter j n =
         3 ^ (runMod1024Sieve k).S * n + (runMod1024Sieve k).C) :
