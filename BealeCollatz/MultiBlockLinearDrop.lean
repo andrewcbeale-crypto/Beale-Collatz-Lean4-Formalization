@@ -26,7 +26,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt {n S Q : ℕ}
   have h_main : 2 * 3 ^ S * n < n * 2 ^ cumNu2 n S := by
     have h1 : 2 * 3 ^ S < 2 ^ cumNu2 n S := lt_of_lt_of_le h_thresh h_powQ
     have hpos3 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
-    have hpos : 0 < n := by omega
+    have hpos : 0 < n := Nat.lt_of_lt_of_le (Nat.one_le_pow S 3 (by norm_num)) h_large
     nlinarith
   have h_tot : 2 ^ cumNu2 n S * (2 * syracuseIter S n) < 2 ^ cumNu2 n S * (2 * n) := by
     linarith
