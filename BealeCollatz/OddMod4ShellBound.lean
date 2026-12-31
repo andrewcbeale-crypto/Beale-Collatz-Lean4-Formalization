@@ -33,7 +33,7 @@ theorem rawSurvivorCount_concreteCRT_le_quarter_shell (B_s : ℕ) [DecidablePred
   rw [Nat.card_Ico] at hcard_le
   have hdiff : 2 ^ (B_s - 2) - 2 ^ (B_s - 3) = 2 ^ (B_s - 3) := by
     have hexp : B_s - 2 = (B_s - 3) + 1 := by omega
-    rw [hexp, pow_succ]; omega
+    conv_lhs => arg 1; rw [hexp, pow_succ]; omega
   omega
 
 end BealeCollatz.OddMod4ShellBound
