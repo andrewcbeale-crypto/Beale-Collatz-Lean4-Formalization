@@ -14,7 +14,7 @@ theorem two_mul_three_pow_19n_lt_two_pow (n : ℕ) (hn : 1 ≤ n) :
   have hmul : 2 ^ (31 * n + 1) = 2 * 2 ^ (31 * n) := by
     rw [pow_add, pow_one, mul_comm]
   rw [pow_mul, pow_mul, hmul]
-  omega
+  exact Nat.mul_lt_mul_of_pos_left hpow (by norm_num)
 
 theorem not_ghostSurvives_of_19n_valuation_quota {x n : ℕ}
     (hx : Odd x) (h_large : 3 ^ (19 * n) ≤ x) (hn : 1 ≤ n)

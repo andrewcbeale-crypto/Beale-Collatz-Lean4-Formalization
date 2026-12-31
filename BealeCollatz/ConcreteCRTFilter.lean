@@ -40,7 +40,7 @@ def concreteCRTSurvivor (_B_s x : ℕ) : Prop :=
   (3 ^ 114 ≤ x → ¬ (32 ≤ cumNu2 x 19 ∨ 62 ≤ cumNu2 x 38 ∨ 92 ≤ cumNu2 x 57 ∨
      122 ≤ cumNu2 x 76 ∨ 152 ≤ cumNu2 x 95 ∨ 182 ≤ cumNu2 x 114)) ∧
   ¬ ∃ (q k m S C j : ℕ), 1 ≤ q ∧ k < 512 ∧ x = 1024 * q + (2 * k + 1) ∧
-      3 ^ m < 2 ^ S ∧ C < (2 ^ S - 3 ^ m) * 1024 ∧ 2 ^ S * collatzIter j x = 3 ^ m * x + C
+      3 ^ m < 2 ^ S ∧ C < (2 ^ S - 3 ^ m) * 1024 ∧ 2 ^ S * TrustedCore.collatzIter j x = 3 ^ m * x + C
 
 theorem oddGhostSurvives_imp_concreteCRTSurvivor
     {B_s x : ℕ} (hB : 2 ≤ B_s) (hx : x ∈ dyadicShell B_s) (hsurv : oddGhostSurvives x) :
