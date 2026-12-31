@@ -31,7 +31,8 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (c
       rw [hexp, pow_add]
     have hpow_hi : 2 ^ B_s = M * 2 ^ (B_s - k) := by
       have hexp : B_s = k + (B_s - k) := by omega
-      rw [hexp, pow_add]
+      conv_lhs => rw [hexp, pow_add]
+      simp [M]
     exact Finset.mem_product.mpr
       ⟨h_rem_cover x hx_shell hx_surv, Finset.mem_Ico.mpr ⟨(Nat.le_div_iff_mul_le (by positivity)).mpr (by linarith [hx_bounds.1, hpow_lo]), (Nat.div_lt_iff_lt_mul (by positivity)).mpr (by linarith [hx_bounds.2, hpow_hi])⟩⟩
   have hcard_eq := Finset.card_image_of_injOn hinj
