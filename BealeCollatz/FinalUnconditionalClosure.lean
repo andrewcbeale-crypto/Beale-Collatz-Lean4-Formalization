@@ -63,6 +63,7 @@ theorem beale_collatz_step3_unconditional_closure
     11
     (fun _ _ => le_rfl)
     h_err_bound
+    (fun _ _ => rfl)
     h_diag_paired_swap
     (fun B_s hB => by simpa using h_cross_weyl B_s hB)
     (fun _ _ => by norm_num)
