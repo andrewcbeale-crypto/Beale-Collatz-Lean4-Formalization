@@ -10,7 +10,7 @@ lemma driftWindowReal_pos (B_s x : ℕ) : 0 < driftWindowReal B_s x := by unfold
 lemma driftShiftReal_in_window (B_s x : ℕ) : |driftShiftReal B_s x| ≤ driftWindowReal B_s x / 2 := by unfold driftWindowReal; linarith
 theorem beale_collatz_item8_instantiated_closure
     (E_diag E_cross : ℕ → ℚ)
-    (h_barina : BarinaBaseFloor (fun x => Exists (fun k : ℕ => TrustedCore.collatzIter k x = 1)))
+    (h_barina : BarinaBaseFloor (fun k n => TrustedCore.collatzIter k n))
     (h_w_tent : ∀ B_s : ℕ, 72 ≤ B_s → ∀ x ∈ dyadicShell B_s, passes44StepCeiling x = true → 2 * (1 - |driftShiftReal B_s x| / driftWindowReal B_s x) ≤ (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ))
     (h_shell_decomp : ∀ B_s : ℕ, 72 ≤ B_s → ∑ x ∈ dyadicShell B_s, fejerRatPoly 200 (driftPhase44Rat B_s x) ≤ (286 : ℚ) / 10 ^ 13 + (240 : ℚ) / 2401 + (1 : ℚ) / 2000 + |E_diag B_s + E_cross B_s|)
     (h_diag_paired_swap : ∀ B_s : ℕ, 72 ≤ B_s → |E_diag B_s| ≤ 840 / 1000)

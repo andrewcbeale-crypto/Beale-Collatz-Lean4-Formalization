@@ -1,6 +1,8 @@
 import BealeCollatz.RatCosTaylorError
+import BealeFramework_v4_1_3
 namespace BealeCollatz.FejerRatPolyApprox
 open scoped BigOperators
+open BealeCollatz BealeCollatz.FejerRationalPolynomial BealeFramework_v4_1_3
 theorem abs_real_fejer_sub_rat_poly_le
     (H : ℕ) (hH : 1 ≤ H) (θ : ℚ) (ε : ℝ) (hε : 0 ≤ ε)
     (hcos : ∀ m ∈ Finset.range H, ∀ n ∈ (Finset.range H).filter (fun n => m ≠ n),
