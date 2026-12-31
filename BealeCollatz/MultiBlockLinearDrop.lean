@@ -21,8 +21,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt {n S Q : ℕ}
       2 * 3 ^ S * n + (3 ^ S - 1) * 2 ^ cumNu2 n S := by
     nlinarith
   have h_carry : (3 ^ S - 1) * 2 ^ cumNu2 n S < n * 2 ^ cumNu2 n S := by
-    have h_pos3 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
-    have h1 : 3 ^ S - 1 < n := by omega
+    have h1 : 3 ^ S - 1 < n := Nat.sub_one_lt_of_le (Nat.one_le_pow S 3 (by norm_num)) h_large
     exact Nat.mul_lt_mul_of_pos_right h1 (by positivity)
   have h_main : 2 * 3 ^ S * n < n * 2 ^ cumNu2 n S := by
     have h1 : 2 * 3 ^ S < 2 ^ cumNu2 n S := lt_of_lt_of_le h_thresh h_powQ
