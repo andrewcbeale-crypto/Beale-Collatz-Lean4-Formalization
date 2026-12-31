@@ -1,10 +1,11 @@
 import BealeCollatz.ZeroCliffModulusCollapse
 import BealeCollatz.TwoAdicShellPeriodicity
+import BealeCollatz.ConcreteShellWeight
 namespace BealeCollatz.ZeroCliffShellBridge
 open scoped BigOperators
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.ZeroCliffModulusCollapse
-open BealeCollatz.TwoAdicShellPeriodicity
+open BealeCollatz.TwoAdicShellPeriodicity BealeCollatz.ConcreteShellWeight
 theorem crt_shell_unique_representative (B_s : ℕ) (cp : ℕ → ℕ × ℕ)
     (h_valid : ∀ i : ℕ, 1 ≤ (cp i).1 ∧ 1 ≤ (cp i).2)
     {x y : ℕ} (hx : x ∈ dyadicShell B_s) (hy : y ∈ dyadicShell B_s)
@@ -31,7 +32,7 @@ theorem beale_collatz_zero_cliff_crt_shell_closure
   have h_sum0 : ∑ x ∈ dyadicShell B_s, crtShellWeight survivingCRT B_s x = 0 := by
     refine Finset.sum_eq_zero fun x hx => ?_
     unfold crtShellWeight
-    rw [if_neg (h_zero x hx)]
+    rw [if_neg (h_zero hx)]
   rw [h_sum0]
   norm_num
 end BealeCollatz.ZeroCliffShellBridge
