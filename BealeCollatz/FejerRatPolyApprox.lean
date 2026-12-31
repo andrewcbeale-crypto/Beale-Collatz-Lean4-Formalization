@@ -32,7 +32,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
         rw [← Complex.exp_conj]
         congr 1
         simp [Complex.conj_ofReal, mul_comm]
-      rw [hconj, Finset.sum_mul]
+      rw [hconj, mul_comm, Finset.sum_mul]
       have hdouble : (∑ m ∈ Finset.range H,
           Complex.exp (Complex.I * ((m : ℝ) * θ)) *
             ∑ n ∈ Finset.range H, Complex.exp (-Complex.I * ((n : ℝ) * θ))).re =
