@@ -137,6 +137,6 @@ theorem fejer200_driftPhase44_real_sub_rat_lt_margin {B_s x : ℕ} (hB : 72 ≤ 
     push_cast; ring
   rw [h_cast]
   have h_q : |((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x| ≤ 1 := by exact_mod_cast h_abs
-  have h_abs' : |(((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ)| ≤ 1 := by exact_mod_cast h_q
+  have h_abs' : |(((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ)| ≤ 1 := by simpa [Rat.cast_abs] using (Rat.cast_le (K := ℝ)).mpr h_q
   exact abs_cos_sub_ratCosTaylor16_le _ h_abs'
 end BealeCollatz.RatCosAnalyticBound
