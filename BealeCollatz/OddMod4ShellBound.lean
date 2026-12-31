@@ -2,6 +2,8 @@ import BealeCollatz.ConcreteCRTFilter
 
 namespace BealeCollatz.OddMod4ShellBound
 
+open Classical
+
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
 
 /-- **Mod-4 Survivor Injection (`x ↦ x / 4`)**:
@@ -12,12 +14,12 @@ theorem rawSurvivorCount_concreteCRT_le_quarter_shell (B_s : ℕ) (hB : 3 ≤ B_
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ 2 ^ (B_s - 3) := by
   unfold rawSurvivorCount
   have hinj : Set.InjOn (fun x => x / 4)
-      (Finset.filter (concreteCRTSurvivor B_s) (dyadicShell B_s)) := by
+      ((dyadicShell B_s).filter (fun x => concreteCRTSurvivor B_s x)) := by
     intro x hx y hy hdiv
     have hx4 : x % 4 = 3 := (Finset.mem_filter.mp hx).2.2.1
     have hy4 : y % 4 = 3 := (Finset.mem_filter.mp hy).2.2.1
     omega
-  have hsub : (Finset.filter (concreteCRTSurvivor B_s) (dyadicShell B_s)).image (fun x => x / 4) ⊆
+  have hsub : ((dyadicShell B_s).filter (fun x => concreteCRTSurvivor B_s x)).image (fun x => x / 4) ⊆
       Finset.Ico (2 ^ (B_s - 3)) (2 ^ (B_s - 2)) := by
     intro q hq
     rcases Finset.mem_image.mp hq with ⟨x, hx, rfl⟩
