@@ -9,13 +9,13 @@ lemma syracuseIter_shift (x k : ℕ) :
     syracuseIter (k + 1) x = syracuseIter k (syracuseOdd x) := by
   induction k with
   | zero => rfl
-  | succ k ih => simp only [syracuseIter, ih]
+  | succ _ _ => simp only [syracuseIter]
 
 lemma cumNu2_shift (x S : ℕ) :
     cumNu2 x (S + 1) = nu2 (3 * x + 1) + cumNu2 (syracuseOdd x) S := by
   induction S with
   | zero => simp [cumNu2, syracuseIter]
-  | succ S _ => simp only [cumNu2, syracuseIter_shift]; ring
+  | succ S ih => rw [cumNu2, ih, cumNu2, syracuseIter_shift]; ring
 
 private lemma dvd_sub_of_mod_eq {m a b : ℕ} (h : a % m = b % m) : m ∣ a - b :=
   Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq h)
