@@ -10,6 +10,13 @@ def affineCarry (x : ℕ) : ℕ → ℕ
   | 0 => 0
   | S + 1 => 3 * affineCarry x S + 2 ^ cumNu2 x S
 
+lemma syracuseIter_succ_outer (x S : ℕ) :
+    syracuseIter (S + 1) x = syracuseOdd (syracuseIter S x) := by
+  induction S generalizing x with
+  | zero => rfl
+  | succ S ih =>
+    rw [ValuationPathInjection.syracuseIter_shift, ih, ← ValuationPathInjection.syracuseIter_shift]
+
 lemma syracuseIter_affine_formula (x : ℕ) (S : ℕ) (hx : Odd x) :
     2 ^ cumNu2 x S * syracuseIter S x = 3 ^ S * x + affineCarry x S := by
   induction S with
@@ -17,7 +24,8 @@ lemma syracuseIter_affine_formula (x : ℕ) (S : ℕ) (hx : Odd x) :
   | succ S ih =>
     have hodd_S : Odd (syracuseIter S x) := odd_syracuseIter S x hx
     have hspec := (syracuseOdd_spec (syracuseIter S x) hodd_S).2
-    simp only [cumNu2, syracuseIter, affineCarry, pow_add, pow_succ]
+    rw [syracuseIter_succ_outer]
+    simp only [cumNu2, affineCarry, pow_add, pow_succ]
     calc
       2 ^ cumNu2 x S * 2 ^ nu2 (3 * syracuseIter S x + 1) * syracuseOdd (syracuseIter S x)
           = 2 ^ cumNu2 x S * (2 ^ nu2 (3 * syracuseIter S x + 1) * syracuseOdd (syracuseIter S x)) := by ring
