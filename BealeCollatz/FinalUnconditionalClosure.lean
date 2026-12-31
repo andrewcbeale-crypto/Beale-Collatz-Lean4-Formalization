@@ -65,8 +65,7 @@ theorem beale_collatz_step3_unconditional_closure
     h_diag_paired_swap
     (fun B_s hB => by
       have h1 := h_cross_weyl B_s hB
-      simp only [abs_zero, add_zero]
-      exact h1)
+      linarith)
     (fun _ _ => by norm_num)
     (fun _ _ => le_rfl)
     (by norm_num)
