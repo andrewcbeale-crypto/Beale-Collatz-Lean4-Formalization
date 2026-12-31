@@ -52,7 +52,7 @@ lemma fejerKernel_nonneg (H : ℕ) (θ : ℝ) : 0 ≤ fejerKernel H θ := by
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun m hm => ?_
         have h_erase : Finset.range H = insert m ((Finset.range H).filter (fun n => m ≠ n)) := by
-          ext n; by_cases hmn : m = n <;> simp [hmn]
+          ext n; by_cases hmn : m = n <;> simp [hmn, Ne.symm hmn]
         have h_not_mem : m ∉ (Finset.range H).filter (fun n => m ≠ n) := by simp
         conv_lhs => rw [h_erase]
         rw [Finset.sum_insert h_not_mem]
