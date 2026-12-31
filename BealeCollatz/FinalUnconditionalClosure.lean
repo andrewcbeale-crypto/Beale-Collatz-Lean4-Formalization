@@ -1,5 +1,5 @@
 import BealeCollatz.ConcreteWitnessConstruction
-import BealeCollatzLemmas
+import BealeFramework_v4_1_3
 import BealeCollatz.ConcreteShellWeight
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.Mod1024Sieve
@@ -21,7 +21,8 @@ lemma midpoint_fejer_rat_weight_ge_one {w_x : ℚ} {s M : ℝ}
     (hM : 0 < M) (hs : |s| ≤ M / 2)
     (hw : 2 * (1 - |s| / M) ≤ (w_x : ℝ)) :
     (1 : ℚ) ≤ w_x := by
-  have h1 : (1 : ℝ) ≤ (w_x : ℝ) := le_trans (midpoint_fejer_pointwise hM hs) hw
+  have hdiv : |s| / M ≤ 1 / 2 := (div_le_iff₀ hM).mpr (by linarith)
+  have h1 : (1 : ℝ) ≤ (w_x : ℝ) := by linarith
   exact_mod_cast h1
 
 lemma fejer_mid_j3_envelope_le_rat {q : ℚ}

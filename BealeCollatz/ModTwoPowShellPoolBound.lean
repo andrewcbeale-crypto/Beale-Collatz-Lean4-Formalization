@@ -1,8 +1,8 @@
 import BealeCollatz.Block19nGeneralization
 
-namespace BealeCollatz.2 ^ kodTwoPowShellPoolBound
+namespace BealeCollatz.ModTwoPowShellPoolBound
 
-open BealeCollatz BealeCollatz.Shell2 ^ keasureBridge BealeCollatz.ConcreteCRTFilter
+open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
 open BealeCollatz.Block19nGeneralization
 
 theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (concreteCRTSurvivor B_s)]
@@ -22,8 +22,9 @@ theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (c
   have hsub : F.image (fun x => (x % 2 ^ k, x / 2 ^ k)) ⊆ S_rem ×ˢ Q := by
     intro p hp
     rcases Finset.mem_image.mp hp with ⟨x, hx, rfl⟩
-    have hx_shell := (Finset.mem_filter.mp hx).1
-    have hx_surv := (Finset.mem_filter.mp hx).2
+    simp only [Finset.mem_filter] at hx
+    have hx_shell := hx.1
+    have hx_surv := hx.2
     have hx_bounds := Finset.mem_Ico.mp hx_shell
     have hpow_lo : 2 ^ (B_s - 1) = 2 ^ k * 2 ^ (B_s - k - 1) := by
       have hexp : B_s - 1 = k + (B_s - k - 1) := by omega
@@ -72,4 +73,4 @@ theorem mod19n_shell_pool_corollary (B_s n : ℕ) [DecidablePred (concreteCRTSur
   have hexp : B_s + n - 19 * n - 1 = B_s - 18 * n - 1 := by omega
   rwa [hexp] at h
 
-end BealeCollatz.2 ^ kodTwoPowShellPoolBound
+end BealeCollatz.ModTwoPowShellPoolBound
