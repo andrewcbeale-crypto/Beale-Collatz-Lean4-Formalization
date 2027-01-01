@@ -22,7 +22,7 @@ theorem potential_escapee_complete_lock {x : ℕ} (hx5 : 5 ≤ x) (hsurv : oddGh
     · exfalso
       exact not_ghostSurvives_of_mod4_eq_one x (by linarith) h1 hsurv
     · have hlt4 : x % 4 < 4 := Nat.mod_lt x (by norm_num)
-      linarith [Nat.mod_eq_mod_add_div x 4]
+      linarith [Nat.div_add_mod x 4, Nat.div_add_mod x 2]
   refine ⟨hmod3, ?_, ?_, ?_⟩
   · intro s
     exact syracuseIter_succ_mod_six x s hx_odd
