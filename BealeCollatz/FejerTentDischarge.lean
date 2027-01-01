@@ -46,10 +46,10 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
           refine Finset.sum_le_sum fun m hm => Finset.sum_le_sum fun n hn => h_cos_ge_half m hm n hn
   have h_fk_ge : (201 : ℝ) / 2 ≤ fejerKernel 200 (FejerShellClosure.driftPhase44Rat B_s x : ℝ) := by
     rw [h_split]
-    exact le_trans (by linarith [h_sq]) h_taylor
+    linarith
   have h_rat_real : (1 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by
     have h_abs := abs_lt.mp h_approx
-    exact le_trans (by linarith [h_sq]) h_taylor
+    linarith
   exact_mod_cast h_rat_real
 theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) := by
