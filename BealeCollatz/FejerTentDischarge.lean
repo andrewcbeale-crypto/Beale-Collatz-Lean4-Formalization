@@ -34,11 +34,11 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
             have h_eq : (Finset.range 200).filter (fun n => m ≠ n) = (Finset.range 200).erase m := by
               ext n; simp only [Finset.mem_filter, Finset.mem_erase, ne_comm, and_comm]
             rw [h_eq, Finset.card_erase_of_mem hm, Finset.card_range]
-          simp only [Finset.sum_const, nsmul_eq_mul]
+          simp only [Finset.sum_const, nsmul_eq_mul]; norm_num
           have h_in : ∑ m ∈ Finset.range 200, (((Finset.range 200).filter (fun n => m ≠ n)).card : ℝ) * ((1 : ℝ) / 2) =
               ∑ m ∈ Finset.range 200, (199 : ℝ) * ((1 : ℝ) / 2) := by
             refine Finset.sum_congr rfl fun m hm => by rw [h_card m hm]
-          rw [h_in, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+          rw [h_in, Finset.sum_const, Finset.card_range, nsmul_eq_mul]; norm_num
           norm_num
       _ ≤ ∑ m ∈ Finset.range 200, ∑ n ∈ (Finset.range 200).filter (fun n => m ≠ n),
             Real.cos (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)) := by
