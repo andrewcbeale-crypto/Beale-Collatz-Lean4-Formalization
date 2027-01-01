@@ -1,3 +1,5 @@
+open BealeCollatz.ShellDefs
+import BealeCollatz.ShellDefs
 import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.BealeChainingTheorem
 

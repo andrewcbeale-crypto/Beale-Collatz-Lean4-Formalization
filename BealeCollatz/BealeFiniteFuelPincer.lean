@@ -1,3 +1,4 @@
+open BealeCollatz.ShellDefs
 import BealeCollatz.ShellDefs
 import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ZeroCliffModulusCollapse

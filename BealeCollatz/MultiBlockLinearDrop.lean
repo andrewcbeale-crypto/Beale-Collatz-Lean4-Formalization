@@ -1,3 +1,5 @@
+open BealeCollatz.ShellDefs
+import BealeCollatz.ShellDefs
 
 namespace BealeCollatz.MultiBlockLinearDrop
 
