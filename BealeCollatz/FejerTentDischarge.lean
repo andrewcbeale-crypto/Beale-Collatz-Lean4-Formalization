@@ -15,7 +15,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
     have hm' : m < 200 := Finset.mem_range.mp hm
     have hn' : n < 200 := Finset.mem_range.mp (Finset.mem_filter.mp hn).1
     have h_abs := driftPhase44_offdiag_abs_le_one hB hx hpass hm' hn'
-      have h_u_le : |((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
+    have h_u_le : |((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
         have h_eq : ((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ) =
             (((m : ℚ) - (n : ℚ)) * FejerShellClosure.driftPhase44Rat B_s x : ℝ) := by push_cast; ring
         rw [h_eq]; exact_mod_cast h_abs
