@@ -135,7 +135,7 @@ theorem climbing_streak_sink_strict_drop (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m)
   have h3y1 : 3 * y + 1 = 2 * 3 ^ k * m - 2 := by
     have hpow3 : 3 * (3 ^ (k - 1) * 2 * m) = 2 * 3 ^ k * m := by
       calc 3 * (3 ^ (k - 1) * 2 * m) = 2 * (3 ^ ((k - 1) + 1) * m) := by rw [pow_succ]; ring
-        _ = 2 * 3 ^ k * m := by rw [← hk1]
+        _ = 2 * 3 ^ k * m := by rw [← hk1]; ring
     have hge_3k : 2 ≤ 2 * 3 ^ k * m := by
       have : 1 ≤ 3 ^ k := Nat.one_le_pow k 3 (by norm_num)
       nlinarith
@@ -146,6 +146,7 @@ theorem climbing_streak_sink_strict_drop (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m)
       calc 2 = 2 ^ 1 := by norm_num
         _ ≤ 2 ^ k := MultiBlockLinearDrop.two_pow_le_two_pow hk
     have hge_x : 1 ≤ 2 ^ k * m := by nlinarith
+    dsimp only [x]
     zify [hge_x]
     nlinarith
   have h2v_pos : 0 < 2 ^ nu2 (3 * y + 1) := by positivity
