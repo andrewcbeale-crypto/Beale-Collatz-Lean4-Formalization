@@ -85,6 +85,7 @@ theorem syracuseAffineConst_le_two_pow (x S : ℕ) (hx : Odd x) :
       exfalso
       rcases hodd_S with ⟨k, hk⟩
       rcases hodd_next with ⟨m, hm⟩
+      rw [hk, hm] at h31
       linarith
 
 end Symbolic19nInduction
@@ -115,9 +116,7 @@ theorem shell_half_contraction_lt_one (B_s : ℕ) (hB : 5 ≤ B_s)
   have h_mul : ((2 : ℚ) ^ (B_s - 5)) * ρ ^ B_s ≤ ((2 : ℚ) ^ (B_s - 5)) * (1 / 2 : ℚ) ^ B_s :=
     mul_le_mul_of_nonneg_left hpow_le (by positivity)
   have h_eq : ((2 : ℚ) ^ (B_s - 5)) * (1 / 2 : ℚ) ^ B_s = 1 / 32 := by
-    have h_split : B_s = (B_s - 5) + 5 := by
-      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hB
-      ring
+    have h_split : B_s = (B_s - 5) + 5 := (Nat.sub_add_cancel hB).symm
     conv_lhs => rw [h_split]
     rw [pow_add, one_div, inv_pow]
     have h_ne : ((2 : ℚ) ^ (B_s - 5)) ≠ 0 := by positivity
