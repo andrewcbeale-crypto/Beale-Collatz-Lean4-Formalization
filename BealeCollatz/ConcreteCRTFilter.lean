@@ -12,13 +12,13 @@ open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 /-- Concrete Beale CRT predicate: odd x ≥ 3 that survives the 1 (mod 4) single-step
 drop filter (x % 4 = 3) and has no accelerated iterate strictly below x. -/
 def concreteCRT (x : ℕ) : Prop :=
-  oddGhostSurvives x ∧ x % 4 = 3
+  Odd x ∧ x % 4 = 3 ∧ oddGhostSurvives x
 
 abbrev concreteCRTSurvivor (_B_s x : ℕ) : Prop := concreteCRT x
 
 /-- Every integer satisfying concreteCRT is an odd ghost survivor (3 ≤ x ∧ Odd x). -/
 lemma concreteCRT_odd_ge_three {x : ℕ} (h : concreteCRT x) : 3 ≤ x ∧ Odd x :=
-  ⟨h.1.1, h.1.2.1⟩
+  ⟨h.2.2.1, h.1⟩
 
 /-- **1 (mod 4) Immediate Elimination**: Any odd x ≥ 3 with x % 4 = 1 drops strictly
 below x in 1 accelerated Syracuse step ((3x + 1)/4 < x), so ¬ oddGhostSurvives x. -/
@@ -60,6 +60,6 @@ theorem beale_collatz_concrete_crt_sieve_closure
   have hmod4 : x % 4 = 1 ∨ x % 4 = 3 := by omega
   rcases hmod4 with h1 | h3
   · exact not_ghostSurvives_of_mod4_eq_one x hx_ghost.1 h1 hx_ghost
-  · exact hcrt0 hx_mem ⟨hx_ghost, h3⟩
+  · exact hcrt0 hx_mem ⟨hx_odd, h3, hx_ghost⟩
 
 end BealeCollatz.ConcreteCRTFilter
