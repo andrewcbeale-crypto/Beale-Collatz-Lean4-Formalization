@@ -69,7 +69,7 @@ satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
 2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating 
  from oddGhostSurvives. -/
 theorem not_ghostSurvives_of_linear_drop_bound
-    (n S Q : ℕ) (hn2 : 2 ≤ n) (_hn : Odd n)
+    (n S Q : ℕ) (hn : Odd n)
     (h_large : 3 ^ S ≤ n)
     (h_thresh : 2 * 3 ^ S < 2 ^ Q)
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
