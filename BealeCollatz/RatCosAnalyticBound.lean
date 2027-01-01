@@ -45,8 +45,13 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [iteratedDerivWithin_univ, iteratedDeriv_cos_odd]
     simp
-  simp only [mul_comm, Nat.mul_comm] at hodd
-  rw [hodd, add_zero]
+  have hodd' : ∑ k ∈ Finset.range 9,
+      ((↑(2 * k + 1).factorial)⁻¹ * (x - 0) ^ (2 * k + 1)) *
+        iteratedDerivWithin (2 * k + 1) Real.cos Set.univ 0 = 0 := by
+    rw [← hodd]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    ring
+  rw [hodd', add_zero]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
   simp only [Real.cos_zero, mul_one, sub_zero, smul_eq_mul]
