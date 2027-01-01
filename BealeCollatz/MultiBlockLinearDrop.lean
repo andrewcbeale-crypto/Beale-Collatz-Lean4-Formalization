@@ -49,28 +49,24 @@ theorem not_ghostSurvives_of_mod_two_pow_linear_drop {n r S Q : ℕ}
   intro hsurv
   exact hsurv ⟨S, syracuseIter_lt_of_two_mul_three_pow_lt hn_odd h_large h_thresh h_nu_n.symm.le⟩
 
-theorem block19_thresholds_exact :
-    2 * 3 ^ 19 < 2 ^ 32 ∧ 2 * 3 ^ 38 < 2 ^ 62 ∧ 2 * 3 ^ 57 < 2 ^ 92 ∧
-    2 * 3 ^ 76 < 2 ^ 122 ∧ 2 * 3 ^ 95 < 2 ^ 152 ∧ 2 * 3 ^ 114 < 2 ^ 182 := by
-  norm_num
+/-- **Universal `19n` Threshold (`n = 1 → ∞`)**: `2 * 3^(19*n) < 2^(31*n + 1)` for every `n ≥ 1`. -/
+theorem block19n_threshold_exact (n : ℕ) (hn : 1 ≤ n) :
+    2 * 3 ^ (19 * n) < 2 ^ (31 * n + 1) := by
+  have h19 : 3 ^ 19 < 2 ^ 31 := by norm_num
+  have hpow : (3 ^ 19) ^ n < (2 ^ 31) ^ n := Nat.pow_lt_pow_left h19 (by omega)
+  have hmul : 2 ^ (31 * n + 1) = 2 * 2 ^ (31 * n) := by
+    rw [pow_add, pow_one, mul_comm]
+  rw [hmul, pow_mul, pow_mul]
+  exact Nat.mul_lt_mul_of_pos_left hpow (by norm_num)
 
-theorem not_ghostSurvives_block19_j1_to_j6 {n : ℕ} (hn : Odd n) (h_large : 3 ^ 114 ≤ n)
-    (h_drop : 32 ≤ cumNu2 n 19 ∨ 62 ≤ cumNu2 n 38 ∨ 92 ≤ cumNu2 n 57 ∨
-              122 ≤ cumNu2 n 76 ∨ 152 ≤ cumNu2 n 95 ∨ 182 ≤ cumNu2 n 114) :
-    ¬ ghostSurvives n := by
-  have ht := block19_thresholds_exact
-  have h19 : 3 ^ 19 ≤ n := le_trans (Nat.pow_le_pow_right (by norm_num) (by norm_num)) h_large
-  have h38 : 3 ^ 38 ≤ n := le_trans (Nat.pow_le_pow_right (by norm_num) (by norm_num)) h_large
-  have h57 : 3 ^ 57 ≤ n := le_trans (Nat.pow_le_pow_right (by norm_num) (by norm_num)) h_large
-  have h76 : 3 ^ 76 ≤ n := le_trans (Nat.pow_le_pow_right (by norm_num) (by norm_num)) h_large
-  have h95 : 3 ^ 95 ≤ n := le_trans (Nat.pow_le_pow_right (by norm_num) (by norm_num)) h_large
+/-- **Universal `19n` (`n = 1 → ∞`) Multi-Block Linear Drop**:
+    Replaces finite `j = 1..6` block tables with inductive `19n` valuation-quota descent. -/
+theorem not_ghostSurvives_of_19n_linear_drop {x n : ℕ}
+    (hx : Odd x) (hn : 1 ≤ n) (h_large : 3 ^ (19 * n) ≤ x)
+    (hnu : 31 * n + 1 ≤ cumNu2 x (19 * n)) :
+    ¬ ghostSurvives x := by
   intro hsurv
-  rcases h_drop with h1 | h2 | h3 | h4 | h5 | h6
-  · exact hsurv ⟨19, syracuseIter_lt_of_two_mul_three_pow_lt hn h19 ht.1 h1⟩
-  · exact hsurv ⟨38, syracuseIter_lt_of_two_mul_three_pow_lt hn h38 ht.2.1 h2⟩
-  · exact hsurv ⟨57, syracuseIter_lt_of_two_mul_three_pow_lt hn h57 ht.2.2.1 h3⟩
-  · exact hsurv ⟨76, syracuseIter_lt_of_two_mul_three_pow_lt hn h76 ht.2.2.2.1 h4⟩
-  · exact hsurv ⟨95, syracuseIter_lt_of_two_mul_three_pow_lt hn h95 ht.2.2.2.2.1 h5⟩
-  · exact hsurv ⟨114, syracuseIter_lt_of_two_mul_three_pow_lt hn h_large ht.2.2.2.2.2 h6⟩
+  exact hsurv ⟨19 * n, syracuseIter_lt_of_two_mul_three_pow_lt
+    hx h_large (block19n_threshold_exact n hn) hnu⟩
 
 end BealeCollatz.MultiBlockLinearDrop

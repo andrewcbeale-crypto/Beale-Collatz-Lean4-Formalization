@@ -34,11 +34,13 @@ theorem not_ghostSurvives_of_mod_four_eq_one {x : ℕ} (hx5 : 5 ≤ x) (hmod : x
     nlinarith
   exact hsurv ⟨1, hlt⟩
 
+/-- **Universal `19n` (`n = 1 → ∞`) Concrete CRT Survivor Predicate**:
+    Replaces the finite `19..114` six-block ceiling with universal `19 * n` valuation
+    quotas `∀ n ≥ 1, 3^(19*n) ≤ x → cumNu2 x (19*n) ≤ 31*n`. -/
 def concreteCRTSurvivor (_B_s x : ℕ) : Prop :=
   Odd x ∧
   x % 4 = 3 ∧
-  (3 ^ 114 ≤ x → ¬ (32 ≤ cumNu2 x 19 ∨ 62 ≤ cumNu2 x 38 ∨ 92 ≤ cumNu2 x 57 ∨
-     122 ≤ cumNu2 x 76 ∨ 152 ≤ cumNu2 x 95 ∨ 182 ≤ cumNu2 x 114)) ∧
+  (∀ n : ℕ, 1 ≤ n → 3 ^ (19 * n) ≤ x → cumNu2 x (19 * n) ≤ 31 * n) ∧
   ¬ ∃ (q k m S C j : ℕ), 1 ≤ q ∧ k < 512 ∧ x = 1024 * q + (2 * k + 1) ∧
       3 ^ m < 2 ^ S ∧ C < (2 ^ S - 3 ^ m) * 1024 ∧ 2 ^ S * TrustedCore.collatzIter j x = 3 ^ m * x + C
 
@@ -57,8 +59,10 @@ theorem oddGhostSurvives_imp_concreteCRTSurvivor
       exact not_ghostSurvives_of_mod_four_eq_one hx5 h1 hsurv.2
     · omega
   refine ⟨hsurv.1, hmod3, ?_, ?_⟩
-  · intro h_large h_drop
-    exact not_ghostSurvives_block19_j1_to_j6 hsurv.1 h_large h_drop hsurv.2
+  · intro n hn h_large
+    by_contra hgt
+    have hnu : 31 * n + 1 ≤ cumNu2 x (19 * n) := by omega
+    exact not_ghostSurvives_of_19n_linear_drop hsurv.1 hn h_large hnu hsurv.2
   · rintro ⟨q, k, m, S, C, j, hq, hk, hdecomp, hpow, hC, haff⟩
     exact not_ghostSurvives_of_mod1024_affine_drop x q k m S C j hq hk hdecomp hpow hC haff hsurv.2
 
