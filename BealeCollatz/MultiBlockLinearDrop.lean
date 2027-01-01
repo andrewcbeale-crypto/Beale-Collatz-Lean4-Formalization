@@ -16,8 +16,7 @@ lemma two_pow_le_two_pow {a b : ℕ} (hab : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
   induction d with
   | zero => simp
   | succ d ih =>
-    rw [← Nat.add_assoc, pow_succ]
-    omega
+    rw [← Nat.add_assoc, pow_succ, Nat.mul_two]; omega
 
 /-- Simple induction proving  ^ n < b ^ n whenever  < b and 1 ≤ n. -/
 lemma pow_lt_pow_of_ge_one {a b n : ℕ} (hab : a < b) (hn : 1 ≤ n) : a ^ n < b ^ n := by
