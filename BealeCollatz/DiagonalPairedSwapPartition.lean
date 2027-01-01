@@ -27,5 +27,5 @@ theorem beale_collatz_step9_1_diag_split_closure
     (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ (11 : ℚ) / 201 + |weylBoundaryTrunc B_s|) :
     TrustedCore.GlobalConvergenceStatement :=
   beale_collatz_step9_3_trunc_discharged_closure E_low E_margin (fun B_s => E_twin B_s + E_wolf B_s) E_cross (fun B_s => B_s)
-    h_barina h_four_band h_low h_margin (fun B_s hB => diag_decomp_of_twin_wolf_split E_twin E_wolf B_s (h_twin B_s hB) (h_wolf B_s hB)) h_weyl
+    h_barina h_four_band h_low h_margin (fun B_s hB => by simpa using diag_decomp_of_twin_wolf_split E_twin E_wolf B_s (h_twin B_s hB) (h_wolf B_s hB)) h_weyl
 end BealeCollatz.DiagonalPairedSwapPartition
