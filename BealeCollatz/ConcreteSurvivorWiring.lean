@@ -11,6 +11,13 @@ lemma syracuseIter_succ_comm (S n : ℕ) :
   | zero => rfl
   | succ S ih => exact ih (TrustedCore.syracuseOdd n)
 
+lemma odd_syracuseIter (S n : ℕ) (hn : Odd n) : Odd (TrustedCore.syracuseIter S n) := by
+  induction S with
+  | zero => exact hn
+  | succ S ih =>
+    rw [syracuseIter_succ_comm]
+    exact (syracuseOdd_spec (TrustedCore.syracuseIter S n) ih).1
+
 lemma syracuseIter_affine_le (x S : ℕ) (hx : Odd x) :
     TrustedCore.syracuseIter S x * 2 ^ cumNu2 x S ≤ 3 ^ S * x + (3 ^ S - 1) * 2 ^ cumNu2 x S := by
   induction S with
@@ -28,18 +35,10 @@ lemma syracuseIter_affine_le (x S : ℕ) (hx : Odd x) :
     have hpow_le : 2 ^ cumNu2 x S ≤ 2 ^ (cumNu2 x S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1)) :=
       Nat.pow_le_pow_right (by norm_num) (Nat.le_add_right _ _)
     have h3pos : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
-    have h3succ : 3 ^ (S + 1) - 1 = 3 * (3 ^ S - 1) + 2 := by
-      have : 3 ^ (S + 1) = 3 * 3 ^ S := by ring
-      omega
-    rw [h3succ]
+    have h3pow : 3 ^ (S + 1) = 3 * 3 ^ S := pow_succ' 3 S
+    have h3succ : 3 ^ (S + 1) - 1 = 3 * (3 ^ S - 1) + 2 := by omega
+    rw [h3succ, h3pow]
     nlinarith
-
-lemma odd_syracuseIter (S n : ℕ) (hn : Odd n) : Odd (TrustedCore.syracuseIter S n) := by
-  induction S with
-  | zero => exact hn
-  | succ S ih =>
-    rw [syracuseIter_succ_comm]
-    exact (syracuseOdd_spec (TrustedCore.syracuseIter S n) ih).1
 
 private theorem beale_collatzIter_add (a b x : ℕ) :
     TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) :=
