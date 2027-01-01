@@ -56,7 +56,6 @@ theorem mod16_eq13_three_falls (x : ℕ) (hmod : x % 16 = 13) :
   rw [hfact, if_neg (by positivity), padicValNat.mul (by norm_num) hq, padicValNat.prime_pow 3]
   omega
 
-
 /-- **Beale Chaining Law 5 (Permanent Post-Step-1 Mod-3 Exclusion, `∀ s ≥ 0`, `∀ x` odd)**:
 After the first accelerated Syracuse step (`s + 1`), no trajectory for any odd starting
 number `x` (no matter how large) can ever land on a multiple of `3`. -/
@@ -157,7 +156,7 @@ theorem pow_two_mul_not_reaches_one {x : ℕ} (hx : 1 ≤ x)
     | succ k =>
       have heven : (2 ^ (m + 1) * x) % 2 = 0 := by rw [pow_succ]; omega
       have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by rw [pow_succ]; omega
-      simp only [collatzIter, collatzStep, heven, ↓reduceIte, hdiv] at hk
+      simp only [collatzIter, collatzStep, heven, ite_true, hdiv] at hk
       exact ih ⟨k, hk⟩
 
 end BealeCollatz.BealeChainingTheorem
