@@ -91,7 +91,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
       _ ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right (3 ^ (19 * n)) h4
       _ = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
       _ < 2 ^ (31 * n) := h_strict
-      _ < 2 ^ (31 * n + 1) := by rw [pow_succ, Nat.mul_two]; omega
+      _ < 2 ^ (31 * n + 1) := by rw [pow_succ, Nat.mul_two]; exact Nat.lt_add_of_pos_right hpos
       _ ≤ 2 ^ V := two_pow_le_two_pow hV
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
