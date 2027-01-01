@@ -104,7 +104,6 @@ theorem exists_odd_pred_of_mod_three_ne_zero (x : ℕ) (hx : Odd x) (h3 : x % 3 
         unfold nu2
         rw [hy_eq, if_neg (by positivity), padicValNat.mul (by norm_num) hx_ne,
             padicValNat.prime_pow 2, padicValNat.eq_zero_of_not_dvd hnot2]
-        ring
       unfold syracuseOdd
       rw [hnu, hy_eq]
       exact Nat.mul_div_cancel_left x (by norm_num)
@@ -115,7 +114,6 @@ theorem exists_odd_pred_of_mod_three_ne_zero (x : ℕ) (hx : Odd x) (h3 : x % 3 
         unfold nu2
         rw [hy_eq, if_neg (by positivity), padicValNat.mul (by norm_num) hx_ne,
             padicValNat.prime_pow 1, padicValNat.eq_zero_of_not_dvd hnot2]
-        ring
       unfold syracuseOdd
       rw [hnu, hy_eq]
       exact Nat.mul_div_cancel_left x (by norm_num)
@@ -154,9 +152,10 @@ theorem pow_two_mul_not_reaches_one {x : ℕ} (hx : 1 ≤ x)
       have hpow : 2 ≤ 2 ^ (m + 1) := Nat.le_self_pow (Nat.succ_ne_zero m) 2
       nlinarith
     | succ k =>
-      have heven : (2 ^ (m + 1) * x) % 2 = 0 := by rw [pow_succ]; omega
-      have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by rw [pow_succ]; omega
-      simp only [collatzIter, collatzStep, heven, ite_true, hdiv] at hk
+      have hpow : 2 ^ (m + 1) = 2 * 2 ^ m := pow_succ' 2 m
+      have heven : (2 ^ (m + 1) * x) % 2 = 0 := by omega
+      have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by omega
+      simp only [collatzIter, collatz, heven, ite_true, hdiv] at hk
       exact ih ⟨k, hk⟩
 
 end BealeCollatz.BealeChainingTheorem
