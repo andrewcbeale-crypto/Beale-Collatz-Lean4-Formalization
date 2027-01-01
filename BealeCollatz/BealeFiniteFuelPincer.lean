@@ -12,7 +12,7 @@ open BealeCollatz.EscapeeEradicationLock BealeCollatz.ValuationPathInjection
 open BealeCollatz.ZeroCliffModulusCollapse BealeCollatz.ConcreteShellWeight
 
 theorem beale_finite_fuel_pincer_theorem {B_s x : ℕ} (hB : 5 ≤ B_s)
-    (hx : x ∈ dyadicShell B_s) (h_large : 3 ^ (19 * B_s) ≤ x) (hsurv : oddGhostSurvives x) :
+    (hx : x ∈ dyadicShell B_s) (h_large : 2 * 3 ^ (19 * B_s) ≤ x) (hsurv : oddGhostSurvives x) :
     x % 4 = 3 ∧
     B_s < 19 * B_s ∧
     19 * B_s ≤ cumNu2 x (19 * B_s) ∧

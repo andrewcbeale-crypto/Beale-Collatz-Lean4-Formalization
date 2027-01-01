@@ -13,7 +13,7 @@ theorem potential_escapee_complete_lock {x : ℕ} (hx5 : 5 ≤ x) (hsurv : oddGh
     (∀ s : ℕ, syracuseIter (s + 1) x % 6 = 1 ∨ syracuseIter (s + 1) x % 6 = 5) ∧
     (∀ s : ℕ, syracuseIter (s + 1) x % 4 = 3 →
       syracuseIter (s + 1) x % 12 = 7 ∨ syracuseIter (s + 1) x % 12 = 11) ∧
-    (∀ n : ℕ, 1 ≤ n → 3 ^ (19 * n) ≤ x → cumNu2 x (19 * n) ≤ 31 * n) := by
+    (∀ n : ℕ, 1 ≤ n → 2 * 3 ^ (19 * n) ≤ x → cumNu2 x (19 * n) ≤ 31 * n) := by
   have hmod3 : x % 4 = 3 := by
     have hodd_mod : x % 2 = 1 := Nat.odd_iff.mp hsurv.1
     by_cases h1 : x % 4 = 1

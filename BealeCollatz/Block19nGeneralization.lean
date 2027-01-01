@@ -50,64 +50,44 @@ theorem syracuseIter_19n_symbolic_affine (x n : ℕ) (hx : Odd x) :
       3 ^ (19 * n) * x + syracuseAffineConst (19 * n) x :=
   syracuseIter_symbolic_affine x (19 * n) hx
 
-theorem syracuseAffineConst_le_two_pow (x S : ℕ) (hx : Odd x) :
-    syracuseAffineConst S x ≤ 2 ^ cumNu2 x S := by
-  induction S with
-  | zero =>
-    simp [syracuseAffineConst, cumNu2]
-  | succ S ih =>
-    have hodd_S : Odd (syracuseIter S x) := odd_syracuseIter S x hx
-    have hnu1 : 1 ≤ nu2 (3 * syracuseIter S x + 1) := (syracuseOdd_spec (syracuseIter S x) hodd_S).1
-    have hnu2 : 2 ≤ nu2 (3 * syracuseIter S x + 1) ∨ nu2 (3 * syracuseIter S x + 1) = 1 := by
-      rcases eq_or_lt_of_le hnu1 with h1 | hgt
-      · exact Or.inr h1.symm
-      · exact Or.inl hgt
-    have hcum : cumNu2 x (S + 1) = cumNu2 x S + nu2 (3 * syracuseIter S x + 1) := by
-      simp [cumNu2]
-    simp only [syracuseAffineConst]
-    rw [hcum, pow_add]
-    have hpow_ge2 : 2 ≤ 2 ^ nu2 (3 * syracuseIter S x + 1) := by
-      calc 2 = 2 ^ 1 := by norm_num
-        _ ≤ 2 ^ nu2 (3 * syracuseIter S x + 1) := two_pow_le_two_pow hnu1
-    have hpow_ge4_or : 4 ≤ 2 ^ nu2 (3 * syracuseIter S x + 1) ∨ nu2 (3 * syracuseIter S x + 1) = 1 := by
-      rcases hnu2 with h2 | h1
-      · left
-        calc 4 = 2 ^ 2 := by norm_num
-          _ ≤ 2 ^ nu2 (3 * syracuseIter S x + 1) := two_pow_le_two_pow h2
-      · exact Or.inr h1
-    rcases hpow_ge4_or with h4 | h1
-    · nlinarith [show 0 < 2 ^ cumNu2 x S from by positivity]
-    · have h31 : 3 * syracuseIter S x + 1 = 2 * syracuseIter (S + 1) x := by
-        have hstep := (syracuseOdd_spec (syracuseIter S x) hodd_S).2
-        rw [h1, pow_one, syracuseIter_succ_comm] at hstep
-        exact hstep
-      have hodd_next : Odd (syracuseIter (S + 1) x) := odd_syracuseIter (S + 1) x hx
-      exfalso
-      rcases hodd_S with ⟨k, hk⟩
-      rcases hodd_next with ⟨m, hm⟩
-      rw [hk, hm] at h31
-      linarith
-
 end Symbolic19nInduction
 
 theorem not_ghostSurvives_of_19n_valuation_quota {x n : ℕ}
-    (hx : Odd x) (h_large : 3 ^ (19 * n) ≤ x) (hn : 1 ≤ n)
+    (hx : Odd x) (h_large : 2 * 3 ^ (19 * n) ≤ x) (hn : 1 ≤ n)
     (hnu : 31 * n + 1 ≤ cumNu2 x (19 * n)) :
     ¬ ghostSurvives x := by
   intro hsurv
-  have hx2 : 2 ≤ x := by
-    have h3 : 3 ≤ 3 ^ (19 * n) := by
-      calc 3 = 3 ^ 1 := by norm_num
-        _ ≤ 3 ^ (19 * n) := Nat.pow_le_pow_right (by norm_num) (by linarith)
-    linarith
-  have h_thresh : 2 * 3 ^ (19 * n) < 2 ^ cumNu2 x (19 * n) :=
+  set S := 19 * n
+  set V := cumNu2 x S
+  have h_thresh : 2 * 3 ^ S < 2 ^ V :=
     lt_of_lt_of_le (two_mul_three_pow_19n_lt_two_pow n hn) (two_pow_le_two_pow hnu)
-  have h_ineq : 2 ^ cumNu2 x (19 * n) * syracuseIter (19 * n) x ≤
-      3 ^ (19 * n) * x + 2 ^ cumNu2 x (19 * n) := by
-    rw [syracuseIter_19n_symbolic_affine x n hx]
-    exact Nat.add_le_add_left (syracuseAffineConst_le_two_pow x (19 * n) hx) _
-  exact hsurv ⟨19 * n, MultiBlockLinearDrop.syracuseIter_lt_of_two_mul_three_pow_lt
-    x (19 * n) (cumNu2 x (19 * n)) hx2 hx h_large h_thresh h_ineq⟩
+  have h_aff : 2 ^ V * syracuseIter S x ≤ 3 ^ S * x + (3 ^ S - 1) * 2 ^ V := by
+    rw [mul_comm (2 ^ V) (syracuseIter S x)]
+    exact syracuseIter_affine_le x S hx
+  have h_3S_pos : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
+  have h_2V_pos : 0 < 2 ^ V := by positivity
+  have h_c_lt : (3 ^ S - 1) * 2 ^ V < 3 ^ S * 2 ^ V := by
+    exact Nat.mul_lt_mul_of_pos_right (Nat.sub_lt h_3S_pos (by norm_num)) h_2V_pos
+  have h_quad : 3 ^ S * 2 ^ V ≤ (2 ^ V - 3 ^ S) * x := by
+    have h_le_V : 2 * 3 ^ S ≤ 2 ^ V := le_of_lt h_thresh
+    calc
+      3 ^ S * 2 ^ V
+          ≤ 3 ^ S * 2 ^ V + 3 ^ S * (2 ^ V - 2 * 3 ^ S) := Nat.le_add_right _ _
+      _ = (2 ^ V - 3 ^ S) * (2 * 3 ^ S) := by
+          zify [show 3 ^ S ≤ 2 ^ V by linarith, h_le_V]
+          ring
+      _ ≤ (2 ^ V - 3 ^ S) * x := Nat.mul_le_mul_left _ h_large
+  have h_strict : 2 ^ V * syracuseIter S x < 2 ^ V * x := by
+    calc
+      2 ^ V * syracuseIter S x
+          ≤ 3 ^ S * x + (3 ^ S - 1) * 2 ^ V := h_aff
+      _ < 3 ^ S * x + 3 ^ S * 2 ^ V := Nat.add_lt_add_left h_c_lt _
+      _ ≤ 3 ^ S * x + (2 ^ V - 3 ^ S) * x := Nat.add_le_add_left h_quad _
+      _ = 2 ^ V * x := by
+          zify [show 3 ^ S ≤ 2 ^ V by linarith]
+          ring
+  have hlt : syracuseIter S x < x := Nat.lt_of_mul_lt_mul_left h_strict
+  exact hsurv ⟨S, hlt⟩
 
 theorem shell_half_contraction_lt_one (B_s : ℕ) (hB : 5 ≤ B_s)
     (ρ : ℚ) (hρ0 : 0 ≤ ρ) (hρ_half : ρ ≤ 1 / 2) :
