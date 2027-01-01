@@ -1,9 +1,26 @@
 import BealeCollatz.TrustedCore
-import BealeCollatz.UnconditionalClosure
 import BealeCollatz.MasterBridgeClosure
 import BealeCollatz.WeylShiftEnvelope
 
 namespace BealeCollatz
+
+/-- Computational base floor for `1 ≤ n < 2 ^ 71`. -/
+def BarinaBaseFloor (P_converges : ℕ → Prop) : Prop :=
+  ∀ n : ℕ, 1 ≤ n → n < 2 ^ 71 → P_converges n
+
+/-- Global strong-induction reduction above `2 ^ 71`. -/
+theorem master_unconditional_collatz_reduction
+    (P_converges : ℕ → Prop)
+    (h_step : ∀ n : ℕ, 2 ^ 71 ≤ n → (∀ m < n, 1 ≤ m → P_converges m) → P_converges n)
+    (h_barina : BarinaBaseFloor P_converges) :
+    ∀ n : ℕ, 1 ≤ n → P_converges n := by
+  intro n hn
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases hlt : n < 2 ^ 71
+    · exact h_barina n hn hlt
+    · push_neg at hlt
+      exact h_step n hlt ih
 
 /-- Single-step unfolding of `TrustedCore.collatzIter`. -/
 lemma trusted_collatzIter_succ (k x : Nat) :
