@@ -77,6 +77,9 @@ theorem beale_collatz_step9b_tent_free_closure
     (fun _ _ => le_rfl)
     (fun B_s hB => by dsimp only; have h_upper := h_shell_decomp B_s hB; have h_nonneg : 0 ≤ ∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) := Finset.sum_nonneg fun x _ => FejerRationalPolynomial.fejerRatPoly_nonneg 200 (FejerShellClosure.driftPhase44Rat B_s x); rw [abs_sub_le_iff]; constructor; · linarith; · have h_abs_nn : 0 ≤ |E_diag B_s + E_cross B_s| := abs_nonneg _; linarith)
     (fun _ _ => rfl) (fun B_s hB => DiagonalShellClosure.diagonal_shell_bound_of_partition (E_diag B_s) (r B_s) (k B_s) (hk B_s hB) (h_diag_decomp B_s hB))
-    h_weyl (fun B_s hB => by have h1 := h_geom B_s hB; have h2 := WeylCarryGeometricBound.weyl_geometric_shift_le_11_201 (H B_s) (hH B_s hB) (s_inv B_s) (hs B_s hB); linarith)
+    h_weyl (fun B_s hB => by have h1 := h_geom B_s hB; have hH_pos : (0 : ℚ) < (H B_s : ℚ) + 1 := by positivity
+      have hs_pos : (0 : ℚ) < s_inv B_s := lt_of_lt_of_le (by norm_num) (hs B_s hB)
+      have h2 : (1 : ℚ) / (((H B_s : ℚ) + 1) * s_inv B_s) ≤ 11 / ((H B_s : ℚ) + 1) := by rw [div_le_div_iff₀ (mul_pos hH_pos hs_pos) hH_pos]; nlinarith [hs B_s hB]
+      exact le_trans h1 h2)
     hH (by norm_num) le_rfl h_trunc
 end BealeCollatz.FejerTentDischarge
