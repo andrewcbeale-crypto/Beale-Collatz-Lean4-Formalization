@@ -4,9 +4,7 @@ import BealeCollatz.Theorem115a
 import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.PuristAudit
 
-import BealeCollatz.ConcreteFejerGhostBridge
 
-import BealeCollatz.ConcreteWitnessConstruction
 
 
 
@@ -19,17 +17,13 @@ import BealeCollatz.ConcreteShellWeight
 import BealeCollatz.MonotoneStreakBound
 
 
-import BealeCollatz.FejerShellInstantiation
 
 import BealeCollatz.DiagonalShellClosure
 
 import BealeCollatz.WeylCarryGeometricBound
 
-import BealeCollatz.FejerRationalPolynomial
 
-import BealeCollatz.FejerShellClosure
 
-import BealeCollatz.WaveShellClosure
 
 import BealeCollatz.ZeroBaseFloorClosure
 
@@ -37,29 +31,18 @@ import BealeCollatz.RatCosTaylorError
 
 import BealeCollatz.FejerRatPolyApprox
 
-import BealeCollatz.RatCosAnalyticBound
 
-import BealeCollatz.FejerTentDischarge
 
-import BealeCollatz.WeylGeometricInstantiation
 
-import BealeCollatz.Diagonal44Instantiation
 
-import BealeCollatz.FourBandShellSplit
 
-import BealeCollatz.WeylBoundaryTruncation
 
-import BealeCollatz.DiagonalPairedSwapPartition
 
-import BealeCollatz.ZeroBaseFloorUnification
 
-import BealeCollatz.FourBandFourierIdentity
 
-import BealeCollatz.ConcreteDiagonalWaveBounds
 
 import BealeCollatz.FinalSpectralClosureBridge
 
-import BealeCollatz.TwoAdicShellPeriodicity
 
 import BealeCollatz.Step38LinearDrop
 
