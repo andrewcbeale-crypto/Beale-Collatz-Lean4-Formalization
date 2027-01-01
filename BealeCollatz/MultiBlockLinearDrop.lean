@@ -47,7 +47,8 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
   rw [Nat.two_mul] at h_thresh
   have hsub_le : 3 ^ S ≤ 2 ^ Q := by omega
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hsub_le
-  have hd_gt : 3 ^ S < d := by linarith
+  rw [hd] at h_thresh
+  have hd_gt : 3 ^ S < d := by omega
   have hmul_d : d + d ≤ n * d := by
     calc d + d
       _ = 2 * d := (Nat.two_mul d).symm
