@@ -37,7 +37,7 @@ satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
  from ghostSurvives. -/
 theorem not_ghostSurvives_of_linear_drop_bound
     (n S Q : ℕ) (_hn : Odd n)
-    (_h_large : 3 ^ S ≤ n)
+    (h_large : 3 ^ S ≤ n)
     (h_thresh : 2 * 3 ^ S < 2 ^ Q)
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
     ¬ ghostSurvives n := by
@@ -45,13 +45,19 @@ theorem not_ghostSurvives_of_linear_drop_bound
   have hge : n ≤ syracuseIter S n := hsurv S
   have hmul : 2 ^ Q * n ≤ 2 ^ Q * syracuseIter S n := Nat.mul_le_mul_left (2 ^ Q) hge
   have hcomb : 2 ^ Q * n ≤ 3 ^ S * n + 2 ^ Q := le_trans hmul h_ineq
-  have h2 : (2 * 3 ^ S + 1) * n ≤ 2 ^ Q * n := by
-    have hq1 : 2 * 3 ^ S + 1 ≤ 2 ^ Q := by omega
-    exact Nat.mul_le_mul_right n hq1
-  have h3 : (2 * 3 ^ S + 1) * n = 2 * 3 ^ S * n + n := by ring
-  have h4 : 3 ^ S * n + 2 ^ Q < 2 * 3 ^ S * n + n := by
-    nlinarith [show 0 < 3 ^ S from pow_pos (by norm_num) S]
-  rw [h3] at h2
+  have hn2 : 2 ≤ n := by
+    have h1 : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
+    have hodd_pos : n % 2 = 1 := Nat.odd_iff.mp _hn
+    omega
+  have hdiff : 3 ^ S < 2 ^ Q - 3 ^ S := by omega
+  have hmul_diff : 2 * (2 ^ Q - 3 ^ S) ≤ n * (2 ^ Q - 3 ^ S) :=
+    Nat.mul_le_mul_right (2 ^ Q - 3 ^ S) hn2
+  have hsub_le : 3 ^ S ≤ 2 ^ Q := by omega
+  have hdist : n * (2 ^ Q - 3 ^ S) + 3 ^ S * n = 2 ^ Q * n := by
+    calc n * (2 ^ Q - 3 ^ S) + 3 ^ S * n
+      _ = (2 ^ Q - 3 ^ S) * n + 3 ^ S * n := by rw [Nat.mul_comm n]
+      _ = ((2 ^ Q - 3 ^ S) + 3 ^ S) * n := by rw [← Nat.add_mul]
+      _ = 2 ^ Q * n := by rw [Nat.sub_add_cancel hsub_le]
   omega
 
 /-- **Symbolic 19n (
@@ -78,7 +84,10 @@ theorem not_ghostSurvives_of_19n_linear_drop
       _ = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
       _ < (2 ^ 31) ^ n := pow_lt_pow_of_ge_one h_pow19 hn
       _ = 2 ^ (31 * n) := by rw [← pow_mul]
-      _ < 2 ^ (31 * n + 1) := by rw [pow_succ, Nat.mul_two]; have hpos : 0 < 2 ^ (31 * n) := pow_pos (by norm_num) (31 * n); omega
+      _ < 2 ^ (31 * n + 1) := by
+          rw [pow_succ, Nat.mul_two]
+          have hpos : 0 < 2 ^ (31 * n) := pow_pos (by norm_num) (31 * n)
+          omega
       _ ≤ 2 ^ V := two_pow_le_two_pow hV
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
