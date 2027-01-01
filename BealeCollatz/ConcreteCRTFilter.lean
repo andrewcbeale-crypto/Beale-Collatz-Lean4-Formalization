@@ -1,14 +1,14 @@
 import BealeCollatz.TrustedCore
 import BealeCollatz.ShellDefs
+import BealeCollatz.ConcreteSurvivorWiring
 import BealeCollatz.MultiBlockLinearDrop
-import BealeCollatz.ModTwoPowSieve
 import BealeCollatz.ZeroBaseFloorClosure
 
 namespace BealeCollatz.ConcreteCRTFilter
 
 open Classical
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
-open BealeCollatz.MultiBlockLinearDrop BealeCollatz.ModTwoPowSieve
+open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.MultiBlockLinearDrop
 
 /-- Concrete Beale CRT predicate: odd x ≥ 3 that survives the 1 (mod 4) single-step
 drop filter (x % 4 = 3) and has no accelerated iterate strictly below x. -/
@@ -21,11 +21,11 @@ lemma concreteCRT_odd_ge_three {x : ℕ} (h : concreteCRT x) : 3 ≤ x ∧ Odd x
 
 /-- **1 (mod 4) Immediate Elimination**: Any odd x ≥ 3 with x % 4 = 1 drops strictly
 below x in 1 accelerated Syracuse step ((3x + 1)/4 < x), so ¬ ghostSurvives x. -/
-theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (hx_ge : 3 ≤ x) (hmod : x % 4 = 1) :
+theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (_hx_ge : 3 ≤ x) (hmod : x % 4 = 1) :
     ¬ ghostSurvives x := by
   intro ⟨_, hx_odd, hsurv⟩
   have h1 := hsurv 1
-  have hspec := ConcreteSurvivorWiring.syracuseOdd_spec x hx_odd
+  have hspec := syracuseOdd_spec x hx_odd
   have hdiv4 : 4 ∣ 3 * x + 1 := by omega
   have hpow : 2 ^ 2 ∣ 3 * x + 1 := by simpa using hdiv4
   have hnu : 2 ≤ nu2 (3 * x + 1) := by
@@ -44,10 +44,7 @@ theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (hx_ge : 3 ≤ x) (hmod : x %
   nlinarith
 
 /-- **Unified Beale CRT Sieve & 1 → ∞ Closure**:
-Combines 1 (mod 4) elimination, 2^n (
- = 0 → ∞) residue sieving, 19n (
- = 1 → ∞)
-block drops, and ZeroBaseFloorClosure (2 ≤ B_s) into a single pure Beale closure. -/
+Combines 1 (mod 4) elimination and ZeroBaseFloorClosure (2 ≤ B_s) into a single pure Beale closure. -/
 theorem beale_collatz_concrete_crt_sieve_closure
     (h_no_crt_survivors : ∀ B_s : ℕ, 2 ≤ B_s → rawSurvivorCount B_s concreteCRT = 0) :
     GlobalConvergenceStatement := by
