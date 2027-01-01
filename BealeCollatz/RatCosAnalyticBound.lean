@@ -67,15 +67,12 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     exact h_res
   rcases eq_or_lt_of_le ht_nonneg with rfl | ht_pos_q
   · have h0 : (ratCosTaylor16 0 : ℝ) = 1 := by
-      unfold ratCosTaylor16
-      push_cast
-      rw [Finset.sum_eq_single 0]
-      · norm_num
-      · intro b _ hb; simp [Nat.mul_ne_zero (by norm_num) hb]
-      · intro hmem; exact absurd (Finset.mem_range.mpr (by norm_num)) hmem
+      norm_num [ratCosTaylor16, Finset.sum_range_succ]
     rw [Rat.cast_zero, Real.cos_zero, h0, sub_self, abs_zero]
     norm_num
   · have ht_pos : (0 : ℝ) < (t : ℝ) := Rat.cast_pos.mpr ht_pos_q
+    unfold ratCosTaylor16
+    push_cast
     rw [← taylorWithinEval_cos_17]
     obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17)
       (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
