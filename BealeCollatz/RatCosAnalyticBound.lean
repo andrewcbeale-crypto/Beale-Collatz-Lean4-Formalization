@@ -67,13 +67,13 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
       calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
-        _ ≤ 1 * 1 ^ 18 := mul_le_mul h_deriv (pow_le_pow_left (abs_nonneg _) ht 18) (pow_nonneg (abs_nonneg _) 18) zero_le_one
+        _ ≤ 1 * 1 := mul_le_mul h_deriv (pow_le_one₀ (abs_nonneg _) ht) (pow_nonneg (abs_nonneg _) 18) zero_le_one
         _ = 1 := by norm_num
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
     calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
+      _ ≤ |iteratedDeriv (17 + 1) Real.cos x' * ((t : ℝ) - 0) ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)| := hx'_bound
       _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
-          simp only [abs_div, abs_mul, abs_pow, Nat.abs_cast] at hx'_bound
-          exact hx'_bound
+          rw [abs_div, abs_mul, abs_pow, Nat.abs_cast]
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
   · simp [ht_zero, taylorWithinEval_cos_17]
@@ -85,13 +85,13 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
       calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
-        _ ≤ 1 * 1 ^ 18 := mul_le_mul h_deriv (pow_le_pow_left (abs_nonneg _) ht 18) (pow_nonneg (abs_nonneg _) 18) zero_le_one
+        _ ≤ 1 * 1 := mul_le_mul h_deriv (pow_le_one₀ (abs_nonneg _) ht) (pow_nonneg (abs_nonneg _) 18) zero_le_one
         _ = 1 := by norm_num
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
     calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
+      _ ≤ |iteratedDeriv (17 + 1) Real.cos x' * ((t : ℝ) - 0) ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)| := hx'_bound
       _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
-          simp only [abs_div, abs_mul, abs_pow, Nat.abs_cast] at hx'_bound
-          exact hx'_bound
+          rw [abs_div, abs_mul, abs_pow, Nat.abs_cast]
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
 theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
