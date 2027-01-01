@@ -53,8 +53,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
 theorem ratCosTaylor16_neg (t : ℚ) : ratCosTaylor16 (-t) = ratCosTaylor16 t := by
   unfold ratCosTaylor16
   refine Finset.sum_congr rfl fun k _ => ?_
-  push_cast
-  ring
+  simp [pow_mul]
 
 theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
 
@@ -67,9 +66,17 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     rw [h_cos, ratCosTaylor16_neg] at h_res
     exact h_res
   rcases eq_or_lt_of_le ht_nonneg with rfl | ht_pos_q
-  · simp [ratCosTaylor16]
+  · have h0 : (ratCosTaylor16 0 : ℝ) = 1 := by
+      unfold ratCosTaylor16
+      push_cast
+      rw [Finset.sum_eq_single 0]
+      · norm_num
+      · intro b _ hb; simp [Nat.mul_ne_zero (by norm_num) hb]
+      · intro hmem; exact absurd (Finset.mem_range.mpr (by norm_num)) hmem
+    rw [Rat.cast_zero, Real.cos_zero, h0, sub_self, abs_zero]
+    norm_num
   · have ht_pos : (0 : ℝ) < (t : ℝ) := Rat.cast_pos.mpr ht_pos_q
-    rw [taylorWithinEval_cos_17]
+    rw [← taylorWithinEval_cos_17]
     obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17)
       (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
       (Real.contDiff_cos.contDiffOn) (fun y _ => Real.differentiableAt_cos.differentiableWithinAt)
