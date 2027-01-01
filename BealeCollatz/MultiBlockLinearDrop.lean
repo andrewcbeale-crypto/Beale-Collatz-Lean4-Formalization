@@ -53,13 +53,14 @@ theorem not_ghostSurvives_of_19n_linear_drop
   have h4 : 2 ≤ 2 ^ n := by
     calc 2 = 2 ^ 1 := by norm_num
       _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+  have hV_gt : 31 * n < V := by omega
   have h_pow_n : 2 * 3 ^ (19 * n) < 2 ^ V := by
     calc 2 * 3 ^ (19 * n)
       _ ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
       _ = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
       _ < (2 ^ 31) ^ n := Nat.pow_lt_pow_left h_pow19 (Nat.ne_of_gt hn)
       _ = 2 ^ (31 * n) := by rw [← pow_mul]
-      _ < 2 ^ V := Nat.pow_lt_pow_right (by norm_num) (by omega)
+      _ < 2 ^ V := Nat.pow_lt_pow_right (by norm_num) hV_gt
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
     exact Nat.add_le_add_left hC (3 ^ (19 * n) * x)
