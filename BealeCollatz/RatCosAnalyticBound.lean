@@ -48,7 +48,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
   have hodd' : ∑ k ∈ Finset.range 9,
       ((↑(2 * k + 1).factorial)⁻¹ * (x - 0) ^ (2 * k + 1)) *
         iteratedDerivWithin (2 * k + 1) Real.cos Set.univ 0 = 0 :=
-    (Finset.sum_congr rfl fun k _ => by simp only [sub_zero, mul_assoc, mul_comm]; exact (mul_assoc (x ^ (k * 2 + 1)) _ _).symm).trans hodd
+    (Finset.sum_congr rfl fun k _ => by simp only [sub_zero, mul_assoc, mul_comm]; exact mul_assoc _ _ _).trans hodd
   calc (∑ x_1 ∈ Finset.range 9,
         ((↑(2 * x_1).factorial)⁻¹ * (x - 0) ^ (2 * x_1)) *
           iteratedDerivWithin (2 * x_1) Real.cos Set.univ 0) +
