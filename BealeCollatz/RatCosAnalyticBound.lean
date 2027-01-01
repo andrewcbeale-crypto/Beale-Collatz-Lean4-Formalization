@@ -45,7 +45,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [iteratedDerivWithin_univ, iteratedDeriv_cos_odd]
     simp
-  rw [Finset.sum_add_distrib, hodd, add_zero]
+  rw [hodd, add_zero]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
   simp only [Real.cos_zero, mul_one, sub_zero, smul_eq_mul]
@@ -78,8 +78,12 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
       Real.contDiff_cos.contDiffOn
     have h_eq_univ : taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ) =
-        taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) :=
-      taylorWithinEval_eq _ (Set.mem_Icc.mpr ⟨le_rfl, ht_pos.le⟩) (uniqueDiffOn_Icc ht_pos) Real.contDiff_cos.contDiffOn
+        taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) := by
+      unfold taylorWithinEval taylorCoeffWithin
+      refine Finset.sum_congr rfl fun k _ => ?_
+      congr 2
+      exact (uniqueDiffOn_Icc ht_pos 0 (Set.left_mem_Icc.mpr ht_pos.le)).iteratedDerivWithin_eq
+        (Real.contDiff_cos.contDiffAt.differentiableAt le_top) (uniqueDiffWithinAt_univ _)
     have h_deriv : |iteratedDeriv (17 + 1) Real.cos x'| ≤ 1 := by
       have h18 : 17 + 1 = 2 * 9 := by norm_num
       rw [h18, iteratedDeriv_cos_even]
