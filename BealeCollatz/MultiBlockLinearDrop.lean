@@ -76,7 +76,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
       _ = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
       _ < (2 ^ 31) ^ n := pow_lt_pow_of_ge_one h_pow19 hn
       _ = 2 ^ (31 * n) := by rw [← pow_mul]
-      _ < 2 ^ (31 * n + 1) := by rw [pow_succ]; exact Nat.lt_mul_of_one_lt_right (pow_pos (by norm_num) (31 * n)) (by norm_num)
+      _ < 2 ^ (31 * n + 1) := by rw [pow_succ]; nlinarith [show 0 < 2 ^ (31 * n) from pow_pos (by norm_num) (31 * n)]
       _ ≤ 2 ^ V := two_pow_le_two_pow hV
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
