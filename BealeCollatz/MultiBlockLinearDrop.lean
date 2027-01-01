@@ -10,6 +10,14 @@ open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 
 abbrev ghostSurvives (x : ℕ) : Prop := oddGhostSurvives x
 
+/-- Simple induction proving 2 ^ a ≤ 2 ^ b whenever  ≤ b. -/
+lemma two_pow_le_two_pow {a b : ℕ} (hab : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
+  induction b, hab using Nat.le_induction with
+  | base => exact le_rfl
+  | succ k hk ih =>
+    rw [pow_succ]
+    linarith [show 0 < 2 ^ k from pow_pos (by norm_num) k]
+
 /-- Simple induction proving  ^ n < b ^ n whenever  < b and 1 ≤ n. -/
 lemma pow_lt_pow_of_ge_one {a b n : ℕ} (hab : a < b) (hn : 1 ≤ n) : a ^ n < b ^ n := by
   induction n, hn using Nat.le_induction with
@@ -61,7 +69,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
   have h_pow19 : 2 * 3 ^ 19 < 2 ^ 31 := by norm_num
   have h4 : 2 ≤ 2 ^ n := by
     calc 2 = 2 ^ 1 := by norm_num
-      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num : 0 < 2) hn
+      _ ≤ 2 ^ n := two_pow_le_two_pow hn
   have h_pow_n : 2 * 3 ^ (19 * n) < 2 ^ V := by
     calc 2 * 3 ^ (19 * n)
       _ ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
@@ -69,7 +77,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
       _ < (2 ^ 31) ^ n := pow_lt_pow_of_ge_one h_pow19 hn
       _ = 2 ^ (31 * n) := by rw [← pow_mul]
       _ < 2 ^ (31 * n + 1) := by rw [pow_succ]; linarith [show 0 < 2 ^ (31 * n) from pow_pos (by norm_num) (31 * n)]
-      _ ≤ 2 ^ V := Nat.pow_le_pow_right (by norm_num : 0 < 2) hV
+      _ ≤ 2 ^ V := two_pow_le_two_pow hV
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
     exact Nat.add_le_add_left hC (3 ^ (19 * n) * x)
