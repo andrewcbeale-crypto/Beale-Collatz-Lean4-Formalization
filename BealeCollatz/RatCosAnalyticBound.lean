@@ -45,7 +45,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [iteratedDerivWithin_univ, iteratedDeriv_cos_odd]
     simp
-  simp only [mul_comm] at hodd
+  simp only [mul_comm, Nat.mul_comm] at hodd
   rw [hodd, add_zero]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
