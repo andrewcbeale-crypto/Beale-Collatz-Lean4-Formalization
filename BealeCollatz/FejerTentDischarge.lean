@@ -58,4 +58,29 @@ theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_
   have hpass : passes44StepCeiling x = true := by
     unfold concreteShellWeight at h1; split_ifs at h1 with hp; exact hp; norm_num at h1
   exact one_le_fejerRatPoly200_of_passes44 hB hx hpass
+
+theorem beale_collatz_step9b_tent_free_closure
+    (W_env R_trunc E_diag E_cross : ℕ → ℚ) (r k H : ℕ → ℕ) (s_inv : ℕ → ℚ)
+    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
+    (h_shell_decomp : ∀ B_s : ℕ, 72 ≤ B_s → ∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) ≤ (286 : ℚ) / 10 ^ 13 + (240 : ℚ) / 2401 + (1 : ℚ) / 2000 + |E_diag B_s + E_cross B_s|)
+    (hk : ∀ B_s : ℕ, 72 ≤ B_s → 44 ≤ k B_s)
+    (h_diag_decomp : ∀ B_s : ℕ, 72 ≤ B_s → (|E_diag B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ (r B_s) : ℕ) : ℝ) / 4))| + (((DiagonalShellClosure.loneWolfStep (k B_s)).1 + (DiagonalShellClosure.loneWolfStep (k B_s)).2 : ℚ) : ℝ))
+    (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ W_env B_s + |R_trunc B_s|)
+    (h_geom : ∀ B_s : ℕ, 72 ≤ B_s → W_env B_s ≤ (1 : ℚ) / (((H B_s : ℚ) + 1) * s_inv B_s))
+    (hH : ∀ B_s : ℕ, 72 ≤ B_s → 200 ≤ H B_s)
+    (hs : ∀ B_s : ℕ, 72 ≤ B_s → 1 / 11 ≤ s_inv B_s)
+    (h_trunc : ∀ B_s : ℕ, 72 ≤ B_s → |R_trunc B_s| ≤ 3 / 1000) :
+    TrustedCore.GlobalConvergenceStatement := by
+  refine beale_collatz_step9a_wave_unified_closure E_diag E_cross r k h_barina
+    (fun B_s hB x hx hpass => ?_) h_shell_decomp hk h_diag_decomp
+    (WeylCarryGeometricBound.weyl_cross_envelope_of_sin_floor W_env R_trunc E_cross H s_inv h_weyl h_geom hH hs h_trunc)
+  have h1 : 2 * (1 - |driftShiftReal B_s x| / driftWindowReal B_s x) ≤ 2 := by
+    have hd : 0 ≤ |driftShiftReal B_s x| / driftWindowReal B_s x := div_nonneg (abs_nonneg _) (driftWindowReal_pos B_s x).le
+    linarith
+  have h2 : (2 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by
+    have hq : (1 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by
+      exact_mod_cast one_le_fejerRatPoly200_of_passes44 hB hx hpass
+    linarith
+  exact le_trans h1 h2
+
 end BealeCollatz.FejerTentDischarge
