@@ -1,8 +1,8 @@
-open BealeCollatz.ShellDefs
 import BealeCollatz.ShellDefs
 import BealeCollatz.SixAdicQuota
 
 namespace BealeCollatz.MonotoneStreakBound
+open BealeCollatz.ShellDefs
 
 open BealeCollatz
 open BealeCollatz.ShellMeasureBridge

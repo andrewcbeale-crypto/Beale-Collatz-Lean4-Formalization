@@ -1,9 +1,9 @@
-open BealeCollatz.ShellDefs
 import BealeCollatz.ShellDefs
 import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ZeroCliffModulusCollapse
 
 namespace BealeCollatz.BealeFiniteFuelPincer
+open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.ConcreteCRTFilter

@@ -1,8 +1,6 @@
 import BealeCollatz.TrustedCore
 import BealeCollatz.ShellDefs
 import BealeCollatz.ConcreteSurvivorWiring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Omega
 
 namespace BealeCollatz.ZeroBaseFloorClosure
 

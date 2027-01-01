@@ -1,8 +1,8 @@
-open BealeCollatz.ShellDefs
 import BealeCollatz.ShellDefs
 import BealeCollatz.ConcreteCRTFilter
 
 namespace BealeCollatz.OddMod4ShellBound
+open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
 

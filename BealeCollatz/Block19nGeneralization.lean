@@ -1,9 +1,9 @@
-open BealeCollatz.ShellDefs
 import BealeCollatz.ShellDefs
 import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.BealeChainingTheorem
 
 namespace BealeCollatz.Block19nGeneralization
+open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.MultiBlockLinearDrop
