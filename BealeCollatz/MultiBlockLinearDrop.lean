@@ -8,7 +8,7 @@ namespace BealeCollatz.MultiBlockLinearDrop
 open Classical
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 
-/-- Simple induction proving 2 ^ a ≤ 2 ^ b whenever  ≤ b. -/
+/-- Simple induction proving 2 ^ a ≤ 2 ^ b whenever a ≤ b. -/
 lemma two_pow_le_two_pow {a b : ℕ} (hab : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
   induction d with
@@ -24,13 +24,13 @@ lemma nineteen_block_threshold (n : ℕ) (hn : 1 ≤ n) :
   | base => norm_num
   | succ k hk ih =>
     have hstep : 3 ^ 19 < 2 ^ 31 := by norm_num
-    have hexp3 : 19 * (k + 1) = 19 * k + 19 := by omega
-    have hexp2 : 31 * (k + 1) + 1 = (31 * k + 1) + 31 := by omega
+    have hexp3 : 19 * (k + 1) = 19 * k + 19 := by ring
+    have hexp2 : 31 * (k + 1) + 1 = (31 * k + 1) + 31 := by ring
     rw [hexp3, hexp2, pow_add, pow_add]
     nlinarith [show 0 < 3 ^ (19 * k) from by positivity, show 0 < 2 ^ (31 * k + 1) from by positivity]
 
 /-- Direct drop lemma proving syracuseIter S n < n whenever 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q
-with Odd n and 2 * 3 ^ S < 2 ^ Q. -/
+with 2 ≤ n, Odd n, and 2 * 3 ^ S < 2 ^ Q. -/
 theorem syracuseIter_lt_of_two_mul_three_pow_lt
     (n S Q : ℕ) (hn2 : 2 ≤ n) (_hn : Odd n)
     (_h_large : 3 ^ S ≤ n)
@@ -45,7 +45,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
   have hsub_le : 3 ^ S ≤ 2 ^ Q := by linarith
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hsub_le
   rw [hd] at h_thresh
-  have hd_gt : 3 ^ S < d := by omega
+  have hd_gt : 3 ^ S < d := by linarith
   have hmul_d : d + d ≤ n * d := by
     calc d + d
       _ = 2 * d := (Nat.two_mul d).symm
@@ -61,13 +61,10 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
       _ = 2 ^ Q * n := by rw [← hd]
   exact not_lt_of_ge hcomb hstrict
 
-/-- **General Multi-Block Linear Drop (
- = 1 to ∞)**:
-If an odd integer 
- ≥ 3 reaches an accelerated Syracuse iterate syracuseIter S n
+/-- **General Multi-Block Linear Drop (S = 1 to ∞)**:
+If an odd integer n ≥ 3 reaches an accelerated Syracuse iterate syracuseIter S n
 satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
-2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating 
- from oddGhostSurvives. -/
+2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating n from oddGhostSurvives. -/
 theorem not_ghostSurvives_of_linear_drop_bound
     (n S Q : ℕ) (hn : Odd n)
     (h_large : 3 ^ S ≤ n)
@@ -75,15 +72,13 @@ theorem not_ghostSurvives_of_linear_drop_bound
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
     ¬ oddGhostSurvives n := by
   intro ⟨hx3, _, hsurv⟩
-  have hlt := syracuseIter_lt_of_two_mul_three_pow_lt n S Q (by omega) hn h_large h_thresh h_ineq
+  have hn2 : 2 ≤ n := by linarith
+  have hlt := syracuseIter_lt_of_two_mul_three_pow_lt n S Q hn2 hn h_large h_thresh h_ineq
   have hge := hsurv S
-  omega
+  exact Nat.lt_irrefl _ (lt_of_lt_of_le hlt hge)
 
-/-- **Symbolic 19n (
- = 1 to ∞) Linear Drop Theorem**:
-For every block count 
- ≥ 1 (
- = 1 to ∞) and every odd x ≥ 3 ^ (19 * n),
+/-- **Symbolic 19n (n = 1 to ∞) Linear Drop Theorem**:
+For every block count n ≥ 1 and every odd x ≥ 3 ^ (19 * n),
 if the 19n-step accelerated affine equation 2 ^ V * syracuseIter (19 * n) x = 3 ^ (19 * n) * x + C
 holds with C ≤ 2 ^ V and V ≥ 31 * n + 1, then syracuseIter (19 * n) x < x (¬ oddGhostSurvives x). -/
 theorem not_ghostSurvives_of_19n_linear_drop
