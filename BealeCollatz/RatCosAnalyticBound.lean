@@ -64,14 +64,15 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       have h18 : 17 + 1 = 2 * 9 := rfl
       rw [h18, iteratedDeriv_cos_even, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
       exact Real.abs_cos_le_one x'
-    simp only [hx'_bound, abs_div, abs_mul, abs_pow, Nat.abs_cast]
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
       calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
         _ ≤ 1 * 1 ^ 18 := mul_le_mul h_deriv (pow_le_pow_left (abs_nonneg _) ht 18) (pow_nonneg (abs_nonneg _) 18) zero_le_one
         _ = 1 := by norm_num
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
-    calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)
+    calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
+      _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
+          simpa [abs_div, abs_mul, abs_pow, Nat.abs_cast] using hx'_bound
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
   · simp [ht_zero, taylorWithinEval_cos_17]
@@ -80,14 +81,15 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       have h18 : 17 + 1 = 2 * 9 := rfl
       rw [h18, iteratedDeriv_cos_even, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
       exact Real.abs_cos_le_one x'
-    simp only [hx'_bound, abs_div, abs_mul, abs_pow, Nat.abs_cast]
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
       calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
         _ ≤ 1 * 1 ^ 18 := mul_le_mul h_deriv (pow_le_pow_left (abs_nonneg _) ht 18) (pow_nonneg (abs_nonneg _) 18) zero_le_one
         _ = 1 := by norm_num
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
-    calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)
+    calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
+      _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
+          simpa [abs_div, abs_mul, abs_pow, Nat.abs_cast] using hx'_bound
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
 theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
@@ -101,9 +103,9 @@ theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadic
   by_contra h_gt
   push_neg at h_gt
   have h_pow : 2 ^ 71 ≤ 2 ^ cumNu2 x 44 := Nat.pow_le_pow_right (by norm_num) h_gt
-  have h_x_sub : 2 ^ 70 ≤ x - (3 ^ 44 - 1) := by omega
-  have h_lhs : 2 ^ 70 * 2 ^ 71 ≤ (x - (3 ^ 44 - 1)) * 2 ^ cumNu2 x 44 := Nat.mul_le_mul h_x_sub h_pow
-  linarith [show (2 : ℕ) ^ 70 * 2 ^ 71 = 2 ^ 141 by norm_num]
+  have h_half : x ≤ 2 * (x - (3 ^ 44 - 1)) := by omega
+  have h_lhs : (x - (3 ^ 44 - 1)) * 2 ^ 71 ≤ (x - (3 ^ 44 - 1)) * 2 ^ cumNu2 x 44 := Nat.mul_le_mul_left _ h_pow
+  nlinarith [show 2 * 3 ^ 44 < 2 ^ 71 by norm_num]
 theorem driftPhase44_offdiag_abs_le_one {B_s x m n : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) (hm : m < 200) (hn : n < 200) :
     |(((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
