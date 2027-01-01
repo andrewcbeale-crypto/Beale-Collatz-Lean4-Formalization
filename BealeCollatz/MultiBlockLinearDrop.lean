@@ -1,4 +1,3 @@
-import BealeCollatz.Step38LinearDrop
 
 namespace BealeCollatz.MultiBlockLinearDrop
 

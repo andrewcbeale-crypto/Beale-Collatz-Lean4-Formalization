@@ -1,7 +1,5 @@
 import BealeCollatz.ShellDefs
-import BealeCollatz.ZeroCliffShellBridge
 import BealeCollatz.MultiBlockLinearDrop
-import BealeCollatz.Step6Mod1024SurvivorElimination
 import BealeCollatz.BealeChainingTheorem
 
 namespace BealeCollatz.ConcreteCRTFilter

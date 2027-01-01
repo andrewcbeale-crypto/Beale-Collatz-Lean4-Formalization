@@ -1,4 +1,3 @@
-import BealeCollatz.Step38Defs
 import BealeCollatz.ValuationInvariance
 
 namespace BealeCollatz

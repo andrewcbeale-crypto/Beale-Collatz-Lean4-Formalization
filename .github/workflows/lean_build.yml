@@ -27,33 +27,15 @@ jobs:
         with:
           build: false
           use-github-cache: false
-      - name: Restore Lean Build Artifacts
-        id: cache-lean-build
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            .lake/build/lib/lean
-            .lake/build/ir
-          key: lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'BealeCollatz/**/*.lean', '*.lean') }}
-          restore-keys: |
-            lean-build-${{ runner.os }}-
 
       - name: Build Lean 4 Project
         run: |
           set -o pipefail
           ulimit -s unlimited
           lake exe cache get
-          rm -rf .lake/build/lib/lean/BealeCollatz* .lake/build/ir/BealeCollatz*
+          rm -rf .lake/build
           lake build BealeCollatz BealeCollatz.ZeroBaseFloorClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
-      - name: Save Lean Build Artifacts
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            .lake/build/lib/lean
-            .lake/build/ir
-          key: lean-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.lean', 'BealeCollatz/**/*.lean', '*.lean') }}
 
       - name: Gold-Standard Purist Audit, Static Scan & SHA-256 Manifest
         run: |

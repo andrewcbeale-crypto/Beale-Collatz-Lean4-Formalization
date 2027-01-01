@@ -1,8 +1,6 @@
 import BealeCollatz.ZeroCliffModulusCollapse
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.ZeroBaseFloorClosure
-import BealeCollatz.Step38LinearDrop
-import BealeCollatz.Step6Mod1024SurvivorElimination
 import BealeCollatz.MultiBlockLinearDrop
 import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.BealeChainingTheorem
@@ -12,13 +10,12 @@ import BealeCollatz.EscapeeEradicationLock
 import BealeCollatz.BealeFiniteFuelPincer
 import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ModTwoPowShellPoolBound
+import BealeCollatz.ModTwoPowSieve
 import BealeCollatz.BealeMod6nCycleGate
 
 #print axioms BealeCollatz.ZeroCliffModulusCollapse.theorem_110a_inductive_wiggle_room_pullback
 #print axioms BealeCollatz.MonotoneStreakBound.dyadicShell_climb_streak_ceiling
 #print axioms BealeCollatz.ZeroBaseFloorClosure.beale_collatz_zero_base_floor_closure
-#print axioms BealeCollatz.Step38LinearDrop.not_ghostSurvives_of_mod_2_pow_63_cumNu2_62
-#print axioms BealeCollatz.Step6Mod1024SurvivorElimination.not_ghostSurvives_of_mod1024_affine_drop
 #print axioms BealeCollatz.MultiBlockLinearDrop.not_ghostSurvives_of_19n_linear_drop
 #print axioms BealeCollatz.ConcreteCRTFilter.beale_collatz_concrete_crt_sieve_closure
 #print axioms BealeCollatz.BealeChainingTheorem.syracuseOdd_four_mul_add_one
@@ -28,5 +25,6 @@ import BealeCollatz.BealeMod6nCycleGate
 #print axioms BealeCollatz.BealeFiniteFuelPincer.beale_finite_fuel_pincer_theorem
 #print axioms BealeCollatz.ValuationPathInjection.same_valuation_history_imp_mod_two_pow
 #print axioms BealeCollatz.ModTwoPowShellPoolBound.mod19n_shell_pool_corollary
+#print axioms BealeCollatz.ModTwoPowSieve.not_ghostSurvives_of_mod_two_pow_drop
 #print axioms BealeCollatz.BealeMod6nCycleGate.beale_mod6n_cycle_gate
 #print axioms BealeCollatz.Block19nGeneralization.syracuseIter_19n_symbolic_affine

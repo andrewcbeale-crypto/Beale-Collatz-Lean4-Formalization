@@ -6,16 +6,13 @@ import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.ConcreteSurvivorWiring
 import BealeCollatz.Definitions
 import BealeCollatz.EscapeeEradicationLock
-import BealeCollatz.Mod1024Sieve
 import BealeCollatz.ModTwoPowShellPoolBound
+import BealeCollatz.ModTwoPowSieve
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.MultiBlockLinearDrop
 import BealeCollatz.OddMod4ShellBound
 import BealeCollatz.ShellDefs
 import BealeCollatz.SixAdicQuota
-import BealeCollatz.Step38Defs
-import BealeCollatz.Step38LinearDrop
-import BealeCollatz.Step6Mod1024SurvivorElimination
 import BealeCollatz.Theorem115a
 import BealeCollatz.TrustedCore
 import BealeCollatz.ValuationInvariance
