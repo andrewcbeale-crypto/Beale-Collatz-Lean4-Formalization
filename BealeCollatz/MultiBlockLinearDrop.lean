@@ -1,12 +1,12 @@
 import BealeCollatz.TrustedCore
 import BealeCollatz.ShellDefs
-import BealeCollatz.Definitions
-import BealeCollatz.Theorem115a
 
 namespace BealeCollatz.MultiBlockLinearDrop
 
 open Classical
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.Definitions
+open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
+
+abbrev ghostSurvives (x : ℕ) : Prop := oddGhostSurvives x
 
 /-- **General Multi-Block Linear Drop (
  = 1 to ∞)**:
