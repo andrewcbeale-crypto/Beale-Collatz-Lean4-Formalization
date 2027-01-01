@@ -23,6 +23,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
       nsimp only [ne_eq] at h_in; linarith [sq_abs (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)),
         abs_nonneg (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ))]
     have h_taylor : 1 - (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)) ^ 2 / 2 ≤ Real.cos (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)) := Real.one_sub_sq_div_two_le_cos
+      linarith
     simp only [ne_eq] at h_in; linarith
   have h_sum_ge : (39800 : ℝ) * ((1 : ℝ) / 2) ≤
       ∑ m ∈ Finset.range 200, ∑ n ∈ (Finset.range 200).filter (fun n => m ≠ n),
@@ -45,9 +46,11 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
   have h_fk_ge : (201 : ℝ) / 2 ≤ fejerKernel 200 (FejerShellClosure.driftPhase44Rat B_s x : ℝ) := by
     rw [h_split]
     norm_num at h_sum_ge ⊢
-    simp only [ne_eq] at h_in; linarith
+    have h_abs := abs_lt.mp h_approx
+  linarith
   have h_abs_bounds := abs_lt.mp h_approx
-  have h_rat_real : (1 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by simp only [ne_eq] at h_in; linarith
+  have h_rat_real : (1 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by have h_abs := abs_lt.mp h_approx
+  linarith
   exact_mod_cast h_rat_real
 theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) := by
