@@ -85,9 +85,11 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       have hk : iteratedDerivWithin k Real.cos (Set.Icc 0 (t : ℝ)) 0 =
           iteratedDerivWithin k Real.cos Set.univ 0 := by
         rw [iteratedDerivWithin_univ]
-        exact (uniqueDiffOn_Icc ht_pos 0 (Set.left_mem_Icc.mpr ht_pos.le)).iteratedDerivWithin_eq_iteratedDeriv
-          Real.contDiff_cos.contDiffAt
-      exact congrArg (PolynomialModule.single ℝ k) (congrArg (((k.factorial : ℝ)⁻¹) • ·) hk)
+        exact iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc ht_pos)
+          Real.contDiff_cos.contDiffAt (Set.left_mem_Icc.mpr ht_pos.le)
+      exact congrArg
+        (fun c => PolynomialModule.comp (Polynomial.X - Polynomial.C 0)
+          (PolynomialModule.single ℝ k (((k.factorial : ℝ)⁻¹) • c))) hk
     have h_eq_univ : taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ) =
         taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) :=
       congrArg (PolynomialModule.eval (t : ℝ)) h_tw_eq
