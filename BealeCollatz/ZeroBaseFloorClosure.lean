@@ -1,10 +1,11 @@
 import BealeCollatz.TrustedCore
 import BealeCollatz.ShellDefs
+import BealeCollatz.ConcreteSurvivorWiring
 
 namespace BealeCollatz.ZeroBaseFloorClosure
 
 open Classical
-open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
+open BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.ConcreteSurvivorWiring
 
 /-- **Base Case (
  = 1)**: collatzIter 0 1 = 1. -/

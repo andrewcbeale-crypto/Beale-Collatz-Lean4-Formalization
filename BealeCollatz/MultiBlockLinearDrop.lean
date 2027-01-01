@@ -1,3 +1,5 @@
+import BealeCollatz.Definitions
+import BealeCollatz.ConcreteSurvivorWiring
 import BealeCollatz.ShellDefs
 
 namespace BealeCollatz.MultiBlockLinearDrop
