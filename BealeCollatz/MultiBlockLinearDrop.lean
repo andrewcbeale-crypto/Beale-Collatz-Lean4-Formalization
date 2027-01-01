@@ -50,16 +50,19 @@ theorem not_ghostSurvives_of_19n_linear_drop
     (hV : 31 * n + 1 ≤ V) :
     ¬ ghostSurvives x := by
   have h_pow19 : 2 * 3 ^ 19 < 2 ^ 31 := by norm_num
+  have h4 : 2 ≤ 2 ^ n := by
+    calc 2 = 2 ^ 1 := by norm_num
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
   have h_pow_n : 2 * 3 ^ (19 * n) < 2 ^ V := by
-    have h1 : (2 * 3 ^ 19) ^ n < (2 ^ 31) ^ n := Nat.pow_lt_pow_left h_pow19 (by omega)
-    have h2 : 2 ^ n * 3 ^ (19 * n) = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
-    have h3 : 2 ^ (31 * n) = (2 ^ 31) ^ n := by rw [pow_mul]
-    have h4 : 2 ≤ 2 ^ n := by
-      calc 2 = 2 ^ 1 := by norm_num
-        _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
-    have h5 : 2 * 3 ^ (19 * n) ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
-    have h6 : 2 ^ (31 * n) < 2 ^ V := Nat.pow_lt_pow_right (by norm_num) (by omega)
-    linarith
-  exact not_ghostSurvives_of_linear_drop_bound x (19 * n) V hx_odd hx_large h_pow_n (by rw [h_aff]; exact Nat.add_le_add_right hC _)
+    calc 2 * 3 ^ (19 * n)
+      _ ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
+      _ = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
+      _ < (2 ^ 31) ^ n := Nat.pow_lt_pow_left h_pow19 (by omega)
+      _ = 2 ^ (31 * n) := by rw [← pow_mul]
+      _ < 2 ^ V := Nat.pow_lt_pow_right (by norm_num) (by omega)
+  have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
+    rw [h_aff]
+    exact Nat.add_le_add_left hC (3 ^ (19 * n) * x)
+  exact not_ghostSurvives_of_linear_drop_bound x (19 * n) V hx_odd hx_large h_pow_n h_ineq
 
 end BealeCollatz.MultiBlockLinearDrop
