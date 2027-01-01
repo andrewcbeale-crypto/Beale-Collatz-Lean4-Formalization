@@ -1,3 +1,4 @@
+import BealeCollatz.TrajectoryClosureLaws
 import BealeCollatz.ZeroCliffModulusCollapse
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.ZeroBaseFloorClosure
@@ -28,3 +29,7 @@ import BealeCollatz.BealeMod6nCycleGate
 #print axioms BealeCollatz.ModTwoPowSieve.not_ghostSurvives_of_mod_two_pow_drop
 #print axioms BealeCollatz.BealeMod6nCycleGate.beale_mod6n_cycle_gate
 #print axioms BealeCollatz.Block19nGeneralization.syracuseIter_19n_symbolic_affine
+
+#print axioms BealeCollatz.TrajectoryClosureLaws.climbing_streak_lands_mod_four_eq_one
+#print axioms BealeCollatz.TrajectoryClosureLaws.no_syracuse_one_cycle
+#print axioms BealeCollatz.TrajectoryClosureLaws.no_syracuse_two_cycle
