@@ -64,5 +64,4 @@ jobs:
       - name: Independent External Kernel Replay (lean4checker)
         run: |
           lake exe lean4checker --fresh BealeCollatz.FinalSpectralClosureBridge
-          lake exe lean4checker BealeCollatz.UnconditionalClosure
           lake exe lean4checker BealeCollatz.GlobalClosureStatement

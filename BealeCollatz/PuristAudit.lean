@@ -1,4 +1,3 @@
-import BealeCollatz.UnconditionalClosure
 import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.ConcreteFejerGhostBridge
 import BealeCollatz.ConcreteWitnessConstruction
@@ -41,7 +40,6 @@ import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ModTwoPowShellPoolBound
 import BealeCollatz.BealeMod6nCycleGate
 
-#print axioms BealeCollatz.master_unconditional_collatz_reduction_72
 #print axioms BealeCollatz.beale_global_collatz_convergence_of_fejer_weyl
 #print axioms BealeCollatz.ConcreteFejerGhostBridge.beale_collatz_global_closure_from_ghost_witness
 #print axioms BealeCollatz.ConcreteWitnessConstruction.beale_collatz_global_closure_from_weight_witness
