@@ -4,7 +4,7 @@ open scoped BigOperators
 open Real Complex BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerShellClosure BealeCollatz.WeylBoundaryTruncation BealeCollatz.FourBandFourierIdentity
 lemma twin_pair_exp_avg_norm (θ Δθ : ℝ) : ‖(Complex.exp (2 * Real.pi * θ * Complex.I) + Complex.exp (2 * Real.pi * (θ + Δθ) * Complex.I)) / 2‖ = |Real.cos (Real.pi * Δθ)| := by
   have h1 : (Complex.exp (2 * Real.pi * θ * Complex.I) + Complex.exp (2 * Real.pi * (θ + Δθ) * Complex.I)) / 2 = Complex.exp (((Real.pi * (2 * θ + Δθ) : ℝ) : ℂ) * Complex.I) * (Real.cos (Real.pi * Δθ) : ℂ) := by
-    rw [Complex.ofReal_cos, Complex.cos, ← mul_div_assoc, mul_add, ← Complex.exp_add, ← Complex.exp_add]; congr 2 <;> (push_cast; ring)
+    rw [Complex.ofReal_cos, Complex.cos, ← mul_div_assoc]; congr 1; rw [mul_add, ← Complex.exp_add, ← Complex.exp_add]; congr 1 <;> (congr 1; push_cast; ring)
   rw [h1, norm_mul, mul_comm, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
 theorem twin_pair_attenuation_le_cos_terminal (E_twin : ℕ → ℚ) (B_s m : ℕ) (θ Δθ : Fin m → ℝ) (t₀ : Fin m) (h_amp : (|E_twin B_s| : ℝ) ≤ ∏ t : Fin m, ‖(Complex.exp (2 * Real.pi * θ t * Complex.I) + Complex.exp (2 * Real.pi * (θ t + Δθ t) * Complex.I)) / 2‖) (h_term : Δθ t₀ = ((3 ^ B_s : ℕ) : ℝ) / 4) : (|E_twin B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ B_s : ℕ) : ℝ) / 4))| := by
   have h_prod_eq : ∏ t : Fin m, ‖(Complex.exp (2 * Real.pi * θ t * Complex.I) + Complex.exp (2 * Real.pi * (θ t + Δθ t) * Complex.I)) / 2‖ = ∏ t : Fin m, |Real.cos (Real.pi * Δθ t)| := Finset.prod_congr rfl fun t _ => twin_pair_exp_avg_norm (θ t) (Δθ t)
