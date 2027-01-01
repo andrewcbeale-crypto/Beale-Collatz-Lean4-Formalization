@@ -6,7 +6,7 @@ open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeig
 open BealeCollatz.FejerRatPolyApprox BealeCollatz.RatCosAnalyticBound BealeCollatz.WaveShellClosure
 theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) :
-    (1 : ℚ) ≤ fejerRatPoly 200 (driftPhase44Rat B_s x) := by
+    (1 : ℚ) ≤ FejerRationalPolynomial.fejerRatPoly 200 (driftPhase44Rat B_s x) := by
   have h_approx := fejer200_driftPhase44_real_sub_rat_lt_margin hB hx hpass
   have h_split := fejerKernel_diag_offdiag_split 200 (by norm_num) (driftPhase44Rat B_s x : ℝ)
   have h_cos_ge_half : ∀ m ∈ Finset.range 200, ∀ n ∈ (Finset.range 200).filter (fun n => m ≠ n),
@@ -51,7 +51,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
   have h_rat_real : (1 : ℝ) ≤ (fejerRatPoly 200 (driftPhase44Rat B_s x) : ℝ) := by linarith
   exact_mod_cast h_rat_real
 theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
-    (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ fejerRatPoly 200 (driftPhase44Rat B_s x) := by
+    (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ FejerRationalPolynomial.fejerRatPoly 200 (driftPhase44Rat B_s x) := by
   have h1 : (1 : ℚ) ≤ concreteShellWeight x := one_le_concreteShellWeight_of_oddGhostSurvives B_s hB x hx hsurv
   have hpass : passes44StepCeiling x = true := by
     unfold concreteShellWeight at h1; split_ifs at h1 with hp; exact hp; norm_num at h1
