@@ -60,7 +60,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     _ = (∑ k ∈ Finset.range 9, (-1 : ℝ) ^ k * x ^ (2 * k) / ↑(2 * k).factorial) + 0 := by
         refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun k _ => ?_) hodd'
         rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
-        simp [sub_zero, div_eq_inv_mul, mul_comm, mul_left_comm]
+        simp [sub_zero, div_eq_inv_mul, mul_comm, mul_left_comm]; ring
     _ = ∑ k ∈ Finset.range 9, (-1 : ℝ) ^ k * x ^ (2 * k) / ↑(2 * k).factorial := add_zero _
 
 theorem ratCosTaylor16_neg (t : ℚ) : ratCosTaylor16 (-t) = ratCosTaylor16 t := by
