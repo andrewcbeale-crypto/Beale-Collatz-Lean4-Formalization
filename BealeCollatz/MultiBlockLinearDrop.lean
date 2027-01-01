@@ -16,9 +16,8 @@ lemma pow_lt_pow_of_ge_one {a b n : ℕ} (hab : a < b) (hn : 1 ≤ n) : a ^ n < 
   | base => simpa using hab
   | succ k hk ih =>
     have hb_pos : 0 < b := by omega
-    have ha_pos : 0 < a ^ k := pow_pos (by omega) k
     rw [pow_succ, pow_succ]
-    exact Nat.mul_lt_mul_of_lt_of_le' ih (Nat.le_of_lt hab) hb_pos
+    exact Nat.mul_lt_mul_of_lt_of_le ih (Nat.le_of_lt hab) hb_pos
 
 /-- **General Multi-Block Linear Drop (
  = 1 to ∞)**:
@@ -70,7 +69,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
       _ < (2 ^ 31) ^ n := pow_lt_pow_of_ge_one h_pow19 hn
       _ = 2 ^ (31 * n) := by rw [← pow_mul]
       _ < 2 ^ (31 * n + 1) := by rw [pow_succ]; linarith [show 0 < 2 ^ (31 * n) from pow_pos (by norm_num) (31 * n)]
-      _ ≤ 2 ^ V := Nat.pow_le_pow_right (by norm_num) hV
+      _ ≤ 2 ^ V := Nat.pow_le_pow_right (by norm_num : 0 < 2) hV
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
     exact Nat.add_le_add_left hC (3 ^ (19 * n) * x)
