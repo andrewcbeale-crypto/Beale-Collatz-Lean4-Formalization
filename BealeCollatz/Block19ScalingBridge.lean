@@ -1,5 +1,4 @@
 import BealeCollatz.Theorem115a
-import BealeCollatz.OrbitFejerCancel
 import BealeCollatz.GlobalClosureStatement
 
 namespace BealeCollatz

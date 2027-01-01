@@ -40,3 +40,35 @@ theorem shell_half_contraction_lt_one (B_s : ℕ) (hB : 5 ≤ B_s)
   linarith
 
 end BealeCollatz.Block19nGeneralization
+section Symbolic19nInduction
+
+/-- Symbolic affine invariant along `S` Syracuse steps: `2^{V_S(x)} * T^{(S)}(x) = 3^S * x + C_S(x)`. -/
+def syracuseAffineConst : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | S + 1, x => 3 * syracuseAffineConst S x + 2 ^ cumNu2 x S
+
+theorem syracuseIter_symbolic_affine (x S : ℕ) (hx : Odd x) :
+    2 ^ cumNu2 x S * syracuseIter S x = 3 ^ S * x + syracuseAffineConst S x := by
+  induction S with
+  | zero =>
+    simp [cumNu2, syracuseIter, syracuseAffineConst]
+  | succ S ih =>
+    have hodd_S : Odd (syracuseIter S x) := odd_syracuseIter S x hx
+    have hstep := (syracuseOdd_spec (syracuseIter S x) hodd_S).2
+    have hcum : cumNu2 x (S + 1) = cumNu2 x S + nu2 (3 * syracuseIter S x + 1) := by
+      simp [cumNu2]
+    rw [hcum, pow_add, mul_assoc, syracuseIter, hstep]
+    simp only [syracuseAffineConst, pow_succ']
+    calc
+      2 ^ cumNu2 x S * (3 * syracuseIter S x + 1)
+        = 3 * (2 ^ cumNu2 x S * syracuseIter S x) + 2 ^ cumNu2 x S := by ring
+      _ = 3 * (3 ^ S * x + syracuseAffineConst S x) + 2 ^ cumNu2 x S := by rw [ih]
+      _ = 3 * 3 ^ S * x + (3 * syracuseAffineConst S x + 2 ^ cumNu2 x S) := by ring
+
+/-- Inductive `19n` block representation (`n = 1 -> ∞`) without finite lookup tables. -/
+theorem syracuseIter_19n_symbolic_affine (x n : ℕ) (hx : Odd x) :
+    2 ^ cumNu2 x (19 * n) * syracuseIter (19 * n) x =
+      3 ^ (19 * n) * x + syracuseAffineConst (19 * n) x :=
+  syracuseIter_symbolic_affine x (19 * n) hx
+
+end Symbolic19nInduction

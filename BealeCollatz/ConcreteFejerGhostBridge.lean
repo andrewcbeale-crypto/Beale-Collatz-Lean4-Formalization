@@ -1,5 +1,4 @@
 import BealeCollatz.ConcreteSurvivorWiring
-import BealeCollatz.OrbitFejerCancel
 import BealeCollatz.Block19ScalingBridge
 import BealeCollatz.SixAdicQuota
 import BealeCollatz.WeylShiftEnvelope

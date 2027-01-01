@@ -1,5 +1,5 @@
 import BealeCollatz.FejerRationalPolynomial
-import BealeCollatz.FinalUnconditionalClosure
+import BealeCollatz.ConcreteFejerGhostBridge
 
 namespace BealeCollatz.FejerShellClosure
 

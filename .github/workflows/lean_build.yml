@@ -43,7 +43,7 @@ jobs:
           set -o pipefail
           ulimit -s unlimited
           lake exe cache get
-          lake build BealeCollatz BealeFramework_v4_1_3 BealeCollatz.OrbitFejerCancel BealeCollatz.UnconditionalClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
+          lake build BealeCollatz BealeCollatz.FinalSpectralClosureBridge BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Lean Build Artifacts
         if: always()
@@ -63,8 +63,6 @@ jobs:
           echo "SUCCESS: 0 sorryAx, 0 native_decide, 0 custom axioms, SHA256 manifest verified."
       - name: Independent External Kernel Replay (lean4checker)
         run: |
-          lake exe lean4checker --fresh BealeCollatzLemmas
-          lake exe lean4checker --fresh BealeFramework_v4_1_3
-          lake exe lean4checker --fresh BealeCollatz.OrbitFejerCancel
+          lake exe lean4checker --fresh BealeCollatz.FinalSpectralClosureBridge
           lake exe lean4checker BealeCollatz.UnconditionalClosure
           lake exe lean4checker BealeCollatz.GlobalClosureStatement

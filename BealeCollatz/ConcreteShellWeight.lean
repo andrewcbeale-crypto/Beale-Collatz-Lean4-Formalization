@@ -1,4 +1,3 @@
-import BealeCollatz.Step38Exit
 import BealeCollatz.LowMotifTransfer
 import BealeCollatz.ConcreteSurvivorWiring
 import BealeCollatz.ShellMeasureBridge
