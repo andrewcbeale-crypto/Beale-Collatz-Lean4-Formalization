@@ -72,7 +72,8 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
     calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
       _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
-          simpa [abs_div, abs_mul, abs_pow, Nat.abs_cast] using hx'_bound
+          simp only [abs_div, abs_mul, abs_pow, Nat.abs_cast] at hx'_bound
+          exact hx'_bound
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
   · simp [ht_zero, taylorWithinEval_cos_17]
@@ -89,7 +90,8 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
     calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
       _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
-          simpa [abs_div, abs_mul, abs_pow, Nat.abs_cast] using hx'_bound
+          simp only [abs_div, abs_mul, abs_pow, Nat.abs_cast] at hx'_bound
+          exact hx'_bound
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
 theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
@@ -103,9 +105,14 @@ theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadic
   by_contra h_gt
   push_neg at h_gt
   have h_pow : 2 ^ 71 ≤ 2 ^ cumNu2 x 44 := Nat.pow_le_pow_right (by norm_num) h_gt
-  have h_half : x ≤ 2 * (x - (3 ^ 44 - 1)) := by omega
-  have h_lhs : (x - (3 ^ 44 - 1)) * 2 ^ 71 ≤ (x - (3 ^ 44 - 1)) * 2 ^ cumNu2 x 44 := Nat.mul_le_mul_left _ h_pow
-  nlinarith [show 2 * 3 ^ 44 < 2 ^ 71 by norm_num]
+  have h_x_sub : x ≤ 2 * (x - (3 ^ 44 - 1)) := by omega
+  have h_c1 : 3 ^ 44 * x < (x - (3 ^ 44 - 1)) * 2 ^ 71 := by
+    calc 3 ^ 44 * x ≤ 3 ^ 44 * (2 * (x - (3 ^ 44 - 1))) := Nat.mul_le_mul_left _ h_x_sub
+      _ = (x - (3 ^ 44 - 1)) * (2 * 3 ^ 44) := by ring
+      _ < (x - (3 ^ 44 - 1)) * 2 ^ 71 := Nat.mul_lt_mul_of_pos_left (by norm_num) (by omega)
+  have h_c2 : (x - (3 ^ 44 - 1)) * 2 ^ 71 ≤ (x - (3 ^ 44 - 1)) * 2 ^ cumNu2 x 44 :=
+    Nat.mul_le_mul_left _ h_pow
+  omega
 theorem driftPhase44_offdiag_abs_le_one {B_s x m n : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) (hm : m < 200) (hn : n < 200) :
     |(((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
