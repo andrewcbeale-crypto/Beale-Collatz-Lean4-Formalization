@@ -25,20 +25,20 @@ theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (_hx_ge : 3 ≤ x) (hmod : x 
   intro ⟨_, hx_odd, hsurv⟩
   have h1 := hsurv 1
   have hspec := syracuseOdd_spec x hx_odd
-  have hdiv4 : 4 ∣ 3 * x + 1 := by omega
-  have hpow : 2 ^ 2 ∣ 3 * x + 1 := by simpa using hdiv4
+  have hodd_step : Odd (syracuseOdd x) := hspec.1
+  have heq : 2 ^ nu2 (3 * x + 1) * syracuseOdd x = 3 * x + 1 := hspec.2
+  have hstep_mod : syracuseOdd x % 2 = 1 := Nat.odd_iff.mp hodd_step
   have hnu : 2 ≤ nu2 (3 * x + 1) := by
     by_contra hlt
-    have hle1 : nu2 (3 * x + 1) ≤ 1 := by omega
-    have hndvd : ¬ 2 ^ (nu2 (3 * x + 1) + 1) ∣ 3 * x + 1 :=
-      Nat.pow_succ_factor_not_dvd (by omega) (nu2 (3 * x + 1))
-    have hdvd_step : 2 ^ (nu2 (3 * x + 1) + 1) ∣ 2 ^ 2 :=
-      Nat.pow_dvd_pow 2 (by omega)
-    exact hndvd (Nat.dvd_trans hdvd_step hpow)
+    have hcases : nu2 (3 * x + 1) = 0 ∨ nu2 (3 * x + 1) = 1 := by omega
+    rcases hcases with h0 | h1_eq
+    · rw [h0, pow_zero, one_mul] at heq
+      omega
+    · rw [h1_eq, pow_one] at heq
+      omega
   have hpow_le : 4 ≤ 2 ^ nu2 (3 * x + 1) := by
     calc 4 = 2 ^ 2 := by norm_num
       _ ≤ 2 ^ nu2 (3 * x + 1) := MultiBlockLinearDrop.two_pow_le_two_pow hnu
-  have heq : 2 ^ nu2 (3 * x + 1) * syracuseOdd x = 3 * x + 1 := hspec.2
   have hiter1 : syracuseIter 1 x = syracuseOdd x := rfl
   nlinarith
 
