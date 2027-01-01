@@ -9,10 +9,14 @@ namespace BealeCollatz.ConcreteCRTFilter
 open Classical
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 
+abbrev ghostSurvives (x : ℕ) : Prop := oddGhostSurvives x
+
 /-- Concrete Beale CRT predicate: odd x ≥ 3 that survives the 1 (mod 4) single-step
 drop filter (x % 4 = 3) and has no accelerated iterate strictly below x. -/
 def concreteCRT (x : ℕ) : Prop :=
   oddGhostSurvives x ∧ x % 4 = 3
+
+abbrev concreteCRTSurvivor (x : ℕ) : Prop := concreteCRT x
 
 /-- Every integer satisfying concreteCRT is an odd ghost survivor (3 ≤ x ∧ Odd x). -/
 lemma concreteCRT_odd_ge_three {x : ℕ} (h : concreteCRT x) : 3 ≤ x ∧ Odd x :=
