@@ -79,15 +79,18 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17)
       (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
       Real.contDiff_cos.contDiffOn
+    have h_tw_eq : taylorWithin Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 =
+        taylorWithin Real.cos 17 Set.univ 0 := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      have hk : iteratedDerivWithin k Real.cos (Set.Icc 0 (t : ℝ)) 0 =
+          iteratedDerivWithin k Real.cos Set.univ 0 := by
+        rw [iteratedDerivWithin_univ]
+        exact (uniqueDiffOn_Icc ht_pos 0 (Set.left_mem_Icc.mpr ht_pos.le)).iteratedDerivWithin_eq_iteratedDeriv
+          Real.contDiff_cos.contDiffAt
+      exact congrArg (PolynomialModule.single ℝ k) (congrArg (((k.factorial : ℝ)⁻¹) • ·) hk)
     have h_eq_univ : taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ) =
         taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) :=
-      congrArg (PolynomialModule.eval (t : ℝ)) <|
-        Finset.sum_congr rfl fun k _ =>
-          congrArg (PolynomialModule.single ℝ k) <|
-            congrArg (((k.factorial : ℝ)⁻¹) • ·) <| by
-              rw [iteratedDerivWithin_univ]
-              exact (uniqueDiffOn_Icc ht_pos 0 (Set.left_mem_Icc.mpr ht_pos.le)).iteratedDerivWithin_eq_iteratedDeriv
-                Real.contDiff_cos.contDiffAt
+      congrArg (PolynomialModule.eval (t : ℝ)) h_tw_eq
     have h_deriv : |iteratedDeriv (17 + 1) Real.cos x'| ≤ 1 := by
       have h18 : 17 + 1 = 2 * 9 := by norm_num
       rw [h18, iteratedDeriv_cos_even]
