@@ -6,7 +6,7 @@ import BealeCollatz.Theorem115a
 namespace BealeCollatz.MultiBlockLinearDrop
 
 open Classical
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs
+open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.Definitions
 
 /-- **General Multi-Block Linear Drop (
  = 1 to ∞)**:
