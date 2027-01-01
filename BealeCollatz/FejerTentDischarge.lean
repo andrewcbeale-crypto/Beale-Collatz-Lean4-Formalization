@@ -83,3 +83,48 @@ theorem beale_collatz_step9b_tent_free_closure
       exact le_trans h1 h2)
     hH (by norm_num) le_rfl h_trunc
 end BealeCollatz.FejerTentDischarge
+theorem beale_collatz_step9b_tent_free_closure
+    (W_env R_trunc E_diag E_cross : ℕ → ℚ) (r k H : ℕ → ℕ) (s_inv : ℕ → ℚ)
+    (h_barina : BarinaBaseFloor (fun x => ∃ k : ℕ, TrustedCore.collatzIter k x = 1))
+    (h_shell_decomp : ∀ B_s : ℕ, 72 ≤ B_s → ∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) ≤ (286 : ℚ) / 10 ^ 13 + (240 : ℚ) / 2401 + (1 : ℚ) / 2000 + |E_diag B_s + E_cross B_s|)
+    (hk : ∀ B_s : ℕ, 72 ≤ B_s → 44 ≤ k B_s)
+    (h_diag_decomp : ∀ B_s : ℕ, 72 ≤ B_s → (|E_diag B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ (r B_s) : ℕ) : ℝ) / 4))| + (((DiagonalShellClosure.loneWolfStep (k B_s)).1 + (DiagonalShellClosure.loneWolfStep (k B_s)).2 : ℚ) : ℝ))
+    (h_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ W_env B_s + |R_trunc B_s|)
+    (h_geom : ∀ B_s : ℕ, 72 ≤ B_s → W_env B_s ≤ (1 : ℚ) / (((H B_s : ℚ) + 1) * s_inv B_s))
+    (hH : ∀ B_s : ℕ, 72 ≤ B_s → 200 ≤ H B_s)
+    (hs : ∀ B_s : ℕ, 72 ≤ B_s → 1 / 11 ≤ s_inv B_s)
+    (h_trunc : ∀ B_s : ℕ, 72 ≤ B_s → |R_trunc B_s| ≤ 3 / 1000) :
+    TrustedCore.GlobalConvergenceStatement := by
+  refine global_collatz_convergence_of_fejer_weyl h_barina oddGhostSurvives not_oddGhostSurvives_descends
+    (fun B_s hB => {
+      mainTerm := (286 : ℚ) / 10 ^ 13
+      errorTerm := (∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x)) - (286 : ℚ) / 10 ^ 13
+      h_nonneg_main := by positivity
+      h_majorant := by
+        have hsum := rawSurvivorCount_le_weight_sum B_s oddGhostSurvives (fun x => FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x)) (fun x _ => FejerRationalPolynomial.fejerRatPoly_nonneg 200 (FejerShellClosure.driftPhase44Rat B_s x)) (fun x hx hsurv => one_le_fejerRatPoly200_of_oddGhostSurvives hB hx hsurv)
+        linarith
+    })
+    (fun b => E_diag b + E_cross b) E_diag E_cross W_env R_trunc H 11
+    (fun _ _ => le_rfl)
+    (fun B_s hB => ?_)
+    (fun _ _ => rfl)
+    (fun B_s hB => DiagonalShellClosure.diagonal_shell_bound_of_partition (E_diag B_s) (r B_s) (k B_s) (hk B_s hB) (h_diag_decomp B_s hB))
+    h_weyl
+    (fun B_s hB => ?_)
+    hH (by norm_num) le_rfl h_trunc
+  · have h_upper := h_shell_decomp B_s hB
+    have h_nonneg : 0 ≤ ∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) :=
+      Finset.sum_nonneg fun x _ => FejerRationalPolynomial.fejerRatPoly_nonneg 200 (FejerShellClosure.driftPhase44Rat B_s x)
+    have h_abs_nn : 0 ≤ |E_diag B_s + E_cross B_s| := abs_nonneg _
+    rw [abs_sub_le_iff]
+    constructor
+    · linarith
+    · linarith
+  · have h1 := h_geom B_s hB
+    have hH_pos : (0 : ℚ) < (H B_s : ℚ) + 1 := by positivity
+    have hs_pos : (0 : ℚ) < s_inv B_s := lt_of_lt_of_le (by norm_num) (hs B_s hB)
+    have h2 : (1 : ℚ) / (((H B_s : ℚ) + 1) * s_inv B_s) ≤ 11 / ((H B_s : ℚ) + 1) := by
+      rw [div_le_div_iff₀ (mul_pos hH_pos hs_pos) hH_pos]
+      nlinarith [hs B_s hB]
+    exact le_trans h1 h2
+end BealeCollatz.FejerTentDischarge
