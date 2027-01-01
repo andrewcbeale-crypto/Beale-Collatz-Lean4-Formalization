@@ -11,7 +11,7 @@ theorem beale_collatz_step9a_wave_unified_closure
     (hk : ∀ B_s : ℕ, 72 ≤ B_s → 44 ≤ k B_s)
     (h_diag_decomp : ∀ B_s : ℕ, 72 ≤ B_s → (|E_diag B_s| : ℝ) ≤ |Real.cos (Real.pi * (((3 ^ (r B_s) : ℕ) : ℝ) / 4))| + (((loneWolfStep (k B_s)).1 + (loneWolfStep (k B_s)).2 : ℚ) : ℝ))
     (h_cross_weyl : ∀ B_s : ℕ, 72 ≤ B_s → |E_cross B_s| ≤ 11 / 201) :
-    GlobalConvergenceStatement :=
+    TrustedCore.GlobalConvergenceStatement :=
   beale_collatz_item8_instantiated_closure E_diag E_cross h_barina h_w_tent h_shell_decomp
     (fun B_s hB => diagonal_shell_bound_of_partition (E_diag B_s) (r B_s) (k B_s) (hk B_s hB) (h_diag_decomp B_s hB))
     h_cross_weyl

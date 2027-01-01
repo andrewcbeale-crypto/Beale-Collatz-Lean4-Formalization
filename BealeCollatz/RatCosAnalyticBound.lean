@@ -45,7 +45,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [iteratedDerivWithin_univ, iteratedDeriv_cos_odd]
     simp
-  rw [hodd, add_zero]
+  rw [Finset.sum_add_distrib, hodd, add_zero]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
   simp only [Real.cos_zero, mul_one, sub_zero, smul_eq_mul]
@@ -64,7 +64,7 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       have h18 : 17 + 1 = 2 * 9 := rfl
       rw [h18, iteratedDeriv_cos_even, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
       exact Real.abs_cos_le_one x'
-    rw [hx'_bound, abs_div, abs_mul, abs_pow, Nat.abs_cast]
+    simp only [hx'_bound, abs_div, abs_mul, abs_pow, Nat.abs_cast]
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
       calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
@@ -80,7 +80,7 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       have h18 : 17 + 1 = 2 * 9 := rfl
       rw [h18, iteratedDeriv_cos_even, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
       exact Real.abs_cos_le_one x'
-    rw [hx'_bound, abs_div, abs_mul, abs_pow, Nat.abs_cast]
+    simp only [hx'_bound, abs_div, abs_mul, abs_pow, Nat.abs_cast]
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
       calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
@@ -103,7 +103,7 @@ theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadic
   have h_pow : 2 ^ 71 ≤ 2 ^ cumNu2 x 44 := Nat.pow_le_pow_right (by norm_num) h_gt
   have h_x_sub : 2 ^ 70 ≤ x - (3 ^ 44 - 1) := by omega
   have h_lhs : 2 ^ 70 * 2 ^ 71 ≤ (x - (3 ^ 44 - 1)) * 2 ^ cumNu2 x 44 := Nat.mul_le_mul h_x_sub h_pow
-  omega
+  linarith [show (2 : ℕ) ^ 70 * 2 ^ 71 = 2 ^ 141 by norm_num]
 theorem driftPhase44_offdiag_abs_le_one {B_s x m n : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) (hm : m < 200) (hn : n < 200) :
     |(((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℝ)| ≤ 1 := by
@@ -111,8 +111,8 @@ theorem driftPhase44_offdiag_abs_le_one {B_s x m n : ℕ} (hB : 72 ≤ B_s) (hx 
   have h_nu_real : (cumNu2 x 44 : ℝ) ≤ 70 := Nat.cast_le.mpr h_nu
   have h_nu_nonneg : (0 : ℝ) ≤ (cumNu2 x 44 : ℝ) := Nat.cast_nonneg _
   have hB_real : (72 : ℝ) ≤ (B_s : ℝ) := Nat.cast_le.mpr hB
-  have hm_real : (0 : ℝ) ≤ (m : ℝ) ∧ (m : ℝ) ≤ 199 := ⟨Nat.cast_nonneg _, Nat.cast_le.mpr (by omega)⟩
-  have hn_real : (0 : ℝ) ≤ (n : ℝ) ∧ (n : ℝ) ≤ 199 := ⟨Nat.cast_nonneg _, Nat.cast_le.mpr (by omega)⟩
+  have hm_real : (0 : ℝ) ≤ (m : ℝ) ∧ (m : ℝ) ≤ 199 := ⟨Nat.cast_nonneg _, by exact_mod_cast (by omega : m ≤ 199)⟩
+  have hn_real : (0 : ℝ) ≤ (n : ℝ) ∧ (n : ℝ) ≤ 199 := ⟨Nat.cast_nonneg _, by exact_mod_cast (by omega : n ≤ 199)⟩
   unfold driftPhase44Rat log2_3_rat
   push_cast
   rw [abs_mul, abs_div]
@@ -136,7 +136,5 @@ theorem fejer200_driftPhase44_real_sub_rat_lt_margin {B_s x : ℕ} (hB : 72 ≤ 
   have h_cast : (((m : ℝ) - (n : ℝ)) * (driftPhase44Rat B_s x : ℝ)) = ((((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x : ℚ) : ℝ) := by
     push_cast; ring
   rw [h_cast]
-  have h_q : |((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x| ≤ 1 := by exact_mod_cast h_abs
-  have h_abs' : |(Rat.cast (((m : ℚ) - (n : ℚ)) * driftPhase44Rat B_s x) : ℝ)| ≤ 1 := by rw [← Rat.cast_abs]; exact Rat.cast_le.mpr h_q
-  exact abs_cos_sub_ratCosTaylor16_le _ h_abs'
+  exact abs_cos_sub_ratCosTaylor16_le _ (by exact_mod_cast h_abs)
 end BealeCollatz.RatCosAnalyticBound
