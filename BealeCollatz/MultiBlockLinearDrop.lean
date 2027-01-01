@@ -60,7 +60,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
       _ = (2 * 3 ^ 19) ^ n := by rw [mul_pow, ← pow_mul]
       _ < (2 ^ 31) ^ n := Nat.pow_lt_pow_left h_pow19 (Nat.ne_of_gt hn)
       _ = 2 ^ (31 * n) := by rw [← pow_mul]
-      _ < 2 ^ V := Nat.pow_lt_pow_right (by norm_num : 1 < 2) hV_gt
+      _ < 2 ^ V := Nat.pow_lt_pow_of_lt_right (by norm_num) hV_gt
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
     rw [h_aff]
     exact Nat.add_le_add_left hC (3 ^ (19 * n) * x)
