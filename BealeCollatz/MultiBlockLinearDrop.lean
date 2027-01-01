@@ -16,7 +16,7 @@ lemma two_pow_le_two_pow {a b : ℕ} (hab : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
   induction d with
   | zero => simp
   | succ d ih =>
-    rw [← Nat.add_assoc, pow_succ, Nat.mul_two]
+    rw [Nat.add_succ, pow_succ, Nat.mul_two]
     omega
 
 /-- Direct induction proving 2 * 3 ^ (19 * n) < 2 ^ (31 * n + 1) for all 1 ≤ n. -/
@@ -61,7 +61,7 @@ theorem not_ghostSurvives_of_linear_drop_bound
       _ ≤ n * A := Nat.mul_le_mul_right A hn2
   have hdist : B + 3 ^ S * n = 2 ^ Q * n := by
     calc B + 3 ^ S * n
-      _ = A * n + 3 ^ S * n := by rw [Nat.mul_comm n A]
+      _ = A * n + 3 ^ S * n := by dsimp [B]; rw [Nat.mul_comm n A]
       _ = (A + 3 ^ S) * n := by rw [← Nat.add_mul]
       _ = 2 ^ Q * n := by rw [Nat.sub_add_cancel hsub_le]
   omega
