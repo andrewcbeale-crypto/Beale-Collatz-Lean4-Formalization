@@ -44,7 +44,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
   have hn2 : 2 ≤ n := by
     have hodd_pos : n % 2 = 1 := Nat.odd_iff.mp hn
     omega
-  have hsub_le : 3 ^ S ≤ 2 ^ Q := by omega
+  have hsub_le : 3 ^ S ≤ 2 ^ Q := by linarith
   set A := 2 ^ Q - 3 ^ S
   set B := n * A
   have hdiff : 2 ^ Q < A + A := by omega
