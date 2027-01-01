@@ -76,7 +76,7 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
     rw [← taylorWithinEval_cos_17]
     obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17)
       (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
-      (Real.contDiff_cos.contDiffOn) (fun y _ => Real.differentiableAt_cos.differentiableWithinAt)
+      Real.contDiff_cos.contDiffOn
     have h_eq_univ : taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ) =
         taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) :=
       taylorWithinEval_eq _ (Set.mem_Icc.mpr ⟨le_rfl, ht_pos.le⟩) (uniqueDiffOn_Icc ht_pos) Real.contDiff_cos.contDiffOn
