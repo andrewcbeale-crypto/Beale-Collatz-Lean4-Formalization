@@ -29,21 +29,16 @@ lemma nineteen_block_threshold (n : ℕ) (hn : 1 ≤ n) :
     rw [hexp3, hexp2, pow_add, pow_add]
     nlinarith [show 0 < 3 ^ (19 * k) from by positivity, show 0 < 2 ^ (31 * k + 1) from by positivity]
 
-/-- **General Multi-Block Linear Drop (
- = 1 to ∞)**:
-If an odd integer 
- ≥ 3 reaches an accelerated Syracuse iterate syracuseIter S n
-satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
-2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating 
- from oddGhostSurvives. -/
-theorem not_ghostSurvives_of_linear_drop_bound
+/-- Direct drop lemma proving syracuseIter S n < n whenever 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q
+with Odd n and 2 * 3 ^ S < 2 ^ Q. -/
+theorem syracuseIter_lt_of_two_mul_three_pow_lt
     (n S Q : ℕ) (hn : Odd n)
     (_h_large : 3 ^ S ≤ n)
     (h_thresh : 2 * 3 ^ S < 2 ^ Q)
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
-    ¬ oddGhostSurvives n := by
-  intro ⟨_, _, hsurv⟩
-  have hge : n ≤ syracuseIter S n := hsurv S
+    syracuseIter S n < n := by
+  by_contra hge_not
+  have hge : n ≤ syracuseIter S n := by omega
   have hmul : 2 ^ Q * n ≤ 2 ^ Q * syracuseIter S n := Nat.mul_le_mul_left (2 ^ Q) hge
   have hcomb : 2 ^ Q * n ≤ 3 ^ S * n + 2 ^ Q := le_trans hmul h_ineq
   have hn2 : 2 ≤ n := by
@@ -62,6 +57,24 @@ theorem not_ghostSurvives_of_linear_drop_bound
       _ = A * n + 3 ^ S * n := by change n * A + 3 ^ S * n = A * n + 3 ^ S * n; rw [Nat.mul_comm n A]
       _ = (A + 3 ^ S) * n := by rw [← Nat.add_mul]
       _ = 2 ^ Q * n := by rw [Nat.sub_add_cancel hsub_le]
+  omega
+
+/-- **General Multi-Block Linear Drop (
+ = 1 to ∞)**:
+If an odd integer 
+ ≥ 3 reaches an accelerated Syracuse iterate syracuseIter S n
+satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
+2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating 
+ from oddGhostSurvives. -/
+theorem not_ghostSurvives_of_linear_drop_bound
+    (n S Q : ℕ) (hn : Odd n)
+    (h_large : 3 ^ S ≤ n)
+    (h_thresh : 2 * 3 ^ S < 2 ^ Q)
+    (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
+    ¬ oddGhostSurvives n := by
+  intro ⟨_, _, hsurv⟩
+  have hlt := syracuseIter_lt_of_two_mul_three_pow_lt n S Q hn h_large h_thresh h_ineq
+  have hge := hsurv S
   omega
 
 /-- **Symbolic 19n (
