@@ -48,7 +48,7 @@ lemma syracuseOdd_eq_collatzIter (y : ℕ) (hy : Odd y) :
   rw [trusted_collatzIter_add]
   have h1 : collatzIter 1 y = 3 * y + 1 := by
     simp [collatzIter, collatz, hodd_mod]
-  rw [h1, ← hspec]
+  rw [h1]; conv_lhs => arg 2; rw [← hspec]
   exact collatzIter_pow_two_mul (nu2 (3 * y + 1)) (syracuseOdd y)
 
 /-- Every s-step accelerated Syracuse iterate syracuseIter s y equals collatzIter j y for some j. -/

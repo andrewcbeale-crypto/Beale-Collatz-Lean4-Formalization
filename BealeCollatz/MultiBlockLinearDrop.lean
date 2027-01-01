@@ -3,6 +3,8 @@ import BealeCollatz.ConcreteSurvivorWiring
 import BealeCollatz.ShellDefs
 
 namespace BealeCollatz.MultiBlockLinearDrop
+
+open BealeCollatz BealeCollatz.ConcreteSurvivorWiring
 open Classical
 open BealeCollatz.ShellDefs
 
