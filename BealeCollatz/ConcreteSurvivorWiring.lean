@@ -1,5 +1,4 @@
 import BealeCollatz.ValuationInvariance
-import BealeCollatz.GlobalClosureStatement
 
 namespace BealeCollatz.ConcreteSurvivorWiring
 

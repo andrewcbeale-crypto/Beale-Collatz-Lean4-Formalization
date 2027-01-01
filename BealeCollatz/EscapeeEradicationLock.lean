@@ -1,6 +1,5 @@
 import BealeCollatz.Block19nGeneralization
 import BealeCollatz.BealeChainingTheorem
-import BealeCollatz.ConcreteShellWeight
 
 namespace BealeCollatz.EscapeeEradicationLock
 

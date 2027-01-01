@@ -1,4 +1,4 @@
-﻿import BealeCollatz.ZeroCliffModulusCollapse
+import BealeCollatz.ZeroCliffModulusCollapse
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.ZeroBaseFloorClosure
 import BealeCollatz.Step38LinearDrop

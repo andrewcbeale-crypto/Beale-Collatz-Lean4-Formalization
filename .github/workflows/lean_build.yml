@@ -1,4 +1,4 @@
-﻿name: Lean 4 Build & Purist Kernel Audit
+name: Lean 4 Build & Purist Kernel Audit
 on:
   push:
     branches: [ main, cert-fix ]

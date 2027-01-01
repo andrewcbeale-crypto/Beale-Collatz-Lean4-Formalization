@@ -1,6 +1,4 @@
-import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.ConcreteSurvivorWiring
-import BealeCollatz.ConcreteShellWeight
 
 namespace BealeCollatz.ZeroBaseFloorClosure
 

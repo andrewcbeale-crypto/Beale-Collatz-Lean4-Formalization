@@ -1,6 +1,4 @@
 import BealeCollatz.ZeroCliffModulusCollapse
-import BealeCollatz.TwoAdicShellPeriodicity
-import BealeCollatz.ConcreteShellWeight
 namespace BealeCollatz.ZeroCliffShellBridge
 open scoped BigOperators
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge

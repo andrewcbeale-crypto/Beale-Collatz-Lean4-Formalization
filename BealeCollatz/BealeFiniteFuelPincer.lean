@@ -1,6 +1,5 @@
 import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ZeroCliffModulusCollapse
-import BealeCollatz.ConcreteShellWeight
 
 namespace BealeCollatz.BealeFiniteFuelPincer
 

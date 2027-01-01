@@ -1,4 +1,4 @@
-﻿import BealeCollatz.BealeChainingTheorem
+import BealeCollatz.BealeChainingTheorem
 import BealeCollatz.BealeFiniteFuelPincer
 import BealeCollatz.BealeMod6nCycleGate
 import BealeCollatz.Block19nGeneralization
