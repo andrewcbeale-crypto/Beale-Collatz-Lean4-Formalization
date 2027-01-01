@@ -4,7 +4,6 @@ import BealeCollatz.CompBridge
 import BealeCollatz.Theorem115a
 import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.PuristAudit
-import BealeCollatz.Block19ScalingBridge
 
 import BealeCollatz.ConcreteFejerGhostBridge
 

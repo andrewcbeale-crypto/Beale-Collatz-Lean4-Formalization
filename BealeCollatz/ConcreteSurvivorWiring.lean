@@ -5,6 +5,14 @@ namespace BealeCollatz.ConcreteSurvivorWiring
 
 open BealeCollatz.TrustedCore
 
+private lemma step38_syracuseIter_succ_comm (S n : ℕ) :
+    TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) := rfl
+
+lemma odd_syracuseIter (S n : ℕ) (hn : Odd n) : Odd (TrustedCore.syracuseIter S n) := by
+  induction S with
+  | zero => exact hn
+  | succ S ih => exact (syracuseOdd_spec (TrustedCore.syracuseIter S n) ih).1
+
 private theorem beale_collatzIter_add (a b x : ℕ) :
     TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) :=
   trusted_collatzIter_add a b x
