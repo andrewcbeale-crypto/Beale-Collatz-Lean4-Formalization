@@ -39,7 +39,6 @@ theorem shell_half_contraction_lt_one (B_s : ℕ) (hB : 5 ≤ B_s)
     norm_num
   linarith
 
-end BealeCollatz.Block19nGeneralization
 section Symbolic19nInduction
 
 /-- Symbolic affine invariant along `S` Syracuse steps: `2^{V_S(x)} * T^{(S)}(x) = 3^S * x + C_S(x)`. -/
@@ -72,3 +71,5 @@ theorem syracuseIter_19n_symbolic_affine (x n : ℕ) (hx : Odd x) :
   syracuseIter_symbolic_affine x (19 * n) hx
 
 end Symbolic19nInduction
+
+end BealeCollatz.Block19nGeneralization

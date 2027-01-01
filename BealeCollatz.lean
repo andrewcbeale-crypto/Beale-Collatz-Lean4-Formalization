@@ -1,6 +1,5 @@
 import BealeCollatz.TrustedCore
 import BealeCollatz.ValuationInvariance
-import BealeCollatz.CompBridge
 import BealeCollatz.Theorem115a
 import BealeCollatz.GlobalClosureStatement
 import BealeCollatz.PuristAudit
