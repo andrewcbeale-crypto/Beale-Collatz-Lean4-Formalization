@@ -42,7 +42,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
   have hmul : 2 ^ Q * n ≤ 2 ^ Q * syracuseIter S n := Nat.mul_le_mul_left (2 ^ Q) hge
   have hcomb : 2 ^ Q * n ≤ 3 ^ S * n + 2 ^ Q := le_trans hmul h_ineq
   rw [Nat.two_mul] at h_thresh
-  have hsub_le : 3 ^ S ≤ 2 ^ Q := by linarith
+  have hsub_le : 3 ^ S ≤ 2 ^ Q := by linarith [Nat.zero_le (3 ^ S)]
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hsub_le
   rw [hd] at h_thresh
   have hd_gt : 3 ^ S < d := by linarith
