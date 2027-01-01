@@ -1,4 +1,3 @@
-import BealeCollatz.Block19ScalingBridge
 
 namespace BealeCollatz.ZeroCliffModulusCollapse
 

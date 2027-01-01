@@ -1,5 +1,4 @@
 import BealeCollatz.ConcreteSurvivorWiring
-import BealeCollatz.Block19ScalingBridge
 import BealeCollatz.SixAdicQuota
 import BealeCollatz.WeylShiftEnvelope
 import BealeCollatz.GlobalClosureStatement
@@ -9,7 +8,6 @@ import BealeCollatz.GlobalClosureStatement
 
 Connects the concrete non-descending trajectory predicate `ghostSurvives`
 (`ConcreteSurvivorWiring.lean`), the `B_s = 781` non-resonance / three-band Fejér split
-the 19-step block congruence lift (`Block19ScalingBridge.lean`), and the Fejér-Weyl shift
 envelope (`WeylShiftEnvelope.lean`) directly into `global_collatz_convergence_of_fejer_weyl`
 (`GlobalClosureStatement.lean`) to discharge `TrustedCore.GlobalConvergenceStatement`.
 -/

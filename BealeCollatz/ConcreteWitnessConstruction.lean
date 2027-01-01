@@ -1,6 +1,5 @@
 import BealeCollatz.ConcreteFejerGhostBridge
 import BealeCollatz.SixAdicQuota
-import BealeCollatz.Block19ScalingBridge
 import BealeCollatz.WeylShiftEnvelope
 
 /-!
