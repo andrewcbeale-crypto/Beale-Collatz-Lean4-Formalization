@@ -32,7 +32,7 @@ lemma nineteen_block_threshold (n : ℕ) (hn : 1 ≤ n) :
 /-- Direct drop lemma proving syracuseIter S n < n whenever 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q
 with Odd n and 2 * 3 ^ S < 2 ^ Q. -/
 theorem syracuseIter_lt_of_two_mul_three_pow_lt
-    (n S Q : ℕ) (hn : Odd n)
+    (n S Q : ℕ) (hn2 : 2 ≤ n) (_hn : Odd n)
     (_h_large : 3 ^ S ≤ n)
     (h_thresh : 2 * 3 ^ S < 2 ^ Q)
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
@@ -41,9 +41,6 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
   push_neg at hge
   have hmul : 2 ^ Q * n ≤ 2 ^ Q * syracuseIter S n := Nat.mul_le_mul_left (2 ^ Q) hge
   have hcomb : 2 ^ Q * n ≤ 3 ^ S * n + 2 ^ Q := le_trans hmul h_ineq
-  have hn2 : 2 ≤ n := by
-    have hodd_pos : n % 2 = 1 := Nat.odd_iff.mp hn
-    omega
   rw [Nat.two_mul] at h_thresh
   have hsub_le : 3 ^ S ≤ 2 ^ Q := by linarith
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hsub_le
@@ -72,13 +69,13 @@ satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
 2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating 
  from oddGhostSurvives. -/
 theorem not_ghostSurvives_of_linear_drop_bound
-    (n S Q : ℕ) (hn : Odd n)
+    (n S Q : ℕ) (hn2 : 2 ≤ n) (_hn : Odd n)
     (h_large : 3 ^ S ≤ n)
     (h_thresh : 2 * 3 ^ S < 2 ^ Q)
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
     ¬ oddGhostSurvives n := by
-  intro ⟨_, _, hsurv⟩
-  have hlt := syracuseIter_lt_of_two_mul_three_pow_lt n S Q hn h_large h_thresh h_ineq
+  intro ⟨hx3, _, hsurv⟩
+  have hlt := syracuseIter_lt_of_two_mul_three_pow_lt n S Q (by omega) hn h_large h_thresh h_ineq
   have hge := hsurv S
   omega
 
