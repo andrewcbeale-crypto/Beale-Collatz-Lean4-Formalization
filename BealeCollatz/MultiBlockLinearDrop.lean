@@ -38,7 +38,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
     syracuseIter S n < n := by
   by_contra hge_not
-  have hge : n ≤ syracuseIter S n := by omega
+  have hge : n ≤ syracuseIter S n := by omega; clear hge_not
   have hmul : 2 ^ Q * n ≤ 2 ^ Q * syracuseIter S n := Nat.mul_le_mul_left (2 ^ Q) hge
   have hcomb : 2 ^ Q * n ≤ 3 ^ S * n + 2 ^ Q := le_trans hmul h_ineq
   have hn2 : 2 ≤ n := by
