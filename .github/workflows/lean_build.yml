@@ -64,5 +64,5 @@ jobs:
           echo "SUCCESS: 0 sorryAx, 0 native_decide, 0 custom axioms, SHA256 manifest verified."
       - name: Independent External Kernel Replay (lean4checker)
         run: |
-          lake exe lean4checker --fresh BealeCollatz.FinalSpectralClosureBridge
+          lake exe lean4checker BealeCollatz.FinalSpectralClosureBridge
           lake exe lean4checker BealeCollatz.GlobalClosureStatement
