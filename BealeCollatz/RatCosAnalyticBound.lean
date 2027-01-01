@@ -80,11 +80,10 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
       (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
       Real.contDiff_cos.contDiffOn
     have h_eq_univ : taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ) =
-        taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) := by
-      rw [taylorWithinEval, taylorWithinEval]
-      congr 1
-      exact (uniqueDiffOn_Icc ht_pos 0 (Set.left_mem_Icc.mpr ht_pos.le)).taylorWithin_eq
-        Real.contDiff_cos.contDiffWithinAt (Set.left_mem_Icc.mpr ht_pos.le)
+        taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) :=
+      congrArg (PolynomialModule.eval (t : ℝ))
+        ((uniqueDiffOn_Icc ht_pos 0 (Set.left_mem_Icc.mpr ht_pos.le)).taylorWithin_eq
+          Real.contDiff_cos.contDiffWithinAt (Set.left_mem_Icc.mpr ht_pos.le))
     have h_deriv : |iteratedDeriv (17 + 1) Real.cos x'| ≤ 1 := by
       have h18 : 17 + 1 = 2 * 9 := by norm_num
       rw [h18, iteratedDeriv_cos_even]
