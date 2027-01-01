@@ -5,18 +5,17 @@ namespace BealeCollatz.ConcreteSurvivorWiring
 
 open BealeCollatz.TrustedCore
 
-private lemma step38_syracuseIter_succ_comm (S n : ℕ) :
+private lemma syracuseIter_succ_eq_syracuseOdd (S n : ℕ) :
     TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) := by
   induction S generalizing n with
   | zero => rfl
-  | succ S ih =>
-    exact congrArg TrustedCore.syracuseOdd (ih n)
+  | succ S ih => exact ih (TrustedCore.syracuseOdd n)
 
 lemma odd_syracuseIter (S n : ℕ) (hn : Odd n) : Odd (TrustedCore.syracuseIter S n) := by
   induction S with
   | zero => exact hn
   | succ S ih =>
-    rw [step38_syracuseIter_succ_comm]
+    rw [syracuseIter_succ_eq_syracuseOdd]
     exact (syracuseOdd_spec (TrustedCore.syracuseIter S n) ih).1
 
 private theorem beale_collatzIter_add (a b x : ℕ) :
@@ -78,7 +77,7 @@ lemma syracuseIter_eq_collatzIter (S n : ℕ) (hn : Odd n) :
   | succ S ih =>
     have h_step : TrustedCore.syracuseIter (S + 1) n =
         TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) :=
-      step38_syracuseIter_succ_comm S n
+      syracuseIter_succ_eq_syracuseOdd S n
     have h_nu : cumNu2 n (S + 1) =
         cumNu2 n S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S n + 1) := rfl
     have h_odd_S : Odd (TrustedCore.syracuseIter S n) := odd_syracuseIter S n hn
@@ -132,7 +131,7 @@ private lemma exists_syracuse_lt_of_collatz_lt :
         rw [h_eq]
         exact Nat.div_le_div_left hpow_le (by positivity)
       have hsyr_lt : TrustedCore.syracuseIter (S + 1) n < n := by
-        rw [step38_syracuseIter_succ_comm S n]
+        rw [syracuseIter_succ_eq_syracuseOdd S n]
         exact lt_of_le_of_lt hge_syr hlt
       exact ⟨S + 1, hsyr_lt⟩
     · -- `j + 1 > 1 + nu2 (3 * y + 1)`, so we advance to `syracuseIter (S + 1) n`
@@ -142,7 +141,7 @@ private lemma exists_syracuse_lt_of_collatz_lt :
       have h_adv : TrustedCore.collatzIter (j + 1) y =
           TrustedCore.collatzIter (j - TrustedCore.nu2 (3 * y + 1)) (TrustedCore.syracuseIter (S + 1) n) := by
         rw [hsplit_idx, beale_collatzIter_add, beale_collatzIter_add, hstep1, hdiv_syr,
-            step38_syracuseIter_succ_comm S n]
+            syracuseIter_succ_eq_syracuseOdd S n]
       rw [h_adv] at hlt
       exact exists_syracuse_lt_of_collatz_lt (j - TrustedCore.nu2 (3 * y + 1)) (S + 1) n hn hlt
 
