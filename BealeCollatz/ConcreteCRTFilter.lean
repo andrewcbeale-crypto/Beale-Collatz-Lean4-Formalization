@@ -24,7 +24,7 @@ theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (_hx_ge : 3 ≤ x) (hmod : x 
     ¬ oddGhostSurvives x := by
   intro ⟨_, hx_odd, hsurv⟩
   have h1 := hsurv 1
-  have hspec := ConcreteSurvivorWiring.syracuseOdd_spec x hx_odd
+  have hspec := syracuseOdd_spec x hx_odd
   have hdiv4 : 4 ∣ 3 * x + 1 := by omega
   have hpow : 2 ^ 2 ∣ 3 * x + 1 := by simpa using hdiv4
   have hnu : 2 ≤ nu2 (3 * x + 1) := by
