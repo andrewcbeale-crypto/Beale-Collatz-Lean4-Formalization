@@ -1,70 +1,44 @@
-import BealeCollatz.TrustedCore
-import BealeCollatz.ValuationInvariance
-import BealeCollatz.Theorem115a
-import BealeCollatz.GlobalClosureStatement
-import BealeCollatz.PuristAudit
-
-
-
-
-
-
-import BealeCollatz.ZeroCliffModulusCollapse
-
-import BealeCollatz.ConcreteShellWeight
-
-
-import BealeCollatz.MonotoneStreakBound
-
-
-
-import BealeCollatz.DiagonalShellClosure
-
-import BealeCollatz.WeylCarryGeometricBound
-
-
-
-
-import BealeCollatz.ZeroBaseFloorClosure
-
-import BealeCollatz.RatCosTaylorError
-
-import BealeCollatz.FejerRatPolyApprox
-
-
-
-
-
-
-
-
-
-
-
-import BealeCollatz.FinalSpectralClosureBridge
-
-
-import BealeCollatz.Step38LinearDrop
-
-import BealeCollatz.Step6Mod1024SurvivorElimination
-
-import BealeCollatz.MultiBlockLinearDrop
-
-import BealeCollatz.ZeroCliffShellBridge
-
-import BealeCollatz.ConcreteCRTFilter
-
 import BealeCollatz.BealeChainingTheorem
-
-import BealeCollatz.Block19nGeneralization
-
-import BealeCollatz.OddMod4ShellBound
-
-import BealeCollatz.EscapeeEradicationLock
-
 import BealeCollatz.BealeFiniteFuelPincer
-
-import BealeCollatz.ValuationPathInjection
-import BealeCollatz.ModTwoPowShellPoolBound
-
 import BealeCollatz.BealeMod6nCycleGate
+import BealeCollatz.Block19nGeneralization
+import BealeCollatz.ConcreteCRTFilter
+import BealeCollatz.ConcreteFejerGhostBridge
+import BealeCollatz.ConcreteShellWeight
+import BealeCollatz.ConcreteSurvivorWiring
+import BealeCollatz.ConcreteWitnessConstruction
+import BealeCollatz.Definitions
+import BealeCollatz.DiagonalShellClosure
+import BealeCollatz.EscapeeEradicationLock
+import BealeCollatz.FejerRatPolyApprox
+import BealeCollatz.FejerRationalPolynomial
+import BealeCollatz.FejerShellBridge
+import BealeCollatz.FejerShellInstantiation
+import BealeCollatz.FinalSpectralClosureBridge
+import BealeCollatz.GlobalClosureStatement
+import BealeCollatz.HighMotifOrthogonality
+import BealeCollatz.LowMotifTransfer
+import BealeCollatz.MasterBridgeClosure
+import BealeCollatz.Mod1024Sieve
+import BealeCollatz.ModTwoPowShellPoolBound
+import BealeCollatz.MonotoneStreakBound
+import BealeCollatz.MultiBlockLinearDrop
+import BealeCollatz.OddMod4ShellBound
+import BealeCollatz.RatCosTaylorError
+import BealeCollatz.ShellCrossDecomposition
+import BealeCollatz.ShellMeasureBridge
+import BealeCollatz.SixAdicQuota
+import BealeCollatz.Step38Defs
+import BealeCollatz.Step38LinearDrop
+import BealeCollatz.Step6Mod1024SurvivorElimination
+import BealeCollatz.Theorem115a
+import BealeCollatz.TrustedCore
+import BealeCollatz.TwoAdicShellPeriodicity
+import BealeCollatz.ValuationInvariance
+import BealeCollatz.ValuationPathInjection
+import BealeCollatz.VanDerCorputCrossBound
+import BealeCollatz.WeylCarryGeometricBound
+import BealeCollatz.WeylShiftEnvelope
+import BealeCollatz.ZeroBaseFloorClosure
+import BealeCollatz.ZeroCliffModulusCollapse
+import BealeCollatz.ZeroCliffShellBridge
