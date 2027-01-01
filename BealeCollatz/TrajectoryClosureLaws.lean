@@ -123,8 +123,10 @@ theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
       rw [← hy1, hy_step] at hspec1
       have hpos : 1 ≤ 2 ^ nu2 4 := Nat.one_le_two_pow
       have h4 : 2 ^ nu2 4 * x = 4 := by linarith
+      rcases hx with ⟨k, rfl⟩
       nlinarith
-    · linarith
+    · have hq1 : 1 ≤ q := Nat.pos_of_ne_zero hq0
+      linarith
   set v1 := nu2 (3 * x + 1)
   set v2 := nu2 (3 * y + 1)
   have heq1 : 2 ^ v1 * y = 3 * x + 1 := (syracuseOdd_spec x hx).2
