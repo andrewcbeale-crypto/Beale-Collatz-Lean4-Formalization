@@ -3,15 +3,15 @@ namespace BealeCollatz.WeylBoundaryTruncation
 open scoped BigOperators
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteShellWeight
 open BealeCollatz.FejerRationalPolynomial BealeCollatz.FejerShellClosure BealeCollatz.FourBandShellSplit
-def weylBoundaryTrunc (B_s : ℕ) : ℚ := ((200 : ℚ) * (3 : ℚ) ^ 44) / ((2 : ℚ) ^ (B_s - 1))
+def weylBoundaryTrunc (B_s : ℕ) : ℚ := ((200 : ℚ) * (3 : ℚ) ^ 44) / ((2 : ℚ) ^ (B_s + 16))
 theorem weylBoundaryTrunc_nonneg (B_s : ℕ) : 0 ≤ weylBoundaryTrunc B_s := by unfold weylBoundaryTrunc; positivity
 theorem weylBoundaryTrunc_le_three_thousandths (B_s : ℕ) (hB : 72 ≤ B_s) : |weylBoundaryTrunc B_s| ≤ (3 : ℚ) / 1000 := by
   rw [abs_of_nonneg (weylBoundaryTrunc_nonneg B_s)]; unfold weylBoundaryTrunc
-  have h_exp : 71 ≤ B_s - 1 := by omega
-  have h_pow : ((2 : ℚ) ^ 71) ≤ (2 : ℚ) ^ (B_s - 1) := pow_le_pow_right₀ (by norm_num) h_exp
-  have h_pos71 : (0 : ℚ) < (2 : ℚ) ^ 71 := by positivity
-  calc ((200 : ℚ) * (3 : ℚ) ^ 44) / ((2 : ℚ) ^ (B_s - 1))
-    _ ≤ ((200 : ℚ) * (3 : ℚ) ^ 44) / ((2 : ℚ) ^ 71) := div_le_div_of_nonneg_left (by positivity) h_pos71 h_pow
+  have h_exp : 88 ≤ B_s + 16 := by omega
+  have h_pow : ((2 : ℚ) ^ 88) ≤ (2 : ℚ) ^ (B_s + 16) := pow_le_pow_right₀ (by norm_num) h_exp
+  have h_pos88 : (0 : ℚ) < (2 : ℚ) ^ 88 := by positivity
+  calc ((200 : ℚ) * (3 : ℚ) ^ 44) / ((2 : ℚ) ^ (B_s + 16))
+    _ ≤ ((200 : ℚ) * (3 : ℚ) ^ 44) / ((2 : ℚ) ^ 88) := div_le_div_of_nonneg_left (by positivity) h_pos88 h_pow
     _ ≤ (3 : ℚ) / 1000 := by norm_num
 theorem beale_collatz_step9_3_trunc_discharged_closure
     (E_low E_margin E_diag E_cross : ℕ → ℚ) (r : ℕ → ℕ)
