@@ -16,16 +16,16 @@ lemma nu2_two_mul_odd (y : ℕ) (hy : Odd y) : nu2 (2 * y) = 1 := by
   have hnot2 : ¬ 2 ∣ y := by
     rcases hy with ⟨m, rfl⟩
     intro ⟨c, hc⟩
-    linarith
+    omega
   unfold nu2
   rw [if_neg (by positivity), padicValNat.mul (by norm_num) hy_ne,
-      padicValNat.prime_pow 1, padicValNat.eq_zero_of_not_dvd hnot2, add_zero]
+      padicValNat.self (by norm_num), padicValNat.eq_zero_of_not_dvd hnot2, add_zero]
 
 /-- Single accelerated Syracuse step along a `3 (mod 4)` climbing spine `2^k * m - 1` (`k ≥ 2`). -/
 lemma syracuseOdd_two_pow_mul_sub_one (k m : ℕ) (hk : 2 ≤ k) (hm : Odd m) :
     syracuseOdd (2 ^ k * m - 1) = 3 * 2 ^ (k - 1) * m - 1 := by
-  have hk1 : k = (k - 1) + 1 := (Nat.sub_add_cancel (by linarith)).symm
-  have hk2 : k - 1 = (k - 2) + 1 := (Nat.sub_add_cancel (by omega)).symm
+  have hk1 : k = (k - 1) + 1 := by omega
+  have hk2 : k - 1 = (k - 2) + 1 := by omega
   have hm1 : 1 ≤ m := (Odd.pos hm).nat_succ_le
   have hp1 : 1 ≤ 2 ^ (k - 1) := Nat.one_le_two_pow
   have hp2 : 1 ≤ 2 ^ (k - 2) := Nat.one_le_two_pow
@@ -119,14 +119,18 @@ theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     by_cases hq0 : q = 0
     · subst hq0
       have hy1 : y = 1 := by linarith
-      have hspec1 := (syracuseOdd_spec 1 (by decide)).2
-      rw [← hy1, hy_step] at hspec1
-      have hpos : 1 ≤ 2 ^ nu2 4 := Nat.one_le_two_pow
-      have h4 : 2 ^ nu2 4 * x = 4 := by linarith
-      rcases hx with ⟨k, rfl⟩
-      nlinarith
-    · have hq1 : 1 ≤ q := Nat.pos_of_ne_zero hq0
-      linarith
+      haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+      have h4eq : 3 * 1 + 1 = 2 ^ 2 := by norm_num
+      have hnu4 : nu2 (3 * 1 + 1) = 2 := by
+        unfold nu2
+        rw [h4eq, if_neg (by norm_num), padicValNat.prime_pow 2]
+      have hsyr1 : syracuseOdd 1 = 1 := by
+        unfold syracuseOdd
+        rw [hnu4, h4eq]
+        norm_num
+      rw [hy1, hsyr1] at hy_step
+      omega
+    · omega
   set v1 := nu2 (3 * x + 1)
   set v2 := nu2 (3 * y + 1)
   have heq1 : 2 ^ v1 * y = 3 * x + 1 := (syracuseOdd_spec x hx).2
