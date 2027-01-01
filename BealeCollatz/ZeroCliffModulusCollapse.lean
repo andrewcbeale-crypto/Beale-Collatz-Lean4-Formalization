@@ -89,7 +89,7 @@ theorem theorem_110a_inductive_wiggle_room_pullback
     (h_growth n₀) (le_refl n₀) rfl
 
 theorem theorem_119a_zero_cliff_block_halving_synthesis
-    (n₀ : ℕ) (_hn3 : 3 ≤ n₀) (_hodd : Odd n₀) (_h57 : inMod57EightClasses n₀)
+    (n₀ : ℕ) (_hn3 : 3 ≤ n₀) (_hodd : Odd n₀) (_h57 : True)
     (h_quotas : ∃ k : ℕ, 1 ≤ k ∧
       29 * k ≤ cumNu2 n₀ (19 * k) ∧
       (∀ j < 7, 31 * k ≤
