@@ -8,8 +8,6 @@ namespace BealeCollatz.MultiBlockLinearDrop
 open Classical
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 
-abbrev ghostSurvives (x : ℕ) : Prop := oddGhostSurvives x
-
 /-- Simple induction proving 2 ^ a ≤ 2 ^ b whenever  ≤ b. -/
 lemma two_pow_le_two_pow {a b : ℕ} (hab : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
@@ -37,13 +35,13 @@ If an odd integer
  ≥ 3 reaches an accelerated Syracuse iterate syracuseIter S n
 satisfying 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q with 3 ^ S ≤ n and
 2 * 3 ^ S < 2 ^ Q, then syracuseIter S n < n, eliminating 
- from ghostSurvives. -/
+ from oddGhostSurvives. -/
 theorem not_ghostSurvives_of_linear_drop_bound
     (n S Q : ℕ) (hn : Odd n)
     (_h_large : 3 ^ S ≤ n)
     (h_thresh : 2 * 3 ^ S < 2 ^ Q)
     (h_ineq : 2 ^ Q * syracuseIter S n ≤ 3 ^ S * n + 2 ^ Q) :
-    ¬ ghostSurvives n := by
+    ¬ oddGhostSurvives n := by
   intro ⟨_, _, hsurv⟩
   have hge : n ≤ syracuseIter S n := hsurv S
   have hmul : 2 ^ Q * n ≤ 2 ^ Q * syracuseIter S n := Nat.mul_le_mul_left (2 ^ Q) hge
@@ -72,14 +70,14 @@ For every block count
  ≥ 1 (
  = 1 to ∞) and every odd x ≥ 3 ^ (19 * n),
 if the 19n-step accelerated affine equation 2 ^ V * syracuseIter (19 * n) x = 3 ^ (19 * n) * x + C
-holds with C ≤ 2 ^ V and V ≥ 31 * n + 1, then syracuseIter (19 * n) x < x (¬ ghostSurvives x). -/
+holds with C ≤ 2 ^ V and V ≥ 31 * n + 1, then syracuseIter (19 * n) x < x (¬ oddGhostSurvives x). -/
 theorem not_ghostSurvives_of_19n_linear_drop
     (n x V C : ℕ) (hn : 1 ≤ n) (hx_odd : Odd x)
     (hx_large : 3 ^ (19 * n) ≤ x)
     (h_aff : 2 ^ V * syracuseIter (19 * n) x = 3 ^ (19 * n) * x + C)
     (hC : C ≤ 2 ^ V)
     (hV : 31 * n + 1 ≤ V) :
-    ¬ ghostSurvives x := by
+    ¬ oddGhostSurvives x := by
   have h_pow_n : 2 * 3 ^ (19 * n) < 2 ^ V :=
     lt_of_lt_of_le (nineteen_block_threshold n hn) (two_pow_le_two_pow hV)
   have h_ineq : 2 ^ V * syracuseIter (19 * n) x ≤ 3 ^ (19 * n) * x + 2 ^ V := by
