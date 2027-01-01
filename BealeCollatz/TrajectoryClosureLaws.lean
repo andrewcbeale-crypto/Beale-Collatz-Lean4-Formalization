@@ -16,7 +16,8 @@ lemma nu2_two_mul_odd (y : ℕ) (hy : Odd y) : nu2 (2 * y) = 1 := by
   have hnot2 : ¬ 2 ∣ y := by
     rcases hy with ⟨m, rfl⟩
     intro ⟨c, hc⟩
-    omega
+    have hmod : (2 * m + 1) % 2 = (2 * c) % 2 := congrArg (· % 2) hc
+    simp at hmod
   unfold nu2
   rw [if_neg (by positivity), padicValNat.mul (by norm_num) hy_ne,
       padicValNat.self (by norm_num), padicValNat.eq_zero_of_not_dvd hnot2, add_zero]
@@ -24,8 +25,10 @@ lemma nu2_two_mul_odd (y : ℕ) (hy : Odd y) : nu2 (2 * y) = 1 := by
 /-- Single accelerated Syracuse step along a `3 (mod 4)` climbing spine `2^k * m - 1` (`k ≥ 2`). -/
 lemma syracuseOdd_two_pow_mul_sub_one (k m : ℕ) (hk : 2 ≤ k) (hm : Odd m) :
     syracuseOdd (2 ^ k * m - 1) = 3 * 2 ^ (k - 1) * m - 1 := by
-  have hk1 : k = (k - 1) + 1 := by omega
-  have hk2 : k - 1 = (k - 2) + 1 := by omega
+  have hk1 : k = (k - 1) + 1 := (Nat.sub_add_cancel (by linarith)).symm
+  have hk2 : k - 1 = (k - 2) + 1 := by
+    have h1 : 1 ≤ k - 1 := Nat.le_sub_of_add_le (by linarith)
+    exact (Nat.sub_add_cancel h1).symm
   have hm1 : 1 ≤ m := (Odd.pos hm).nat_succ_le
   have hp1 : 1 ≤ 2 ^ (k - 1) := Nat.one_le_two_pow
   have hp2 : 1 ≤ 2 ^ (k - 2) := Nat.one_le_two_pow
@@ -61,7 +64,7 @@ theorem climbing_streak_exact_orbit (k m j : ℕ) (hm : Odd m) (hj : j + 1 ≤ k
   | zero => simp [syracuseIter]
   | succ j ih =>
     rw [BealeMod6nCycleGate.syracuseIter_succ_outer, ih (by linarith)]
-    have hk_sub : 2 ≤ k - j := by omega
+    have hk_sub : 2 ≤ k - j := Nat.le_sub_of_add_le (by linarith)
     have hodd_j : Odd (3 ^ j * m) := Odd.mul (Odd.pow (by decide)) hm
     have hstep := syracuseOdd_two_pow_mul_sub_one (k - j) (3 ^ j * m) hk_sub hodd_j
     have hsub1 : (k - j) - 1 = k - (j + 1) := Nat.sub_sub k j 1
@@ -73,8 +76,10 @@ theorem climbing_streak_exact_orbit (k m j : ℕ) (hm : Odd m) (hj : j + 1 ≤ k
 No trajectory can climb forever: after `k - 1` steps, `2^k * m - 1` is forced onto `1 (mod 4)`. -/
 theorem climbing_streak_lands_mod_four_eq_one (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m) :
     syracuseIter (k - 1) (2 ^ k * m - 1) % 4 = 1 := by
-  have horb := climbing_streak_exact_orbit k m (k - 1) hm (by omega)
-  have hsub : k - (k - 1) = 1 := by omega
+  have horb := climbing_streak_exact_orbit k m (k - 1) hm (by
+    have hsub_add : (k - 1) + 1 = k := Nat.sub_add_cancel hk
+    linarith)
+  have hsub : k - (k - 1) = 1 := Nat.sub_sub_self hk
   rw [horb, hsub, pow_one]
   have hodd_prod : Odd (3 ^ (k - 1) * m) := Odd.mul (Odd.pow (by decide)) hm
   rcases hodd_prod with ⟨q, hq⟩
@@ -85,7 +90,7 @@ theorem climbing_streak_lands_mod_four_eq_one (k m : ℕ) (hk : 1 ≤ k) (hm : O
     zify [hge]
     linarith
   rw [heq4]
-  omega
+  simp
 
 /-- **Unconditional 1-Cycle Exclusion**:
 No odd integer `x ≥ 3` can be a fixed point of the accelerated Syracuse map (`syracuseIter 1 x ≠ x`). -/
@@ -97,10 +102,11 @@ theorem no_syracuse_one_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
   rw [hodd1] at hspec
   have hnu : 2 ≤ nu2 (3 * x + 1) := by
     by_contra hlt
-    have hcases : nu2 (3 * x + 1) = 0 ∨ nu2 (3 * x + 1) = 1 := by omega
-    rcases hcases with h0 | h1
+    have hle1 : nu2 (3 * x + 1) ≤ 1 := Nat.le_of_not_ge hlt
+    rcases Nat.eq_zero_or_pos (nu2 (3 * x + 1)) with h0 | hpos
     · rw [h0, pow_zero, one_mul] at hspec; linarith
-    · rw [h1, pow_one] at hspec; linarith
+    · have h1 : nu2 (3 * x + 1) = 1 := by linarith
+      rw [h1, pow_one] at hspec; linarith
   have hpow4 : 4 ≤ 2 ^ nu2 (3 * x + 1) := by
     calc 4 = 2 ^ 2 := by norm_num
       _ ≤ 2 ^ nu2 (3 * x + 1) := MultiBlockLinearDrop.two_pow_le_two_pow hnu
@@ -129,8 +135,9 @@ theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
         rw [hnu4, h4eq]
         norm_num
       rw [hy1, hsyr1] at hy_step
-      omega
-    · omega
+      linarith
+    · have hq1 : 1 ≤ q := Nat.pos_of_ne_zero hq0
+      linarith
   set v1 := nu2 (3 * x + 1)
   set v2 := nu2 (3 * y + 1)
   have heq1 : 2 ^ v1 * y = 3 * x + 1 := (syracuseOdd_spec x hx).2
@@ -149,7 +156,7 @@ theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
   have hv_lt : 2 ^ 3 < 2 ^ (v1 + v2) := Nat.lt_of_mul_lt_mul_right hv_gt8
   have hv_ge4 : 4 ≤ v1 + v2 := by
     by_contra hlt
-    have hle3 : v1 + v2 ≤ 3 := by omega
+    have hle3 : v1 + v2 ≤ 3 := Nat.le_of_not_ge hlt
     have hpow_le : 2 ^ (v1 + v2) ≤ 2 ^ 3 := MultiBlockLinearDrop.two_pow_le_two_pow hle3
     linarith
   have hpow16 : 16 ≤ 2 ^ (v1 + v2) := by
