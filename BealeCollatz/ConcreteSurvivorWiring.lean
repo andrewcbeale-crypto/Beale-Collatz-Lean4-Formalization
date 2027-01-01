@@ -32,13 +32,20 @@ lemma syracuseIter_affine_le (x S : ℕ) (hx : Odd x) :
         2 ^ cumNu2 x S * (2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1) *
           TrustedCore.syracuseOdd (TrustedCore.syracuseIter S x)) := by ring
     rw [hcomm, hstep]
-    have hpow_le : 2 ^ cumNu2 x S ≤ 2 ^ (cumNu2 x S + TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1)) :=
-      Nat.pow_le_pow_right (by norm_num) (Nat.le_add_right _ _)
-    have h3pos : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
+    have hpow_mul : 2 ^ cumNu2 x S ≤
+        2 ^ cumNu2 x S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1) :=
+      Nat.le_mul_of_pos_right _ (by positivity)
     have h3pow : 3 ^ (S + 1) = 3 * 3 ^ S := pow_succ' 3 S
     have h3succ : 3 ^ (S + 1) - 1 = 3 * (3 ^ S - 1) + 2 := by omega
     rw [h3succ, h3pow]
-    nlinarith
+    calc
+      2 ^ cumNu2 x S * (3 * TrustedCore.syracuseIter S x + 1)
+          = 3 * (TrustedCore.syracuseIter S x * 2 ^ cumNu2 x S) + 2 ^ cumNu2 x S := by ring
+      _ ≤ 3 * (3 ^ S * x + (3 ^ S - 1) * 2 ^ cumNu2 x S) + 2 ^ cumNu2 x S := by linarith
+      _ = 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 1) * 2 ^ cumNu2 x S := by ring
+      _ ≤ 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 2) * 2 ^ cumNu2 x S := by nlinarith
+      _ ≤ 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 2) *
+            (2 ^ cumNu2 x S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1)) := by nlinarith
 
 private theorem beale_collatzIter_add (a b x : ℕ) :
     TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) :=
