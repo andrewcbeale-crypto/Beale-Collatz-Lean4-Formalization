@@ -46,19 +46,21 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
     omega
   rw [Nat.two_mul] at h_thresh
   have hsub_le : 3 ^ S ≤ 2 ^ Q := by omega
-  have hdiff : 2 ^ Q < (2 ^ Q - 3 ^ S) + (2 ^ Q - 3 ^ S) := by omega
-  have hmul_diff : (2 ^ Q - 3 ^ S) + (2 ^ Q - 3 ^ S) ≤ n * (2 ^ Q - 3 ^ S) := by
-    calc (2 ^ Q - 3 ^ S) + (2 ^ Q - 3 ^ S)
-      _ = 2 * (2 ^ Q - 3 ^ S) := (Nat.two_mul _).symm
-      _ ≤ n * (2 ^ Q - 3 ^ S) := Nat.mul_le_mul_right _ hn2
+  obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hsub_le
+  have hd_gt : 3 ^ S < d := by linarith
+  have hmul_d : d + d ≤ n * d := by
+    calc d + d
+      _ = 2 * d := (Nat.two_mul d).symm
+      _ ≤ n * d := Nat.mul_le_mul_right d hn2
   have hstrict : 3 ^ S * n + 2 ^ Q < 2 ^ Q * n := by
     calc 3 ^ S * n + 2 ^ Q
-      _ < 3 ^ S * n + ((2 ^ Q - 3 ^ S) + (2 ^ Q - 3 ^ S)) := Nat.add_lt_add_left hdiff _
-      _ ≤ 3 ^ S * n + n * (2 ^ Q - 3 ^ S) := Nat.add_le_add_left hmul_diff _
-      _ = n * (2 ^ Q - 3 ^ S) + 3 ^ S * n := Nat.add_comm _ _
-      _ = (2 ^ Q - 3 ^ S) * n + 3 ^ S * n := by rw [Nat.mul_comm n]
-      _ = ((2 ^ Q - 3 ^ S) + 3 ^ S) * n := (Nat.add_mul _ _ _).symm
-      _ = 2 ^ Q * n := by rw [Nat.sub_add_cancel hsub_le]
+      _ = 3 ^ S * n + (3 ^ S + d) := by rw [hd]
+      _ < 3 ^ S * n + (d + d) := by linarith
+      _ ≤ 3 ^ S * n + n * d := Nat.add_le_add_left hmul_d _
+      _ = n * d + 3 ^ S * n := Nat.add_comm _ _
+      _ = d * n + 3 ^ S * n := by rw [Nat.mul_comm n d]
+      _ = (3 ^ S + d) * n := by rw [Nat.add_comm d, ← Nat.add_mul]
+      _ = 2 ^ Q * n := by rw [← hd]
   exact not_lt_of_ge hcomb hstrict
 
 /-- **General Multi-Block Linear Drop (
