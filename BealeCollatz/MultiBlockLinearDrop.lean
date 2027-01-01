@@ -12,11 +12,12 @@ abbrev ghostSurvives (x : ℕ) : Prop := oddGhostSurvives x
 
 /-- Simple induction proving 2 ^ a ≤ 2 ^ b whenever  ≤ b. -/
 lemma two_pow_le_two_pow {a b : ℕ} (hab : a ≤ b) : 2 ^ a ≤ 2 ^ b := by
-  induction b, hab using Nat.le_induction with
-  | base => exact le_rfl
-  | succ k hk ih =>
-    rw [pow_succ]
-    linarith [show 0 < 2 ^ k from pow_pos (by norm_num) k]
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hab
+  induction d with
+  | zero => simp
+  | succ d ih =>
+    rw [← Nat.add_assoc, pow_succ]
+    omega
 
 /-- Simple induction proving  ^ n < b ^ n whenever  < b and 1 ≤ n. -/
 lemma pow_lt_pow_of_ge_one {a b n : ℕ} (hab : a < b) (hn : 1 ≤ n) : a ^ n < b ^ n := by
@@ -50,7 +51,8 @@ theorem not_ghostSurvives_of_linear_drop_bound
   have h3 : (2 * 3 ^ S + 1) * n = 2 * 3 ^ S * n + n := by ring
   have h4 : 3 ^ S * n + 2 ^ Q < 2 * 3 ^ S * n + n := by
     nlinarith [show 0 < 3 ^ S from pow_pos (by norm_num) S]
-  rw [h3] at h2; omega
+  rw [h3] at h2
+  omega
 
 /-- **Symbolic 19n (
  = 1 to ∞) Linear Drop Theorem**:
