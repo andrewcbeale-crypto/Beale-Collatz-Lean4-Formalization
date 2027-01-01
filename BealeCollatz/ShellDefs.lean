@@ -21,4 +21,16 @@ def evenGhostSurvives (x : ℕ) : Prop :=
 def rawSurvivorCount (B_s : ℕ) (P : ℕ → Prop) [DecidablePred P] : ℕ :=
   ((dyadicShell B_s).filter P).card
 
+/-- Single-step unfolding of TrustedCore.collatzIter. -/
+lemma trusted_collatzIter_succ (k x : ℕ) :
+    collatzIter (k + 1) x = collatzIter k (collatz x) := rfl
+
+/-- Composition of TrustedCore.collatzIter across k + j steps. -/
+lemma trusted_collatzIter_add (k j x : ℕ) :
+    collatzIter (k + j) x = collatzIter k (collatzIter j x) := by
+  induction j generalizing x with
+  | zero => rfl
+  | succ j ih =>
+    rw [← Nat.add_assoc, trusted_collatzIter_succ, trusted_collatzIter_succ, ih]
+
 end BealeCollatz.ShellDefs

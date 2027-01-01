@@ -1,3 +1,4 @@
+import BealeCollatz.ShellDefs
 import BealeCollatz.ValuationInvariance
 
 namespace BealeCollatz.ConcreteSurvivorWiring
