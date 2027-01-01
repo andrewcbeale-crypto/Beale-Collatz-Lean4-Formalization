@@ -8,24 +8,23 @@ namespace BealeCollatz.ConcreteCRTFilter
 
 open Classical
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
-open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.MultiBlockLinearDrop
 
 /-- Concrete Beale CRT predicate: odd x ≥ 3 that survives the 1 (mod 4) single-step
 drop filter (x % 4 = 3) and has no accelerated iterate strictly below x. -/
 def concreteCRT (x : ℕ) : Prop :=
-  ghostSurvives x ∧ x % 4 = 3
+  oddGhostSurvives x ∧ x % 4 = 3
 
 /-- Every integer satisfying concreteCRT is an odd ghost survivor (3 ≤ x ∧ Odd x). -/
 lemma concreteCRT_odd_ge_three {x : ℕ} (h : concreteCRT x) : 3 ≤ x ∧ Odd x :=
   ⟨h.1.1, h.1.2.1⟩
 
 /-- **1 (mod 4) Immediate Elimination**: Any odd x ≥ 3 with x % 4 = 1 drops strictly
-below x in 1 accelerated Syracuse step ((3x + 1)/4 < x), so ¬ ghostSurvives x. -/
+below x in 1 accelerated Syracuse step ((3x + 1)/4 < x), so ¬ oddGhostSurvives x. -/
 theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (_hx_ge : 3 ≤ x) (hmod : x % 4 = 1) :
-    ¬ ghostSurvives x := by
+    ¬ oddGhostSurvives x := by
   intro ⟨_, hx_odd, hsurv⟩
   have h1 := hsurv 1
-  have hspec := syracuseOdd_spec x hx_odd
+  have hspec := ConcreteSurvivorWiring.syracuseOdd_spec x hx_odd
   have hdiv4 : 4 ∣ 3 * x + 1 := by omega
   have hpow : 2 ^ 2 ∣ 3 * x + 1 := by simpa using hdiv4
   have hnu : 2 ≤ nu2 (3 * x + 1) := by
@@ -38,7 +37,7 @@ theorem not_ghostSurvives_of_mod4_eq_one (x : ℕ) (_hx_ge : 3 ≤ x) (hmod : x 
     exact hndvd (Nat.dvd_trans hdvd_step hpow)
   have hpow_le : 4 ≤ 2 ^ nu2 (3 * x + 1) := by
     calc 4 = 2 ^ 2 := by norm_num
-      _ ≤ 2 ^ nu2 (3 * x + 1) := two_pow_le_two_pow hnu
+      _ ≤ 2 ^ nu2 (3 * x + 1) := MultiBlockLinearDrop.two_pow_le_two_pow hnu
   have heq : 2 ^ nu2 (3 * x + 1) * syracuseOdd x = 3 * x + 1 := hspec.2
   have hiter1 : syracuseIter 1 x = syracuseOdd x := rfl
   nlinarith
