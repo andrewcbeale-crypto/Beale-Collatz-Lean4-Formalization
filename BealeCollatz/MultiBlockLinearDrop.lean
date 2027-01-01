@@ -33,7 +33,7 @@ theorem not_ghostSurvives_of_linear_drop_bound
   have h3 : (2 * 3 ^ S + 1) * n = 2 * 3 ^ S * n + n := by ring
   have h4 : 3 ^ S * n + 2 ^ Q < 2 * 3 ^ S * n + n := by
     nlinarith [show 0 < 3 ^ S from pow_pos (by norm_num) S]
-  omega
+  linarith [hcomb, h2, h3, h4]
 
 /-- **Symbolic 19n (
  = 1 to ∞) Linear Drop Theorem**:
