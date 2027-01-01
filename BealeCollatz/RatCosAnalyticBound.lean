@@ -45,7 +45,7 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [iteratedDerivWithin_univ, iteratedDeriv_cos_odd]
     simp
-  simp only [mul_assoc, mul_left_comm, mul_comm] at hodd
+  simp only [mul_comm] at hodd
   rw [hodd, add_zero]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
@@ -56,6 +56,7 @@ theorem ratCosTaylor16_neg (t : ℚ) : ratCosTaylor16 (-t) = ratCosTaylor16 t :=
   refine Finset.sum_congr rfl fun k _ => ?_
   simp [pow_mul]
 
+set_option maxHeartbeats 800000 in
 theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
 
     |Real.cos (t : ℝ) - (ratCosTaylor16 t : ℝ)| ≤ (1 : ℝ) / 10 ^ 15 := by
