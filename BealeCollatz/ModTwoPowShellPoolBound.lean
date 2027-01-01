@@ -5,7 +5,7 @@ namespace BealeCollatz.ModTwoPowShellPoolBound
 open Classical
 open BealeCollatz.ShellDefs
 
-open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
+open BealeCollatz BealeCollatz.ShellDefs BealeCollatz.ConcreteCRTFilter
 open BealeCollatz.Block19nGeneralization
 
 theorem rawSurvivorCount_le_card_rem_mul_two_pow (B_s k : ℕ) [DecidablePred (concreteCRTSurvivor B_s)]

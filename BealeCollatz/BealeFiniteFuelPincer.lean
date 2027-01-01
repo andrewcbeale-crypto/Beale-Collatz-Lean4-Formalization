@@ -6,7 +6,7 @@ namespace BealeCollatz.BealeFiniteFuelPincer
 open Classical
 open BealeCollatz.ShellDefs
 
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
+open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.ConcreteCRTFilter
 open BealeCollatz.EscapeeEradicationLock BealeCollatz.ValuationPathInjection
 open BealeCollatz.ZeroCliffModulusCollapse BealeCollatz.ConcreteShellWeight

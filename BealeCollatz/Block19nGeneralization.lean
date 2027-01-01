@@ -6,7 +6,7 @@ namespace BealeCollatz.Block19nGeneralization
 open Classical
 open BealeCollatz.ShellDefs
 
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
+open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.MultiBlockLinearDrop
 open BealeCollatz.ConcreteCRTFilter BealeCollatz.BealeChainingTheorem
 

@@ -6,7 +6,7 @@ open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz
-open BealeCollatz.ShellMeasureBridge
+open BealeCollatz.ShellDefs
 open BealeCollatz.SixAdicQuota
 
 /-- Any element `x ∈ dyadicShell B_s` (`[2^(B_s - 1), 2^B_s)`) satisfies `x < 2^(B_s + 1)`,

@@ -2,7 +2,7 @@ import BealeCollatz.EscapeeEradicationLock
 
 namespace BealeCollatz.ValuationPathInjection
 
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
+open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.ConcreteCRTFilter
 
 lemma syracuseIter_shift (x k : ℕ) :

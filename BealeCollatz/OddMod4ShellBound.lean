@@ -5,7 +5,7 @@ namespace BealeCollatz.OddMod4ShellBound
 open Classical
 open BealeCollatz.ShellDefs
 
-open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter
+open BealeCollatz BealeCollatz.ShellDefs BealeCollatz.ConcreteCRTFilter
 
 theorem rawSurvivorCount_concreteCRT_le_quarter_shell (B_s : ℕ) [DecidablePred (concreteCRTSurvivor B_s)] (hB : 3 ≤ B_s) :
     rawSurvivorCount B_s (concreteCRTSurvivor B_s) ≤ 2 ^ (B_s - 3) := by

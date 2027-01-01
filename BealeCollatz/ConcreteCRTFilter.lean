@@ -5,7 +5,7 @@ import BealeCollatz.BealeChainingTheorem
 namespace BealeCollatz.ConcreteCRTFilter
 
 open Classical
-open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge
+open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 open BealeCollatz.ConcreteSurvivorWiring BealeCollatz.ConcreteShellWeight
 open BealeCollatz.MultiBlockLinearDrop BealeCollatz.Step6Mod1024SurvivorElimination
 open BealeCollatz.ZeroCliffShellBridge BealeCollatz.BealeChainingTheorem
