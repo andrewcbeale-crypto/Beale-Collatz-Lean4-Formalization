@@ -24,7 +24,7 @@ theorem not_ghostSurvives_of_19n_valuation_quota {x n : ℕ}
     (hnu : 31 * n + 1 ≤ cumNu2 x (19 * n)) :
     ¬ ghostSurvives x := by
   intro hsurv
-  exact hsurv ⟨19 * n, syracuseIter_lt_of_two_mul_three_pow_lt
+  exact hsurv ⟨19 * n, ConcreteSurvivorWiring.syracuseIter_lt_of_two_mul_three_pow_lt
     hx h_large (two_mul_three_pow_19n_lt_two_pow n hn) hnu⟩
 
 theorem shell_half_contraction_lt_one (B_s : ℕ) (hB : 5 ≤ B_s)
