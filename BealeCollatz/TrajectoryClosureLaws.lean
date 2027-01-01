@@ -38,7 +38,8 @@ lemma syracuseOdd_two_pow_mul_sub_one (k m : ℕ) (hk : 2 ≤ k) (hm : Odd m) :
   have hge2 : 1 ≤ 3 * 2 ^ (k - 1) * m := by nlinarith
   have h3x1 : 3 * (2 ^ k * m - 1) + 1 = 2 * (3 * 2 ^ (k - 1) * m - 1) := by
     have hpow_eq : 2 ^ k * m = 2 * (2 ^ (k - 1) * m) := by
-      rw [hk1, pow_succ']; ring
+      conv_lhs => rw [hk1, pow_succ']
+      ring
     zify [hge1, hge2] at hpow_eq ⊢
     linarith
   have hodd_next : Odd (3 * 2 ^ (k - 1) * m - 1) := by
@@ -102,7 +103,7 @@ theorem no_syracuse_one_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
   rw [hodd1] at hspec
   have hnu : 2 ≤ nu2 (3 * x + 1) := by
     by_contra hlt
-    have hle1 : nu2 (3 * x + 1) ≤ 1 := Nat.le_of_not_ge hlt
+    have hle1 : nu2 (3 * x + 1) ≤ 1 := Nat.le_of_lt_succ (Nat.lt_of_not_ge hlt)
     rcases Nat.eq_zero_or_pos (nu2 (3 * x + 1)) with h0 | hpos
     · rw [h0, pow_zero, one_mul] at hspec; linarith
     · have h1 : nu2 (3 * x + 1) = 1 := by linarith
@@ -156,7 +157,7 @@ theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
   have hv_lt : 2 ^ 3 < 2 ^ (v1 + v2) := Nat.lt_of_mul_lt_mul_right hv_gt8
   have hv_ge4 : 4 ≤ v1 + v2 := by
     by_contra hlt
-    have hle3 : v1 + v2 ≤ 3 := Nat.le_of_not_ge hlt
+    have hle3 : v1 + v2 ≤ 3 := Nat.le_of_lt_succ (Nat.lt_of_not_ge hlt)
     have hpow_le : 2 ^ (v1 + v2) ≤ 2 ^ 3 := MultiBlockLinearDrop.two_pow_le_two_pow hle3
     linarith
   have hpow16 : 16 ≤ 2 ^ (v1 + v2) := by
