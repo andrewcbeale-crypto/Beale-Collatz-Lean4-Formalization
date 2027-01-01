@@ -4,7 +4,6 @@ import BealeCollatz.ZeroBaseFloorClosure
 import BealeCollatz.Step38LinearDrop
 import BealeCollatz.Step6Mod1024SurvivorElimination
 import BealeCollatz.MultiBlockLinearDrop
-import BealeCollatz.ZeroCliffShellBridge
 import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.BealeChainingTheorem
 import BealeCollatz.Block19nGeneralization
@@ -21,7 +20,6 @@ import BealeCollatz.BealeMod6nCycleGate
 #print axioms BealeCollatz.Step38LinearDrop.not_ghostSurvives_of_mod_2_pow_63_cumNu2_62
 #print axioms BealeCollatz.Step6Mod1024SurvivorElimination.not_ghostSurvives_of_mod1024_affine_drop
 #print axioms BealeCollatz.MultiBlockLinearDrop.not_ghostSurvives_of_19n_linear_drop
-#print axioms BealeCollatz.ZeroCliffShellBridge.beale_collatz_zero_cliff_crt_shell_closure
 #print axioms BealeCollatz.ConcreteCRTFilter.beale_collatz_concrete_crt_sieve_closure
 #print axioms BealeCollatz.BealeChainingTheorem.syracuseOdd_four_mul_add_one
 #print axioms BealeCollatz.Block19nGeneralization.not_ghostSurvives_of_19n_valuation_quota

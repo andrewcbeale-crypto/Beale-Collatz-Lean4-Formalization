@@ -2,7 +2,7 @@ import BealeCollatz.ValuationInvariance
 
 namespace BealeCollatz.ConcreteSurvivorWiring
 
-open BealeCollatz.TrustedCore
+open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 
 lemma syracuseIter_succ_comm (S n : ℕ) :
     TrustedCore.syracuseIter (S + 1) n = TrustedCore.syracuseOdd (TrustedCore.syracuseIter S n) := by

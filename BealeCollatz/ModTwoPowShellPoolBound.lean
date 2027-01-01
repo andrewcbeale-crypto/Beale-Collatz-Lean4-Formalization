@@ -1,3 +1,4 @@
+import BealeCollatz.ShellDefs
 import BealeCollatz.Block19nGeneralization
 
 namespace BealeCollatz.ModTwoPowShellPoolBound

@@ -1,3 +1,4 @@
+import BealeCollatz.ShellDefs
 import BealeCollatz.SixAdicQuota
 
 namespace BealeCollatz.MonotoneStreakBound

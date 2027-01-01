@@ -2,7 +2,7 @@ import BealeCollatz.ConcreteSurvivorWiring
 
 namespace BealeCollatz.BealeChainingTheorem
 
-open BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
+open BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.ConcreteSurvivorWiring
 
 /-- **Beale Chaining Law 1 (Divisible-by-3 Origin Uniqueness)**:
 No odd Syracuse step can ever land on a multiple of `3`, so `x ≡ 0 (mod 3)`

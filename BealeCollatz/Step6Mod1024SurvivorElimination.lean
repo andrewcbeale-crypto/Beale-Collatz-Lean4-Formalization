@@ -1,7 +1,7 @@
 import BealeCollatz.Mod1024Sieve
 import BealeCollatz.ConcreteSurvivorWiring
 namespace BealeCollatz.Step6Mod1024SurvivorElimination
-open BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
+open BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.ConcreteSurvivorWiring
 theorem mod1024_surviving_odd_fraction_eq_one_eighth :
     (((List.range 512).filter (fun k => !(runMod1024Sieve k).dropped)).length : ℚ) / 512 = 1 / 8 := by
   rw [mod1024_six_step_sieve_counts.2]

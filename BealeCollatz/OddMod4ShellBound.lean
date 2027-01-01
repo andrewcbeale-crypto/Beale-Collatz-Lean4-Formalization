@@ -1,3 +1,4 @@
+import BealeCollatz.ShellDefs
 import BealeCollatz.ConcreteCRTFilter
 
 namespace BealeCollatz.OddMod4ShellBound

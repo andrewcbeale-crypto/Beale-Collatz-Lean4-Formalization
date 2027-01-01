@@ -11,6 +11,7 @@ import BealeCollatz.ModTwoPowShellPoolBound
 import BealeCollatz.MonotoneStreakBound
 import BealeCollatz.MultiBlockLinearDrop
 import BealeCollatz.OddMod4ShellBound
+import BealeCollatz.ShellDefs
 import BealeCollatz.SixAdicQuota
 import BealeCollatz.Step38Defs
 import BealeCollatz.Step38LinearDrop
@@ -21,4 +22,3 @@ import BealeCollatz.ValuationInvariance
 import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ZeroBaseFloorClosure
 import BealeCollatz.ZeroCliffModulusCollapse
-import BealeCollatz.ZeroCliffShellBridge
