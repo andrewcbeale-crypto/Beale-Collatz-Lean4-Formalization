@@ -51,10 +51,18 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
     rw [← hodd]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
-  simp only [Real.cos_zero, mul_one, sub_zero, smul_eq_mul]
-  ring
+  calc (∑ x_1 ∈ Finset.range 9,
+        ((↑(2 * x_1).factorial)⁻¹ * (x - 0) ^ (2 * x_1)) *
+          iteratedDerivWithin (2 * x_1) Real.cos Set.univ 0) +
+      (∑ x_1 ∈ Finset.range 9,
+        ((↑(2 * x_1 + 1).factorial)⁻¹ * (x - 0) ^ (2 * x_1 + 1)) *
+          iteratedDerivWithin (2 * x_1 + 1) Real.cos Set.univ 0)
+    _ = (∑ k ∈ Finset.range 9, (-1 : ℝ) ^ k * x ^ (2 * k) / ↑(2 * k).factorial) + 0 := by
+        refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun k _ => ?_) hodd'
+        rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
+        simp [sub_zero, div_eq_inv_mul, mul_comm, mul_left_comm]
+    _ = ∑ k ∈ Finset.range 9, (-1 : ℝ) ^ k * x ^ (2 * k) / ↑(2 * k).factorial := add_zero _
+
 theorem ratCosTaylor16_neg (t : ℚ) : ratCosTaylor16 (-t) = ratCosTaylor16 t := by
   unfold ratCosTaylor16
   refine Finset.sum_congr rfl fun k _ => ?_
