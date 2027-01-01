@@ -56,7 +56,7 @@ theorem syracuseIter_symbolic_affine (x S : ℕ) (hx : Odd x) :
     have hstep := (syracuseOdd_spec (syracuseIter S x) hodd_S).2
     have hcum : cumNu2 x (S + 1) = cumNu2 x S + nu2 (3 * syracuseIter S x + 1) := by
       simp [cumNu2]
-    rw [hcum, pow_add, mul_assoc, syracuseIter, hstep]
+    rw [hcum, pow_add, mul_assoc, syracuseIter_succ_comm S x, hstep]
     simp only [syracuseAffineConst, pow_succ']
     calc
       2 ^ cumNu2 x S * (3 * syracuseIter S x + 1)
