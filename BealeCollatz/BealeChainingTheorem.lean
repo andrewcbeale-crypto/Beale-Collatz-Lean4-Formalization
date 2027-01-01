@@ -93,29 +93,29 @@ odd predecessor `y` (`syracuseOdd y = x`), proving only `x % 3 = 0` can be a cha
 theorem exists_odd_pred_of_mod_three_ne_zero (x : ℕ) (hx : Odd x) (h3 : x % 3 ≠ 0) :
     ∃ y : ℕ, Odd y ∧ syracuseOdd y = x := by
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hx_ne : x ≠ 0 := (Odd.pos hx).ne'
+  have hnot2 : ¬ 2 ∣ x := by
+    have hmod2 : x % 2 = 1 := Nat.odd_iff.mp hx
+    omega
   by_cases h1 : x % 3 = 1
   · refine ⟨(4 * x - 1) / 3, ?_, ?_⟩
-    · have hmod2 : ((4 * x - 1) / 3) % 2 = 1 := by omega
-      exact Nat.odd_iff.mpr hmod2
+    · exact Nat.odd_iff.mpr (by omega)
     · have hy_eq : 3 * ((4 * x - 1) / 3) + 1 = 2 ^ 2 * x := by omega
-      have hx_ne : x ≠ 0 := Nat.odd_pos.mp hx |>.ne'
       have hnu : nu2 (3 * ((4 * x - 1) / 3) + 1) = 2 := by
         unfold nu2
         rw [hy_eq, if_neg (by positivity), padicValNat.mul (by norm_num) hx_ne,
-            padicValNat.prime_pow 2, padicValNat_of_not_dvd (by omega)]
+            padicValNat.prime_pow 2, padicValNat.eq_zero_of_not_dvd hnot2]
         ring
       unfold syracuseOdd
       rw [hnu, hy_eq]
       exact Nat.mul_div_cancel_left x (by norm_num)
   · refine ⟨(2 * x - 1) / 3, ?_, ?_⟩
-    · have hmod2 : ((2 * x - 1) / 3) % 2 = 1 := by omega
-      exact Nat.odd_iff.mpr hmod2
+    · exact Nat.odd_iff.mpr (by omega)
     · have hy_eq : 3 * ((2 * x - 1) / 3) + 1 = 2 ^ 1 * x := by omega
-      have hx_ne : x ≠ 0 := Nat.odd_pos.mp hx |>.ne'
       have hnu : nu2 (3 * ((2 * x - 1) / 3) + 1) = 1 := by
         unfold nu2
         rw [hy_eq, if_neg (by positivity), padicValNat.mul (by norm_num) hx_ne,
-            padicValNat.prime_pow 1, padicValNat_of_not_dvd (by omega)]
+            padicValNat.prime_pow 1, padicValNat.eq_zero_of_not_dvd hnot2]
         ring
       unfold syracuseOdd
       rw [hnu, hy_eq]
@@ -155,12 +155,8 @@ theorem pow_two_mul_not_reaches_one {x : ℕ} (hx : 1 ≤ x)
       have hpow : 2 ≤ 2 ^ (m + 1) := Nat.le_self_pow (Nat.succ_ne_zero m) 2
       nlinarith
     | succ k =>
-      have heven : (2 ^ (m + 1) * x) % 2 = 0 := by
-        rw [pow_succ, mul_assoc, mul_comm 2, mul_assoc]
-        exact Nat.mul_mod_right 2 _
-      have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by
-        rw [pow_succ, mul_assoc, mul_comm 2, mul_assoc]
-        exact Nat.mul_div_right _ (by norm_num)
+      have heven : (2 ^ (m + 1) * x) % 2 = 0 := by rw [pow_succ]; omega
+      have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by rw [pow_succ]; omega
       simp only [collatzIter, collatzStep, heven, ↓reduceIte, hdiv] at hk
       exact ih ⟨k, hk⟩
 
