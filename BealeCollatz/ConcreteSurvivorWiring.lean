@@ -43,9 +43,11 @@ lemma syracuseIter_affine_le (x S : ℕ) (hx : Odd x) :
           = 3 * (TrustedCore.syracuseIter S x * 2 ^ cumNu2 x S) + 2 ^ cumNu2 x S := by ring
       _ ≤ 3 * (3 ^ S * x + (3 ^ S - 1) * 2 ^ cumNu2 x S) + 2 ^ cumNu2 x S := by linarith
       _ = 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 1) * 2 ^ cumNu2 x S := by ring
-      _ ≤ 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 2) * 2 ^ cumNu2 x S := by nlinarith
+      _ ≤ 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 2) * 2 ^ cumNu2 x S :=
+          Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega)) _
       _ ≤ 3 * 3 ^ S * x + (3 * (3 ^ S - 1) + 2) *
-            (2 ^ cumNu2 x S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1)) := by nlinarith
+            (2 ^ cumNu2 x S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1)) :=
+          Nat.add_le_add_left (Nat.mul_le_mul_left _ hpow_mul) _
 
 private theorem beale_collatzIter_add (a b x : ℕ) :
     TrustedCore.collatzIter (a + b) x = TrustedCore.collatzIter a (TrustedCore.collatzIter b x) :=
