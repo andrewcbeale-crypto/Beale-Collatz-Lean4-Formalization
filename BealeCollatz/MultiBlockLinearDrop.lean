@@ -53,7 +53,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
   have h4 : 2 ≤ 2 ^ n := by
     calc 2 = 2 ^ 1 := by norm_num
       _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
-  have hV_gt : 31 * n < V := by omega
+  have hV_gt : 31 * n < V := by linarith
   have h_pow_n : 2 * 3 ^ (19 * n) < 2 ^ V := by
     calc 2 * 3 ^ (19 * n)
       _ ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
