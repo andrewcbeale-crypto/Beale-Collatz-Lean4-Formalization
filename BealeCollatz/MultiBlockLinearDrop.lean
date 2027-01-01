@@ -60,6 +60,6 @@ theorem not_ghostSurvives_of_19n_linear_drop
     have h5 : 2 * 3 ^ (19 * n) ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
     have h6 : 2 ^ (31 * n) < 2 ^ V := Nat.pow_lt_pow_right (by norm_num) (by omega)
     linarith
-  exact not_ghostSurvives_of_linear_drop_bound x (19 * n) V hx_odd hx_large h_pow_n (by rw [h_aff]; omega)
+  exact not_ghostSurvives_of_linear_drop_bound x (19 * n) V hx_odd hx_large h_pow_n (by rw [h_aff]; exact Nat.add_le_add_right hC _)
 
 end BealeCollatz.MultiBlockLinearDrop
