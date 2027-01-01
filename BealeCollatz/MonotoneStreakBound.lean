@@ -2,6 +2,7 @@ import BealeCollatz.ShellDefs
 import BealeCollatz.SixAdicQuota
 
 namespace BealeCollatz.MonotoneStreakBound
+open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz

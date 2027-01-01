@@ -1,6 +1,7 @@
 import BealeCollatz.ShellDefs
 
 namespace BealeCollatz.MultiBlockLinearDrop
+open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring BealeCollatz.Step38LinearDrop

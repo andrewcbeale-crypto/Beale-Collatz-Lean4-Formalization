@@ -3,6 +3,7 @@ import BealeCollatz.ValuationPathInjection
 import BealeCollatz.ZeroCliffModulusCollapse
 
 namespace BealeCollatz.BealeFiniteFuelPincer
+open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge

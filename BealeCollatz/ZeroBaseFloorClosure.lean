@@ -4,6 +4,7 @@ import BealeCollatz.ConcreteSurvivorWiring
 
 namespace BealeCollatz.ZeroBaseFloorClosure
 
+open Classical
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.ConcreteSurvivorWiring
 
 /-- **Base Case (
@@ -19,6 +20,23 @@ lemma even_drops_below (n : ℕ) (hn : 2 ≤ n) (heven : n % 2 = 0) :
     ∃ m : ℕ, m < n ∧ 1 ≤ m ∧ ∃ j : ℕ, collatzIter j n = m := by
   refine ⟨n / 2, by omega, by omega, 1, ?_⟩
   simp [collatzIter, collatz, heven]
+
+/-- **Odd Non-Ghost Descent (
+ ≥ 3, odd, ¬ oddGhostSurvives n)**:
+If 
+ ≥ 3 is odd and not a ghost number, some Syracuse iterate syracuseIter s n < n,
+which lifts directly to a collatzIter step into [1, n). -/
+lemma odd_non_ghost_drops_below (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n)
+    (hng : ¬ oddGhostSurvives n) :
+    ∃ m : ℕ, m < n ∧ 1 ≤ m ∧ ∃ j : ℕ, collatzIter j n = m := by
+  have hex : ∃ s : ℕ, syracuseIter s n < n := by
+    by_contra hall
+    push_neg at hall
+    exact hng ⟨hn, hodd, hall⟩
+  obtain ⟨s, hs⟩ := hex
+  obtain ⟨j, hj⟩ := syracuseIter_eq_collatzIter_of_odd s n hodd
+  have hpos : 1 ≤ syracuseIter s n := (Odd.pos (odd_syracuseIter s n hodd))
+  exact ⟨syracuseIter s n, hs, hpos, j, hj.symm⟩
 
 /-- **Every 
  ≥ 2 belongs to dyadicShell (Nat.log2 n + 1) with 2 ≤ B_s (1 → ∞)**. -/
@@ -67,7 +85,7 @@ theorem beale_collatz_zero_base_floor_closure
         have hng : ¬ oddGhostSurvives n :=
           not_oddGhostSurvives_of_rawSurvivorCount_eq_zero _ n hmem (h_no_ghosts _ hBs)
         obtain ⟨m, hmlt, hmpos, j, hj⟩ :=
-          not_oddGhostSurvives_imp_collatz_drops_below n (by omega) hodd hng
+          odd_non_ghost_drops_below n (by omega) hodd hng
         obtain ⟨k, hk⟩ := ih m hmlt hmpos
         exact ⟨k + j, by rw [trusted_collatzIter_add, hj, hk]⟩
 

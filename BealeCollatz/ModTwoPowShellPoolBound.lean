@@ -2,6 +2,7 @@ import BealeCollatz.ShellDefs
 import BealeCollatz.Block19nGeneralization
 
 namespace BealeCollatz.ModTwoPowShellPoolBound
+open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.ShellMeasureBridge BealeCollatz.ConcreteCRTFilter

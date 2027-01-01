@@ -3,6 +3,7 @@ import BealeCollatz.ConcreteCRTFilter
 import BealeCollatz.BealeChainingTheorem
 
 namespace BealeCollatz.Block19nGeneralization
+open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ShellMeasureBridge

@@ -2,6 +2,7 @@ import BealeCollatz.ShellDefs
 import BealeCollatz.ValuationInvariance
 
 namespace BealeCollatz.ConcreteSurvivorWiring
+open Classical
 open BealeCollatz.ShellDefs
 
 open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
