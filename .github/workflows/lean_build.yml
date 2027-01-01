@@ -1,4 +1,4 @@
-name: Lean 4 Build & Purist Kernel Audit
+﻿name: Lean 4 Build & Purist Kernel Audit
 on:
   push:
     branches: [ main, cert-fix ]
@@ -44,7 +44,7 @@ jobs:
           ulimit -s unlimited
           lake exe cache get
           rm -rf .lake/build/lib/lean/BealeCollatz* .lake/build/ir/BealeCollatz*
-          lake build BealeCollatz BealeCollatz.FinalSpectralClosureBridge BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
+          lake build BealeCollatz BealeCollatz.ZeroBaseFloorClosure BealeCollatz.PuristAudit 2>&1 | tee build_report.txt
           lake env lean BealeCollatz/PuristAudit.lean 2>&1 | tee -a build_report.txt
       - name: Save Lean Build Artifacts
         if: always()
@@ -64,5 +64,5 @@ jobs:
           echo "SUCCESS: 0 sorryAx, 0 native_decide, 0 custom axioms, SHA256 manifest verified."
       - name: Independent External Kernel Replay (lean4checker)
         run: |
-          lake exe lean4checker BealeCollatz.FinalSpectralClosureBridge
-          lake exe lean4checker BealeCollatz.GlobalClosureStatement
+          lake exe lean4checker BealeCollatz.ZeroBaseFloorClosure
+          lake exe lean4checker BealeCollatz.ConcreteCRTFilter
