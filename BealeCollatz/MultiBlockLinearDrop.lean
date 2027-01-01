@@ -59,7 +59,7 @@ theorem syracuseIter_lt_of_two_mul_three_pow_lt
       _ ≤ 3 ^ S * n + n * d := Nat.add_le_add_left hmul_d _
       _ = n * d + 3 ^ S * n := Nat.add_comm _ _
       _ = d * n + 3 ^ S * n := by rw [Nat.mul_comm n d]
-      _ = (3 ^ S + d) * n := by rw [Nat.add_comm d, ← Nat.add_mul]
+      _ = (3 ^ S + d) * n := by ring
       _ = 2 ^ Q * n := by rw [← hd]
   exact not_lt_of_ge hcomb hstrict
 
