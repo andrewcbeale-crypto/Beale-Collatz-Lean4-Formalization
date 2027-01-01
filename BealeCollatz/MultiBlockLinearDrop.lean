@@ -1,10 +1,12 @@
+import BealeCollatz.Theorem115a
+import BealeCollatz.ValuationPathInjection
 import BealeCollatz.Definitions
 import BealeCollatz.ConcreteSurvivorWiring
 import BealeCollatz.ShellDefs
 
 namespace BealeCollatz.MultiBlockLinearDrop
 
-open BealeCollatz BealeCollatz.ConcreteSurvivorWiring
+open BealeCollatz BealeCollatz.ConcreteSurvivorWiring BealeCollatz.Theorem115a BealeCollatz.ValuationPathInjection
 open Classical
 open BealeCollatz.ShellDefs
 
