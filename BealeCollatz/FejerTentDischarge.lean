@@ -38,7 +38,8 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
           have h_in : ∑ m ∈ Finset.range 200, (((Finset.range 200).filter (fun n => m ≠ n)).card : ℝ) * ((1 : ℝ) / 2) =
               ∑ m ∈ Finset.range 200, (199 : ℝ) * ((1 : ℝ) / 2) := by
             refine Finset.sum_congr rfl fun m hm => by rw [h_card m hm]
-          rw [h_in, Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; norm_num
+            rw [h_in, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+            norm_cast
       _ ≤ ∑ m ∈ Finset.range 200, ∑ n ∈ (Finset.range 200).filter (fun n => m ≠ n),
             Real.cos (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)) := by
           refine Finset.sum_le_sum fun m hm => Finset.sum_le_sum fun n hn => h_cos_ge_half m hm n hn
