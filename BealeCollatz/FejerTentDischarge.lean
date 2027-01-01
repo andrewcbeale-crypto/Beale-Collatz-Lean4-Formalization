@@ -48,7 +48,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
     norm_num at h_sum_ge ⊢
     linarith
   have h_abs_bounds := abs_lt.mp h_approx
-  have h_rat_real : (1 : ℝ) ≤ (fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by linarith
+  have h_rat_real : (1 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by linarith
   exact_mod_cast h_rat_real
 theorem one_le_fejerRatPoly200_of_oddGhostSurvives {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hsurv : oddGhostSurvives x) : (1 : ℚ) ≤ FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) := by
