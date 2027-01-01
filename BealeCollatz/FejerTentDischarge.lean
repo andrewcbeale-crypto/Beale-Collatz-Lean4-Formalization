@@ -24,7 +24,7 @@ theorem one_le_fejerRatPoly200_of_passes44 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx :
           abs_nonneg (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ))]
     have h_taylor : 1 - (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)) ^ 2 / 2 ≤
           Real.cos (((m : ℝ) - (n : ℝ)) * (FejerShellClosure.driftPhase44Rat B_s x : ℝ)) :=
-        Real.one_sub_sq_div_two_le_cos
+        (Real.one_sub_sq_div_two_le_cos)
       linarith
   have h_sum_ge : (39800 : ℝ) * ((1 : ℝ) / 2) ≤
       ∑ m ∈ Finset.range 200, ∑ n ∈ (Finset.range 200).filter (fun n => m ≠ n),
