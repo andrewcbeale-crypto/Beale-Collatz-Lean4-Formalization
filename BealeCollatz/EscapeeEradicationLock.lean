@@ -6,7 +6,7 @@ namespace BealeCollatz.EscapeeEradicationLock
 
 open BealeCollatz BealeCollatz.TrustedCore BealeCollatz.ConcreteSurvivorWiring
 open BealeCollatz.ConcreteCRTFilter BealeCollatz.BealeChainingTheorem
-open BealeCollatz.Block19nGeneralization BealeCollatz.ConcreteShellWeight
+open BealeCollatz.ShellDefs BealeCollatz.Block19nGeneralization
 
 theorem potential_escapee_complete_lock {x : ℕ} (hx5 : 5 ≤ x) (hsurv : oddGhostSurvives x) :
     x % 4 = 3 ∧
