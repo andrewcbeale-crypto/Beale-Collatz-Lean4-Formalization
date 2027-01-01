@@ -33,3 +33,7 @@ import BealeCollatz.BealeMod6nCycleGate
 #print axioms BealeCollatz.TrajectoryClosureLaws.climbing_streak_lands_mod_four_eq_one
 #print axioms BealeCollatz.TrajectoryClosureLaws.no_syracuse_one_cycle
 #print axioms BealeCollatz.TrajectoryClosureLaws.no_syracuse_two_cycle
+
+#print axioms BealeCollatz.TrajectoryClosureLaws.climbing_streak_sink_strict_drop
+#print axioms BealeCollatz.TrajectoryClosureLaws.bounded_orbit_must_cycle
+#print axioms BealeCollatz.TrajectoryClosureLaws.hover_impossible_loop_or_unbounded_rise

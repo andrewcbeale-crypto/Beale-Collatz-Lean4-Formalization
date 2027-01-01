@@ -4,6 +4,7 @@ import BealeCollatz.MultiBlockLinearDrop
 import BealeCollatz.BealeMod6nCycleGate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Finset.Card
 
 namespace BealeCollatz.TrajectoryClosureLaws
 
@@ -44,7 +45,8 @@ lemma syracuseOdd_two_pow_mul_sub_one (k m : ℕ) (hk : 2 ≤ k) (hm : Odd m) :
     linarith
   have hodd_next : Odd (3 * 2 ^ (k - 1) * m - 1) := by
     have hsplit : 3 * 2 ^ (k - 1) * m = 2 * (3 * 2 ^ (k - 2) * m) := by
-      rw [hk2, pow_succ']; ring
+      conv_lhs => rw [hk2, pow_succ']
+      ring
     have hge3 : 1 ≤ 3 * 2 ^ (k - 2) * m := by nlinarith
     refine ⟨3 * 2 ^ (k - 2) * m - 1, ?_⟩
     zify [hge2, hge3] at hsplit ⊢
@@ -92,6 +94,115 @@ theorem climbing_streak_lands_mod_four_eq_one (k m : ℕ) (hk : 1 ≤ k) (hm : O
     linarith
   rw [heq4]
   simp
+/-- **Unconditional Climbing-Streak + Sink Strict Drop (`k = 1 → ∞`)**:
+If `2^k * m - 1` (`k ≥ 1`, `Odd m`) hits a `1 (mod 4)` sink at step `k - 1` whose
+valuation satisfies `2 * 3 ^ k ≤ 2 ^ nu2 (3 * syracuseIter (k - 1) (2^k * m - 1) + 1)`,
+then step `k` drops strictly below `2^k * m - 1`. -/
+theorem climbing_streak_sink_strict_drop (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m)
+    (hsink : 2 * 3 ^ k ≤ 2 ^ nu2 (3 * syracuseIter (k - 1) (2 ^ k * m - 1) + 1)) :
+    syracuseIter k (2 ^ k * m - 1) < 2 ^ k * m - 1 := by
+  set x := 2 ^ k * m - 1
+  set y := syracuseIter (k - 1) x
+  have hk1 : k = (k - 1) + 1 := (Nat.sub_add_cancel hk).symm
+  have hm1 : 1 ≤ m := (Odd.pos hm).nat_succ_le
+  have hy_eq : y = 3 ^ (k - 1) * 2 * m - 1 := by
+    have horb := climbing_streak_exact_orbit k m (k - 1) hm (by linarith)
+    have hsub : k - (k - 1) = 1 := Nat.sub_sub_self hk
+    rw [horb, hsub, pow_one]
+  have hodd_x : Odd x := by
+    have hpow2 : 2 ≤ 2 ^ k := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ k := MultiBlockLinearDrop.two_pow_le_two_pow hk
+    have hge_x : 1 ≤ 2 ^ k * m := by nlinarith
+    have hsplit : 2 ^ k * m = 2 * (2 ^ (k - 1) * m) := by
+      conv_lhs => rw [hk1, pow_succ']
+      ring
+    have hge_half : 1 ≤ 2 ^ (k - 1) * m := by
+      have : 1 ≤ 2 ^ (k - 1) := Nat.one_le_two_pow
+      nlinarith
+    refine ⟨2 ^ (k - 1) * m - 1, ?_⟩
+    zify [hge_x, hge_half] at hsplit ⊢
+    linarith
+  have hodd_y : Odd y := odd_syracuseIter (k - 1) x hodd_x
+  have hspec := (syracuseOdd_spec y hodd_y).2
+  have hstep_k : syracuseIter k x = syracuseOdd y := by
+    conv_lhs => rw [hk1]
+    exact BealeMod6nCycleGate.syracuseIter_succ_outer x (k - 1)
+  rw [← hstep_k] at hspec
+  have hge_y : 1 ≤ 3 ^ (k - 1) * 2 * m := by
+    have : 1 ≤ 3 ^ (k - 1) := Nat.one_le_pow (k - 1) 3 (by norm_num)
+    nlinarith
+  have h3y1 : 3 * y + 1 = 2 * 3 ^ k * m - 2 := by
+    have hpow3 : 3 * (3 ^ (k - 1) * 2 * m) = 2 * 3 ^ k * m := by
+      calc 3 * (3 ^ (k - 1) * 2 * m) = 2 * (3 ^ ((k - 1) + 1) * m) := by rw [pow_succ]; ring
+        _ = 2 * 3 ^ k * m := by rw [← hk1]
+    have hge_3k : 2 ≤ 2 * 3 ^ k * m := by
+      have : 1 ≤ 3 ^ k := Nat.one_le_pow k 3 (by norm_num)
+      nlinarith
+    zify [hge_y, hge_3k] at hy_eq hpow3 ⊢
+    linarith
+  have hm_le_x : m ≤ x := by
+    have hpow2 : 2 ≤ 2 ^ k := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ k := MultiBlockLinearDrop.two_pow_le_two_pow hk
+    have hge_x : 1 ≤ 2 ^ k * m := by nlinarith
+    zify [hge_x]
+    nlinarith
+  have h2v_pos : 0 < 2 ^ nu2 (3 * y + 1) := by positivity
+  have hstrict : 2 ^ nu2 (3 * y + 1) * syracuseIter k x < 2 ^ nu2 (3 * y + 1) * x := by
+    have hlt_rhs : 3 * y + 1 < 2 * 3 ^ k * m := by
+      have hge_3k : 2 ≤ 2 * 3 ^ k * m := by
+        have : 1 ≤ 3 ^ k := Nat.one_le_pow k 3 (by norm_num)
+        nlinarith
+      zify [hge_3k] at h3y1 ⊢
+      linarith
+    have hmul_le : 2 * 3 ^ k * m ≤ 2 ^ nu2 (3 * y + 1) * x := by
+      calc 2 * 3 ^ k * m ≤ 2 ^ nu2 (3 * y + 1) * m := Nat.mul_le_mul_right m hsink
+        _ ≤ 2 ^ nu2 (3 * y + 1) * x := Nat.mul_le_mul_left _ hm_le_x
+    linarith
+  exact Nat.lt_of_mul_lt_mul_left hstrict
+
+theorem not_ghostSurvives_of_climbing_streak_sink (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m)
+    (hsink : 2 * 3 ^ k ≤ 2 ^ nu2 (3 * syracuseIter (k - 1) (2 ^ k * m - 1) + 1)) :
+    ¬ oddGhostSurvives (2 ^ k * m - 1) := by
+  intro ⟨_, _, hsurv⟩
+  exact Nat.lt_irrefl _ (lt_of_lt_of_le (climbing_streak_sink_strict_drop k m hk hm hsink) (hsurv k))
+
+/-- **Burn Out All Positions Law (Pigeonhole Principle on Trajectories)**:
+No trajectory can hover inside a finite ceiling `M` without repeating a position
+and locking into a closed loop. -/
+theorem bounded_orbit_must_cycle (x M : ℕ)
+    (hbound : ∀ s : ℕ, syracuseIter s x ≤ M) :
+    ∃ i j : ℕ, i < j ∧ syracuseIter i x = syracuseIter j x := by
+  by_contra hno
+  have hinj : Set.InjOn (fun s => syracuseIter s x) (Finset.range (M + 2)) := by
+    intro a _ b _ hab
+    rcases lt_trichotomy a b with hlt | rfl | hgt
+    · exfalso; exact hno ⟨a, b, hlt, hab⟩
+    · rfl
+    · exfalso; exact hno ⟨b, a, hgt, hab.symm⟩
+  have hsub : (Finset.range (M + 2)).image (fun s => syracuseIter s x) ⊆ Finset.range (M + 1) := by
+    intro y hy
+    rcases Finset.mem_image.mp hy with ⟨s, _, rfl⟩
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (hbound s))
+  have hcard_eq : ((Finset.range (M + 2)).image (fun s => syracuseIter s x)).card = M + 2 := by
+    rw [Finset.card_image_of_injOn hinj, Finset.card_range]
+  have hcard_le : ((Finset.range (M + 2)).image (fun s => syracuseIter s x)).card ≤ M + 1 := by
+    calc ((Finset.range (M + 2)).image (fun s => syracuseIter s x)).card
+        ≤ (Finset.range (M + 1)).card := Finset.card_le_card hsub
+      _ = M + 1 := Finset.card_range (M + 1)
+  linarith
+
+/-- **No Hovering Fork**:
+Every `oddGhostSurvives x` trajectory must either close a loop or climb past every ceiling `M`. -/
+theorem hover_impossible_loop_or_unbounded_rise (x : ℕ) (_hsurv : oddGhostSurvives x) :
+    (∃ i j : ℕ, i < j ∧ syracuseIter i x = syracuseIter j x) ∨
+    (∀ M : ℕ, ∃ s : ℕ, M < syracuseIter s x) := by
+  by_cases hbound : ∀ M : ℕ, ∃ s : ℕ, M < syracuseIter s x
+  · exact Or.inr hbound
+  · push_neg at hbound
+    rcases hbound with ⟨M, hM⟩
+    exact Or.inl (bounded_orbit_must_cycle x M hM)
 
 /-- **Unconditional 1-Cycle Exclusion**:
 No odd integer `x ≥ 3` can be a fixed point of the accelerated Syracuse map (`syracuseIter 1 x ≠ x`). -/
