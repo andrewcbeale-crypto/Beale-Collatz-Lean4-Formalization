@@ -12,8 +12,8 @@ private lemma step38_syracuseIter_succ_comm (S n : ℕ) :
   | succ S ih =>
     change TrustedCore.syracuseIter (S + 1) (TrustedCore.syracuseOdd n) =
       TrustedCore.syracuseOdd (TrustedCore.syracuseIter (S + 1) n)
-    rw [ih (TrustedCore.syracuseOdd n), ih n]
-    rfl
+    rw [ih (TrustedCore.syracuseOdd n)]
+    exact congrArg TrustedCore.syracuseOdd (ih n)
 
 lemma odd_syracuseIter (S n : ℕ) (hn : Odd n) : Odd (TrustedCore.syracuseIter S n) := by
   induction S with
