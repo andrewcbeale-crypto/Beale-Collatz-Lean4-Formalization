@@ -50,19 +50,36 @@ theorem taylorWithinEval_cos_17 (x : ℝ) :
   rw [iteratedDerivWithin_univ, iteratedDeriv_cos_even]
   simp only [Real.cos_zero, mul_one, sub_zero, smul_eq_mul]
   ring
+theorem ratCosTaylor16_neg (t : ℚ) : ratCosTaylor16 (-t) = ratCosTaylor16 t := by
+  unfold ratCosTaylor16
+  refine Finset.sum_congr rfl fun k _ => ?_
+  push_cast
+  ring
+
 theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
+
     |Real.cos (t : ℝ) - (ratCosTaylor16 t : ℝ)| ≤ (1 : ℝ) / 10 ^ 15 := by
-  have h_eq : (ratCosTaylor16 t : ℝ) = taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) := by
+  wlog ht_nonneg : 0 ≤ t generalizing t
+  · have h_neg : 0 ≤ -t := by linarith [not_le.mp ht_nonneg]
+    have h_abs_neg : |((-t : ℚ) : ℝ)| ≤ 1 := by push_cast; rwa [abs_neg]
+    have h_res := this (-t) h_abs_neg h_neg
+    have h_cos : Real.cos ((-t : ℚ) : ℝ) = Real.cos (t : ℝ) := by push_cast; exact Real.cos_neg _
+    rw [h_cos, ratCosTaylor16_neg] at h_res
+    exact h_res
+  rcases eq_or_lt_of_le ht_nonneg with rfl | ht_pos_q
+  · simp [ratCosTaylor16]
+  · have ht_pos : (0 : ℝ) < (t : ℝ) := Rat.cast_pos.mpr ht_pos_q
     rw [taylorWithinEval_cos_17]
-    unfold ratCosTaylor16
-    push_cast
-    rfl
-  rw [h_eq]
-  rcases lt_trichotomy (t : ℝ) 0 with ht_neg | ht_zero | ht_pos
-  · obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17) ht_neg Real.contDiff_cos.contDiffOn
+    obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17)
+      (f := Real.cos) (x := (t : ℝ)) (x₀ := 0) ht_pos
+      (Real.contDiff_cos.contDiffOn) (fun y _ => Real.differentiableAt_cos.differentiableWithinAt)
+    have h_eq_univ : taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ) =
+        taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ) :=
+      taylorWithinEval_eq _ (Set.mem_Icc.mpr ⟨le_rfl, ht_pos.le⟩) (uniqueDiffOn_Icc ht_pos) Real.contDiff_cos.contDiffOn
     have h_deriv : |iteratedDeriv (17 + 1) Real.cos x'| ≤ 1 := by
-      have h18 : 17 + 1 = 2 * 9 := rfl
-      rw [h18, iteratedDeriv_cos_even, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
+      have h18 : 17 + 1 = 2 * 9 := by norm_num
+      rw [h18, iteratedDeriv_cos_even]
+      simp only [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
       exact Real.abs_cos_le_one x'
     have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
       rw [sub_zero]
@@ -71,29 +88,13 @@ theorem abs_cos_sub_ratCosTaylor16_le (t : ℚ) (ht : |(t : ℝ)| ≤ 1) :
         _ = 1 := by norm_num
     have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
     calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
-      _ ≤ |iteratedDeriv (17 + 1) Real.cos x' * ((t : ℝ) - 0) ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)| := hx'_bound
+      _ = |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 (Set.Icc 0 (t : ℝ)) 0 (t : ℝ)| := by rw [h_eq_univ]
+      _ = |iteratedDeriv (17 + 1) Real.cos x' * ((t : ℝ) - 0) ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)| := congrArg abs hx'_bound
       _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
           rw [abs_div, abs_mul, abs_pow, Nat.abs_cast]
       _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
       _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
-  · simp [ht_zero, taylorWithinEval_cos_17]
-  · obtain ⟨x', _, hx'_bound⟩ := taylor_mean_remainder_lagrange_iteratedDeriv (n := 17) ht_pos Real.contDiff_cos.contDiffOn
-    have h_deriv : |iteratedDeriv (17 + 1) Real.cos x'| ≤ 1 := by
-      have h18 : 17 + 1 = 2 * 9 := rfl
-      rw [h18, iteratedDeriv_cos_even, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
-      exact Real.abs_cos_le_one x'
-    have h_num : |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) ≤ 1 := by
-      rw [sub_zero]
-      calc |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ)| ^ 18
-        _ ≤ 1 * 1 := mul_le_mul h_deriv (pow_le_one₀ (abs_nonneg _) ht) (pow_nonneg (abs_nonneg _) 18) zero_le_one
-        _ = 1 := by norm_num
-    have h_fac : (0 : ℝ) < (Nat.factorial (17 + 1) : ℝ) := by positivity
-    calc |Real.cos (t : ℝ) - taylorWithinEval Real.cos 17 Set.univ 0 (t : ℝ)|
-      _ ≤ |iteratedDeriv (17 + 1) Real.cos x' * ((t : ℝ) - 0) ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ)| := hx'_bound
-      _ = |iteratedDeriv (17 + 1) Real.cos x'| * |(t : ℝ) - 0| ^ (17 + 1) / (Nat.factorial (17 + 1) : ℝ) := by
-          rw [abs_div, abs_mul, abs_pow, Nat.abs_cast]
-      _ ≤ 1 / (Nat.factorial 18 : ℝ) := div_le_div_of_nonneg_right h_num h_fac.le
-      _ ≤ (1 : ℝ) / 10 ^ 15 := by norm_num [Nat.factorial]
+
 theorem passes44_cumNu2_le_70 {B_s x : ℕ} (hB : 72 ≤ B_s) (hx : x ∈ dyadicShell B_s)
     (hpass : passes44StepCeiling x = true) : cumNu2 x 44 ≤ 70 := by
   have hx_low : 2 ^ 71 ≤ x := by
