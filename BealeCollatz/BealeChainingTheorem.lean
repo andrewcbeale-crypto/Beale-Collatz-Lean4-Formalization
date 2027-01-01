@@ -154,8 +154,7 @@ theorem pow_two_mul_not_reaches_one {x : ℕ} (hx : 1 ≤ x)
     | succ k =>
       have hpow : 2 ^ (m + 1) = 2 * 2 ^ m := pow_succ' 2 m
       have heven : (2 ^ (m + 1) * x) % 2 = 0 := by omega
-      have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by omega
+      have hdiv : 2 ^ (m + 1) * x / 2 = 2 ^ m * x := by
+        rw [hpow, mul_assoc]
+        exact Nat.mul_div_right (2 ^ m * x) (by norm_num)
       simp only [collatzIter, collatz, heven, ite_true, hdiv] at hk
-      exact ih ⟨k, hk⟩
-
-end BealeCollatz.BealeChainingTheorem
