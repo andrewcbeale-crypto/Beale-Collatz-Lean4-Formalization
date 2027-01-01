@@ -1,11 +1,10 @@
 import BealeCollatz.TrustedCore
 import BealeCollatz.ShellDefs
-import BealeCollatz.ConcreteSurvivorWiring
 
 namespace BealeCollatz.ZeroBaseFloorClosure
 
 open Classical
-open BealeCollatz.TrustedCore BealeCollatz.ShellDefs BealeCollatz.ConcreteSurvivorWiring
+open BealeCollatz.TrustedCore BealeCollatz.ShellDefs
 
 /-- **Base Case (
  = 1)**: collatzIter 0 1 = 1. -/
@@ -21,6 +20,48 @@ lemma even_drops_below (n : ℕ) (hn : 2 ≤ n) (heven : n % 2 = 0) :
   refine ⟨n / 2, by omega, by omega, 1, ?_⟩
   simp [collatzIter, collatz, heven]
 
+/-- Repeatedly dividing 2^m * q by 2 for m steps of collatzIter yields q. -/
+lemma collatzIter_pow_two_mul (m q : ℕ) :
+    collatzIter m (2 ^ m * q) = q := by
+  induction m with
+  | zero => simp [collatzIter]
+  | succ m ih =>
+    have hpow : 2 ^ (m + 1) = 2 * 2 ^ m := pow_succ' 2 m
+    have heven : (2 ^ (m + 1) * q) % 2 = 0 := by
+      rw [hpow, mul_assoc]
+      exact Nat.mul_mod_right 2 (2 ^ m * q)
+    have hdiv : 2 ^ (m + 1) * q / 2 = 2 ^ m * q := by
+      rw [hpow, mul_assoc]
+      exact Nat.mul_div_right (2 ^ m * q) (by norm_num)
+    simp only [collatzIter, collatz, heven, ite_true, hdiv]
+    exact ih
+
+/-- Every single accelerated syracuseOdd y step equals collatzIter (nu2 (3 * y + 1) + 1) y. -/
+lemma syracuseOdd_eq_collatzIter (y : ℕ) (hy : Odd y) :
+    ∃ j : ℕ, collatzIter j y = syracuseOdd y := by
+  refine ⟨nu2 (3 * y + 1) + 1, ?_⟩
+  have hodd_mod : y % 2 ≠ 0 := by
+    have := Nat.odd_iff.mp hy
+    omega
+  have hspec : 2 ^ nu2 (3 * y + 1) * syracuseOdd y = 3 * y + 1 := (syracuseOdd_spec y hy).2
+  rw [trusted_collatzIter_add]
+  have h1 : collatzIter 1 y = 3 * y + 1 := by
+    simp [collatzIter, collatz, hodd_mod]
+  rw [h1, ← hspec]
+  exact collatzIter_pow_two_mul (nu2 (3 * y + 1)) (syracuseOdd y)
+
+/-- Every s-step accelerated Syracuse iterate syracuseIter s y equals collatzIter j y for some j. -/
+lemma syracuseIter_eq_collatzIter (s y : ℕ) (hy : Odd y) :
+    ∃ j : ℕ, collatzIter j y = syracuseIter s y := by
+  induction s with
+  | zero => exact ⟨0, rfl⟩
+  | succ s ih =>
+    obtain ⟨j₁, hj₁⟩ := ih
+    have hodd_s : Odd (syracuseIter s y) := odd_syracuseIter s y hy
+    obtain ⟨j₂, hj₂⟩ := syracuseOdd_eq_collatzIter (syracuseIter s y) hodd_s
+    refine ⟨j₂ + j₁, ?_⟩
+    rw [trusted_collatzIter_add, hj₁, hj₂, syracuseIter_succ_comm]
+
 /-- **Odd Non-Ghost Descent (
  ≥ 3, odd, ¬ oddGhostSurvives n)**:
 If 
@@ -34,9 +75,9 @@ lemma odd_non_ghost_drops_below (n : ℕ) (hn : 3 ≤ n) (hodd : Odd n)
     push_neg at hall
     exact hng ⟨hn, hodd, hall⟩
   obtain ⟨s, hs⟩ := hex
-  obtain ⟨j, hj⟩ := syracuseIter_eq_collatzIter_of_odd s n hodd
-  have hpos : 1 ≤ syracuseIter s n := (Odd.pos (odd_syracuseIter s n hodd))
-  exact ⟨syracuseIter s n, hs, hpos, j, hj.symm⟩
+  obtain ⟨j, hj⟩ := syracuseIter_eq_collatzIter s n hodd
+  have hpos : 1 ≤ syracuseIter s n := Odd.pos (odd_syracuseIter s n hodd)
+  exact ⟨syracuseIter s n, hs, hpos, j, hj⟩
 
 /-- **Every 
  ≥ 2 belongs to dyadicShell (Nat.log2 n + 1) with 2 ≤ B_s (1 → ∞)**. -/
