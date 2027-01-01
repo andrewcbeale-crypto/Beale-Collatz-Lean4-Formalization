@@ -36,6 +36,7 @@ lemma syracuseIter_affine_le (x S : ℕ) (hx : Odd x) :
         2 ^ cumNu2 x S * 2 ^ TrustedCore.nu2 (3 * TrustedCore.syracuseIter S x + 1) :=
       Nat.le_mul_of_pos_right _ (by positivity)
     have h3pow : 3 ^ (S + 1) = 3 * 3 ^ S := pow_succ' 3 S
+    have h3pos : 1 ≤ 3 ^ S := Nat.one_le_pow S 3 (by norm_num)
     have h3succ : 3 ^ (S + 1) - 1 = 3 * (3 ^ S - 1) + 2 := by omega
     rw [h3succ, h3pow]
     calc
