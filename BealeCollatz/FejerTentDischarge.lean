@@ -71,16 +71,11 @@ theorem beale_collatz_step9b_tent_free_closure
     (hs : ∀ B_s : ℕ, 72 ≤ B_s → 1 / 11 ≤ s_inv B_s)
     (h_trunc : ∀ B_s : ℕ, 72 ≤ B_s → |R_trunc B_s| ≤ 3 / 1000) :
     TrustedCore.GlobalConvergenceStatement := by
-  refine beale_collatz_step9a_wave_unified_closure E_diag E_cross r k h_barina
-    (fun B_s hB x hx hpass => ?_) h_shell_decomp hk h_diag_decomp
-    (WeylCarryGeometricBound.weyl_cross_envelope_of_sin_floor W_env R_trunc E_cross H s_inv h_weyl h_geom hH hs h_trunc)
-  have h1 : 2 * (1 - |driftShiftReal B_s x| / driftWindowReal B_s x) ≤ 2 := by
-    have hd : 0 ≤ |driftShiftReal B_s x| / driftWindowReal B_s x := div_nonneg (abs_nonneg _) (driftWindowReal_pos B_s x).le
-    linarith
-  have h2 : (2 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by
-    have hq : (1 : ℝ) ≤ (FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) : ℝ) := by
-      exact_mod_cast one_le_fejerRatPoly200_of_passes44 hB hx hpass
-    linarith
-  exact le_trans h1 h2
-
+  exact global_collatz_convergence_of_fejer_weyl h_barina oddGhostSurvives not_oddGhostSurvives_descends
+    (fun B_s hB => { mainTerm := (286 : ℚ) / 10 ^ 13, errorTerm := (∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x)) - (286 : ℚ) / 10 ^ 13, h_nonneg_main := by positivity, h_majorant := by have hsum := rawSurvivorCount_le_weight_sum B_s oddGhostSurvives (fun x => FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x)) (fun x _ => FejerRationalPolynomial.fejerRatPoly_nonneg 200 (FejerShellClosure.driftPhase44Rat B_s x)) (fun x hx hsurv => one_le_fejerRatPoly200_of_oddGhostSurvives hB hx hsurv); linarith })
+    (fun b => E_diag b + E_cross b) E_diag E_cross (fun _ => 11 / 201) (fun _ => 0) (fun _ => 200) 11 (fun _ _ => le_rfl)
+    (fun B_s hB => by have h_upper := h_shell_decomp B_s hB; have h_nonneg : 0 ≤ ∑ x ∈ dyadicShell B_s, FejerRationalPolynomial.fejerRatPoly 200 (FejerShellClosure.driftPhase44Rat B_s x) := Finset.sum_nonneg fun x _ => FejerRationalPolynomial.fejerRatPoly_nonneg 200 (FejerShellClosure.driftPhase44Rat B_s x); rw [abs_sub_le_iff]; constructor; · linarith; · have h_abs_nn : 0 ≤ |E_diag B_s + E_cross B_s| := abs_nonneg _; linarith)
+    (fun _ _ => rfl) (fun B_s hB => DiagonalShellClosure.diagonal_shell_bound_of_partition (E_diag B_s) (r B_s) (k B_s) (hk B_s hB) (h_diag_decomp B_s hB))
+    (fun B_s hB => by simpa using WeylCarryGeometricBound.weyl_cross_envelope_of_sin_floor W_env R_trunc E_cross H s_inv h_weyl h_geom hH hs h_trunc B_s hB)
+    (fun _ _ => by norm_num) (fun _ _ => le_rfl) (by norm_num) le_rfl (fun _ _ => by norm_num)
 end BealeCollatz.FejerTentDischarge
