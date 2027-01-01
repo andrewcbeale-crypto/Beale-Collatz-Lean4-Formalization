@@ -62,7 +62,7 @@ theorem not_ghostSurvives_of_19n_linear_drop
   have h_pow19 : 2 * 3 ^ 19 < 2 ^ 31 := by norm_num
   have h4 : 2 ≤ 2 ^ n := by
     calc 2 = 2 ^ 1 := by norm_num
-      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
+      _ ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num : 0 < 2) hn
   have h_pow_n : 2 * 3 ^ (19 * n) < 2 ^ V := by
     calc 2 * 3 ^ (19 * n)
       _ ≤ 2 ^ n * 3 ^ (19 * n) := Nat.mul_le_mul_right _ h4
