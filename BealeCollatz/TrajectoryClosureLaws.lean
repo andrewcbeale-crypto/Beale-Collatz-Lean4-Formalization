@@ -414,8 +414,10 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
           · exact h2
         have h4 : 4 ≤ 2 ^ v1 := MultiBlockLinearDrop.two_pow_le_two_pow hv2
         rcases hy with ⟨q, rfl⟩
-        have : 4 * (2 * q + 1) ≤ 2 ^ v1 * (2 * q + 1) := Nat.mul_le_mul_right _ h4
-        rcases le_or_gt q 3 with hq3 | hq4 <;> linarith
+        have hq_le3 : q ≤ 3 := by
+          have hmul4 : 4 * (2 * q + 1) ≤ 2 ^ v1 * (2 * q + 1) := Nat.mul_le_mul_right _ h4
+          linarith only [heq1, hmul4]
+        interval_cases q <;> norm_num at heq1
       rw [hv1_1, pow_one] at heq1
       have hy17 : y = 17 := by linarith
       rw [hy17] at heq2; norm_num at heq2
