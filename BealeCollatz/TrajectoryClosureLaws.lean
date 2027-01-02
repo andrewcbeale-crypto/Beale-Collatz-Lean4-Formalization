@@ -209,7 +209,7 @@ theorem hover_impossible_loop_or_unbounded_rise (x : ℕ) (_hsurv : oddGhostSurv
 
 /-- **Unconditional 1-Cycle Exclusion**:
 No odd integer `x ≥ 3` can be a fixed point of the accelerated Syracuse map (`syracuseIter 1 x ≠ x`). -/
-theorem no_syracuse_one_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
+theorem no_syracuse_one_cycle (x : ℕ) (hx : Odd x) (_hx3 : 3 ≤ x) :
     syracuseIter 1 x ≠ x := by
   intro hcyc
   have hspec := (syracuseOdd_spec x hx).2
@@ -229,7 +229,7 @@ theorem no_syracuse_one_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
 
 /-- **Unconditional 2-Cycle Exclusion**:
 No odd integer `x ≥ 3` can return to `x` in 2 accelerated Syracuse steps (`syracuseIter 2 x ≠ x`). -/
-theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
+theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (_hx3 : 3 ≤ x) :
     syracuseIter 2 x ≠ x := by
   intro hcyc
   set y := syracuseOdd x
@@ -435,11 +435,11 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
           have hdvd5 : 5 ∣ 34 := ⟨2 ^ v1, by rw [mul_comm]; exact heq1.symm⟩
           have hnot5 : ¬ (5 ∣ 34) := by decide
           exact False.elim (hnot5 hdvd5)
-        · rcases le_or_gt v1 2 with hv1_2 | hv1_3
-          · have h4_ub : 2 ^ v1 ≤ 4 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_2
-            linarith only [heq1, h4_ub]
-          · have h8_lb : 8 ≤ 2 ^ v1 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_3
-            linarith only [heq1, h8_lb]
+        · have h7 : 2 * 3 + 1 = 7 := rfl
+          rw [h7] at heq1
+          have hdvd7 : 7 ∣ 34 := ⟨2 ^ v1, by rw [mul_comm]; exact heq1.symm⟩
+          have hnot7 : ¬ (7 ∣ 34) := by decide
+          exact False.elim (hnot7 hdvd7)
       rw [hv1_1, pow_one] at heq1
       have hy17 : y = 17 := by linarith
       rw [hy17] at heq2; norm_num at heq2
@@ -536,7 +536,7 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
 
 /-- **Unconditional 3-Cycle Exclusion**:
 No odd integer `x ≥ 3` can return to `x` in 3 accelerated Syracuse steps (`syracuseIter 3 x ≠ x`). -/
-theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
+theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (_hx3 : 3 ≤ x) :
     syracuseIter 3 x ≠ x := by
   intro hcyc
   have hy_odd : Odd (syracuseOdd x) := (syracuseOdd_spec x hx).1
