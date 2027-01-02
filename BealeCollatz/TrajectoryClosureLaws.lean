@@ -291,7 +291,7 @@ theorem syracuseIter_affine_general (x L : ℕ) (hx : Odd x) :
 /-- **General `L`-Cycle Diophantine Balance (`L = 1 → ∞`)**:
 Any odd integer `x ≥ 3` returning to `x` in `L ≥ 1` accelerated steps satisfies
 `3 ^ L < 2 ^ cumNu2 x L` and `(2 ^ cumNu2 x L - 3 ^ L) * x = BealeMod6nCycleGate.affineCarry x L`. -/
-theorem cycle_affine_balance_general (x L : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) (hL : 1 ≤ L)
+theorem cycle_affine_balance_general (x L : ℕ) (hx : Odd x) (_hx3 : 3 ≤ x) (hL : 1 ≤ L)
     (hcyc : syracuseIter L x = x) :
     3 ^ L < 2 ^ cumNu2 x L ∧
     (2 ^ cumNu2 x L - 3 ^ L) * x = BealeMod6nCycleGate.affineCarry x L := by
