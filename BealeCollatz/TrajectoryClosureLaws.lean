@@ -432,16 +432,71 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
         _ ≤ 2 ^ (v1 + v2) * 2 ^ v3 := Nat.mul_le_mul_left _ (MultiBlockLinearDrop.two_pow_le_two_pow hv3_ge2)
         _ = 2 ^ (v1 + v2 + v3) := (pow_add 2 (v1 + v2) v3).symm
     have hPx_le : P * x ≤ 27 * x + 9 + P := by linarith
-    have h31x : 31 * x ≤ (P - 1) * x := Nat.mul_le_mul_right x (Nat.le_sub_of_add_le (by linarith))
-    have hsub_eq : (P - 1) * x = P * x - x := by
-      zify [show 1 ≤ P by linarith, show x ≤ P * x by
-        calc x = 1 * x := (one_mul x).symm
-          _ ≤ P * x := Nat.mul_le_mul_right x (by linarith)]
-      ring
-    have hx3_z : (3 : ℤ) ≤ (x : ℤ) := by exact_mod_cast hx3
-    zify [show x ≤ P * x by
-      calc x = 1 * x := (one_mul x).symm
-        _ ≤ P * x := Nat.mul_le_mul_right x (by linarith)] at hPx_le h31x hsub_eq
-    linarith
+    have hx_le8 : x ≤ 8 := by
+      by_contra hgt8
+      have hx9 : 9 ≤ x := Nat.lt_of_not_ge hgt8
+      have h32_sub : 32 * (x - 1) ≤ P * (x - 1) := Nat.mul_le_mul_right (x - 1) hP32
+      have hP_sub : P * (x - 1) = P * x - P := by
+        zify [show 1 ≤ x by linarith, show P ≤ P * x by
+          calc P = P * 1 := (mul_one P).symm
+            _ ≤ P * x := Nat.mul_le_mul_left P (by linarith)]
+        ring
+      have h32_exp : 32 * (x - 1) = 32 * x - 32 := by
+        zify [show 1 ≤ x by linarith]
+        ring
+      zify [show 1 ≤ x by linarith, show 32 ≤ 32 * x by linarith,
+            show P ≤ P * x by
+              calc P = P * 1 := (mul_one P).symm
+                _ ≤ P * x := Nat.mul_le_mul_left P (by linarith)] at h32_sub hP_sub h32_exp hPx_le
+      linarith
+    rcases hx with ⟨k, rfl⟩
+    have hk1 : 1 ≤ k := by linarith
+    have hk3 : k ≤ 3 := by linarith
+    have hv12_le3 : v1 + v2 ≤ 3 := by linarith
+    have hv1_le2 : v1 ≤ 2 := by linarith
+    have hp12_le8 : 2 ^ (v1 + v2) ≤ 8 := by
+      calc 2 ^ (v1 + v2) ≤ 2 ^ 3 := MultiBlockLinearDrop.two_pow_le_two_pow hv12_le3
+        _ = 8 := by norm_num
+    have hp1_le4 : 2 ^ v1 ≤ 4 := by
+      calc 2 ^ v1 ≤ 2 ^ 2 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_le2
+        _ = 4 := by norm_num
+    have hP_le64 : P ≤ 32 := by
+      have : P * (2 * k + 1) ≤ 27 * (2 * k + 1) + 9 + P := hPx_le
+      nlinarith
+    have hP_eq32 : P = 32 := by linarith
+    interval_cases k
+    · norm_num at hcomb hP_eq32
+      rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
+      · have h1 : v1 = 1 := hv1_1.symm
+        rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
+        · have h2 : v2 = 1 := hv2_1.symm
+          rw [h1, h2] at hcomb; norm_num at hcomb
+        · have h2 : v2 = 2 := by linarith
+          rw [h1, h2] at hcomb; norm_num at hcomb
+      · have h1 : v1 = 2 := by linarith
+        have h2 : v2 = 1 := by linarith
+        rw [h1, h2] at hcomb; norm_num at hcomb
+    · norm_num at hcomb hP_eq32
+      rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
+      · have h1 : v1 = 1 := hv1_1.symm
+        rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
+        · have h2 : v2 = 1 := hv2_1.symm
+          rw [h1, h2] at hcomb; norm_num at hcomb
+        · have h2 : v2 = 2 := by linarith
+          rw [h1, h2] at hcomb; norm_num at hcomb
+      · have h1 : v1 = 2 := by linarith
+        have h2 : v2 = 1 := by linarith
+        rw [h1, h2] at hcomb; norm_num at hcomb
+    · norm_num at hcomb hP_eq32
+      rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
+      · have h1 : v1 = 1 := hv1_1.symm
+        rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
+        · have h2 : v2 = 1 := hv2_1.symm
+          rw [h1, h2] at hcomb; norm_num at hcomb
+        · have h2 : v2 = 2 := by linarith
+          rw [h1, h2] at hcomb; norm_num at hcomb
+      · have h1 : v1 = 2 := by linarith
+        have h2 : v2 = 1 := by linarith
+        rw [h1, h2] at hcomb; norm_num at hcomb
 
 end BealeCollatz.TrajectoryClosureLaws
