@@ -336,7 +336,8 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hx with ⟨a, ha⟩
     rcases hy_odd with ⟨b, hb⟩
     rw [ha, hb] at heq1'
-    linarith
+    have hmod : (2 * b + 1) % 2 = (3 * (2 * a + 1) + 1) % 2 := congrArg (· % 2) heq1'
+    simp at hmod
   have hv2_pos : 1 ≤ v2 := by
     by_contra hlt
     have hv0 : v2 = 0 := Nat.eq_zero_of_not_pos hlt
@@ -345,7 +346,8 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hy_odd with ⟨a, ha⟩
     rcases hz_odd with ⟨b, hb⟩
     rw [ha, hb] at heq2'
-    linarith
+    have hmod : (2 * b + 1) % 2 = (3 * (2 * a + 1) + 1) % 2 := congrArg (· % 2) heq2'
+    simp at hmod
   have hv3_pos : 1 ≤ v3 := by
     by_contra hlt
     have hv0 : v3 = 0 := Nat.eq_zero_of_not_pos hlt
@@ -354,7 +356,8 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hz_odd with ⟨a, ha⟩
     rcases hx with ⟨b, hb⟩
     rw [ha, hb] at heq3'
-    linarith
+    have hmod : (2 * b + 1) % 2 = (3 * (2 * a + 1) + 1) % 2 := congrArg (· % 2) heq3'
+    simp at hmod
   have hcomb0 : 2 ^ (v1 + v2 + v3) * x = 27 * x + 9 + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by
     calc 2 ^ (v1 + v2 + v3) * x
         = 2 ^ (v1 + v2) * (2 ^ v3 * x) := by rw [pow_add]; ring
@@ -408,7 +411,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     have hk1 : 1 ≤ k := by linarith
     have hk4 : k ≤ 4 := by linarith
     interval_cases k
-    · norm_num at h2x; linarith
+    · norm_num at h2x; rcases Nat.le_or_gt z 1 with hz1 | hz2 <;> linarith
     · norm_num at h2x
       have hz3 : z = 3 := by linarith
       rw [hz3] at heq2
@@ -416,8 +419,8 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
       rw [hq] at heq2
       have hmod3 : (2 ^ v2 * 3) % 3 = (3 * (2 * q + 1) + 1) % 3 := congrArg (· % 3) heq2
       simp at hmod3
-    · norm_num at h2x; linarith
-    · norm_num at h2x; linarith
+    · norm_num at h2x; rcases Nat.le_or_gt z 4 with hz4 | hz5 <;> linarith
+    · norm_num at h2x; rcases Nat.le_or_gt z 5 with hz5 | hz6 <;> linarith
   · have hv3_ge2 : 2 ≤ v3 := hv3_gt1
     have hP_ge4_0 : 4 * 2 ^ (v1 + v2) ≤ 2 ^ (v1 + v2 + v3) := by
       calc 4 * 2 ^ (v1 + v2) = 2 ^ (v1 + v2) * 2 ^ 2 := by ring
@@ -474,7 +477,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     have hv12_le3 : v1 + v2 ≤ 3 := by linarith
     have hv1_le2 : v1 ≤ 2 := by linarith
     interval_cases k
-    · norm_num at hcomb0 hP_eq32
+    · rw [hP_eq32] at hcomb0; norm_num at hcomb0
       rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
@@ -485,7 +488,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
       · have h1 : v1 = 2 := by linarith
         have h2 : v2 = 1 := by linarith
         rw [h1, h2] at hcomb0; norm_num at hcomb0
-    · norm_num at hcomb0 hP_eq32
+    · rw [hP_eq32] at hcomb0; norm_num at hcomb0
       rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
@@ -496,7 +499,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
       · have h1 : v1 = 2 := by linarith
         have h2 : v2 = 1 := by linarith
         rw [h1, h2] at hcomb0; norm_num at hcomb0
-    · norm_num at hcomb0 hP_eq32
+    · rw [hP_eq32] at hcomb0; norm_num at hcomb0
       rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
