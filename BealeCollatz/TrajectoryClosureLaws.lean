@@ -428,11 +428,13 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
         · have h3 : 2 * 1 + 1 = 3 := rfl
           rw [h3] at heq1
           have hdvd3 : 3 ∣ 34 := ⟨2 ^ v1, by rw [mul_comm]; exact heq1.symm⟩
-          norm_num at hdvd3
+          have hnot3 : ¬ (3 ∣ 34) := by decide
+          exact False.elim (hnot3 hdvd3)
         · have h5 : 2 * 2 + 1 = 5 := rfl
           rw [h5] at heq1
           have hdvd5 : 5 ∣ 34 := ⟨2 ^ v1, by rw [mul_comm]; exact heq1.symm⟩
-          norm_num at hdvd5
+          have hnot5 : ¬ (5 ∣ 34) := by decide
+          exact False.elim (hnot5 hdvd5)
         · rcases le_or_gt v1 2 with hv1_2 | hv1_3
           · have h4_ub : 2 ^ v1 ≤ 4 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_2
             linarith only [heq1, h4_ub]
