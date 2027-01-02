@@ -421,6 +421,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
       have h32x : 32 * x ≤ P * x := Nat.mul_le_mul_right x hP32
       zify [show x ≤ P * x by linarith] at h32x ⊢
       linarith
+    have hx3_z : (3 : ℤ) ≤ (x : ℤ) := by exact_mod_cast hx3
     zify [show x ≤ P * x by linarith] at hPx_le h31x
     linarith
 
