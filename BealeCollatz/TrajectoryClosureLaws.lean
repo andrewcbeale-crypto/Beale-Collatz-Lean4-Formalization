@@ -461,7 +461,8 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
         · exfalso; exact hne5 h5.symm
         · exact h6
       have h64 : 64 ≤ P := by rw [← hP_def]; exact MultiBlockLinearDrop.two_pow_le_two_pow hv_ge6
-      linarith
+      have h64_k : 64 * (2 * k + 1) ≤ P * (2 * k + 1) := Nat.mul_le_mul_right _ h64
+      linarith only [h64, h64_k, hPx_le, hk1]
     have hP_eq32 : P = 32 := by rw [← hP_def, hv_sum5]; norm_num
     have hv12_le3 : v1 + v2 ≤ 3 := by linarith
     have hv1_le2 : v1 ≤ 2 := by linarith
