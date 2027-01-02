@@ -336,8 +336,10 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hx with ⟨a, ha⟩
     rcases hy_odd with ⟨b, hb⟩
     rw [ha, hb] at heq1'
-    have hmod : (2 * b + 1) % 2 = (3 * (2 * a + 1) + 1) % 2 := congrArg (· % 2) heq1'
-    simp at hmod
+    have hmod : (2 * b + 1) % 2 = (6 * a + 4) % 2 := by
+      have : 6 * a + 4 = 3 * (2 * a + 1) + 1 := by ring
+      rw [this, ← heq1']
+    norm_num [Nat.add_mod, Nat.mul_mod] at hmod
   have hv2_pos : 1 ≤ v2 := by
     by_contra hlt
     have hv0 : v2 = 0 := Nat.eq_zero_of_not_pos hlt
@@ -346,8 +348,10 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hy_odd with ⟨a, ha⟩
     rcases hz_odd with ⟨b, hb⟩
     rw [ha, hb] at heq2'
-    have hmod : (2 * b + 1) % 2 = (3 * (2 * a + 1) + 1) % 2 := congrArg (· % 2) heq2'
-    simp at hmod
+    have hmod : (2 * b + 1) % 2 = (6 * a + 4) % 2 := by
+      have : 6 * a + 4 = 3 * (2 * a + 1) + 1 := by ring
+      rw [this, ← heq2']
+    norm_num [Nat.add_mod, Nat.mul_mod] at hmod
   have hv3_pos : 1 ≤ v3 := by
     by_contra hlt
     have hv0 : v3 = 0 := Nat.eq_zero_of_not_pos hlt
@@ -356,8 +360,10 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hz_odd with ⟨a, ha⟩
     rcases hx with ⟨b, hb⟩
     rw [ha, hb] at heq3'
-    have hmod : (2 * b + 1) % 2 = (3 * (2 * a + 1) + 1) % 2 := congrArg (· % 2) heq3'
-    simp at hmod
+    have hmod : (2 * b + 1) % 2 = (6 * a + 4) % 2 := by
+      have : 6 * a + 4 = 3 * (2 * a + 1) + 1 := by ring
+      rw [this, ← heq3']
+    norm_num [Nat.add_mod, Nat.mul_mod] at hmod
   have hcomb0 : 2 ^ (v1 + v2 + v3) * x = 27 * x + 9 + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by
     calc 2 ^ (v1 + v2 + v3) * x
         = 2 ^ (v1 + v2) * (2 ^ v3 * x) := by rw [pow_add]; ring
@@ -388,7 +394,10 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     have hP_split : 2 ^ (v1 + v2 + v3) = 2 * 2 ^ (v1 + v2) := by
       rw [hv3_1, pow_succ']; ring
     generalize hP_def : 2 ^ (v1 + v2 + v3) = P at hcomb0 hv_gt27 hP32_0 hP_split
-    have hP_le : 4 * P ≤ 108 * x + 36 + 5 * P := by linarith
+    have hP_le : 4 * (P * x) ≤ 108 * x + 36 + 5 * P := by
+      have h1 : 4 * 2 ^ v1 ≤ P := by linarith
+      have h2 : 2 * 2 ^ (v1 + v2) = P := by linarith
+      linarith
     have hx_le9 : x ≤ 9 := by
       by_contra hgt9
       have hx10 : 10 ≤ x := Nat.lt_of_not_ge hgt9
@@ -411,16 +420,18 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     have hk1 : 1 ≤ k := by linarith
     have hk4 : k ≤ 4 := by linarith
     interval_cases k
-    · norm_num at h2x; rcases Nat.le_or_gt z 1 with hz1 | hz2 <;> linarith
+    · norm_num at h2x; rcases le_or_gt z 1 with hz1 | hz2 <;> linarith
     · norm_num at h2x
       have hz3 : z = 3 := by linarith
       rw [hz3] at heq2
       rcases hy_odd with ⟨q, hq⟩
       rw [hq] at heq2
-      have hmod3 : (2 ^ v2 * 3) % 3 = (3 * (2 * q + 1) + 1) % 3 := congrArg (· % 3) heq2
-      simp at hmod3
-    · norm_num at h2x; rcases Nat.le_or_gt z 4 with hz4 | hz5 <;> linarith
-    · norm_num at h2x; rcases Nat.le_or_gt z 5 with hz5 | hz6 <;> linarith
+      have hmod3 : (2 ^ v2 * 3) % 3 = (6 * q + 4) % 3 := by
+        have : 6 * q + 4 = 3 * (2 * q + 1) + 1 := by ring
+        rw [this, ← heq2]
+      norm_num [Nat.add_mod, Nat.mul_mod] at hmod3
+    · norm_num at h2x; rcases le_or_gt z 4 with hz4 | hz5 <;> linarith
+    · norm_num at h2x; rcases le_or_gt z 5 with hz5 | hz6 <;> linarith
   · have hv3_ge2 : 2 ≤ v3 := hv3_gt1
     have hP_ge4_0 : 4 * 2 ^ (v1 + v2) ≤ 2 ^ (v1 + v2 + v3) := by
       calc 4 * 2 ^ (v1 + v2) = 2 ^ (v1 + v2) * 2 ^ 2 := by ring
