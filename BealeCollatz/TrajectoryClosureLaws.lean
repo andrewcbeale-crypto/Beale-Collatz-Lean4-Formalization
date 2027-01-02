@@ -452,18 +452,37 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rcases hx with ⟨k, rfl⟩
     have hk1 : 1 ≤ k := by linarith
     have hk3 : k ≤ 3 := by linarith
+    have h2P_le : 2 * P ≤ 2 * k * P := by
+      calc 2 * P = P * 2 := by ring
+        _ ≤ P * (2 * k) := Nat.mul_le_mul_left P (by linarith)
+        _ = 2 * k * P := by ring
+    have hPx_exp : P * (2 * k + 1) = 2 * k * P + P := by ring
+    have hP_ub : P ≤ 27 * k + 18 := by linarith
+    have hP_lt128 : P < 128 := by linarith
+    have hv_le6 : v1 + v2 + v3 ≤ 6 := by
+      by_contra hgt6
+      have hv_ge7 : 7 ≤ v1 + v2 + v3 := Nat.lt_of_not_ge hgt6
+      have h128 : 128 ≤ P := MultiBlockLinearDrop.two_pow_le_two_pow hv_ge7
+      linarith
+    have hv12_le4 : v1 + v2 ≤ 4 := by linarith
+    have hP_eq32 : P = 32 := by
+      rcases eq_or_lt_of_le hv_ge5 with hv5 | hv_gt5
+      · dsimp only [P]; rw [← hv5]; norm_num
+      · exfalso
+        have hv6 : v1 + v2 + v3 = 6 := by linarith
+        have hP64 : P = 64 := by dsimp only [P]; rw [hv6]; norm_num
+        rw [hP64] at hPx_le
+        linarith
+    have hv_sum5 : v1 + v2 + v3 = 5 := by
+      by_contra hne5
+      have hv_ge6 : 6 ≤ v1 + v2 + v3 := by
+        rcases eq_or_lt_of_le hv_ge5 with h5 | h6
+        · exfalso; exact hne5 h5.symm
+        · exact h6
+      have h64 : 64 ≤ P := MultiBlockLinearDrop.two_pow_le_two_pow hv_ge6
+      linarith
     have hv12_le3 : v1 + v2 ≤ 3 := by linarith
     have hv1_le2 : v1 ≤ 2 := by linarith
-    have hp12_le8 : 2 ^ (v1 + v2) ≤ 8 := by
-      calc 2 ^ (v1 + v2) ≤ 2 ^ 3 := MultiBlockLinearDrop.two_pow_le_two_pow hv12_le3
-        _ = 8 := by norm_num
-    have hp1_le4 : 2 ^ v1 ≤ 4 := by
-      calc 2 ^ v1 ≤ 2 ^ 2 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_le2
-        _ = 4 := by norm_num
-    have hP_le64 : P ≤ 32 := by
-      have : P * (2 * k + 1) ≤ 27 * (2 * k + 1) + 9 + P := hPx_le
-      nlinarith
-    have hP_eq32 : P = 32 := by linarith
     interval_cases k
     · norm_num at hcomb hP_eq32
       rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
