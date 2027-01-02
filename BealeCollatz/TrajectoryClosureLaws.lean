@@ -335,6 +335,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rw [hv0, pow_zero, one_mul] at heq1'
     rcases hx with ⟨a, ha⟩
     rcases hy_odd with ⟨b, hb⟩
+    rw [ha, hb] at heq1'
     linarith
   have hv2_pos : 1 ≤ v2 := by
     by_contra hlt
@@ -343,6 +344,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rw [hv0, pow_zero, one_mul] at heq2'
     rcases hy_odd with ⟨a, ha⟩
     rcases hz_odd with ⟨b, hb⟩
+    rw [ha, hb] at heq2'
     linarith
   have hv3_pos : 1 ≤ v3 := by
     by_contra hlt
@@ -351,6 +353,7 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
     rw [hv0, pow_zero, one_mul] at heq3'
     rcases hz_odd with ⟨a, ha⟩
     rcases hx with ⟨b, hb⟩
+    rw [ha, hb] at heq3'
     linarith
   set P := 2 ^ (v1 + v2 + v3)
   have hcomb : P * x = 27 * x + 9 + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by
@@ -385,31 +388,43 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
       dsimp only [P]
       rw [hv3_1, pow_succ']; ring
     have hP_le : 4 * P ≤ 108 * x + 36 + 5 * P := by linarith
-    have h4Px : 4 * (P * x) = 4 * P * x := by ring
-    have hPx_ge : 32 * x ≤ P * x := Nat.mul_le_mul_right x hP32
-    have h5P_le : 5 * P ≤ 5 * (P * x) := by
-      have : P ≤ P * x := Nat.le_mul_of_pos_right P (by linarith)
-      linarith
     have hx_le9 : x ≤ 9 := by
       by_contra hgt9
       have hx10 : 10 ≤ x := Nat.lt_of_not_ge hgt9
-      have h40 : 40 * P ≤ 4 * P * x := by
-        calc 40 * P = P * 40 := by ring
-          _ ≤ P * (4 * x) := Nat.mul_le_mul_left P (by linarith)
-          _ = 4 * P * x := by ring
+      have hmul_32 : 32 * (4 * x - 5) ≤ P * (4 * x - 5) := Nat.mul_le_mul_right (4 * x - 5) hP32
+      have hexp : P * (4 * x - 5) = 4 * (P * x) - 5 * P := by
+        zify [show 5 ≤ 4 * x by linarith, show 5 * P ≤ 4 * (P * x) by
+          have : 40 * P ≤ 4 * (P * x) := by
+            calc 40 * P = P * 40 := by ring
+              _ ≤ P * (4 * x) := Nat.mul_le_mul_left P (by linarith)
+              _ = 4 * (P * x) := by ring
+          linarith]
+        ring
+      have h32_sub : 32 * (4 * x - 5) = 128 * x - 160 := by
+        zify [show 5 ≤ 4 * x by linarith]
+        ring
+      zify [show 5 ≤ 4 * x by linarith, show 160 ≤ 128 * x by linarith,
+            show 5 * P ≤ 4 * (P * x) by
+              have : 40 * P ≤ 4 * (P * x) := by
+                calc 40 * P = P * 40 := by ring
+                  _ ≤ P * (4 * x) := Nat.mul_le_mul_left P (by linarith)
+                  _ = 4 * (P * x) := by ring
+              linarith] at hmul_32 hexp h32_sub hP_le
       linarith
     rcases hx with ⟨k, rfl⟩
     have hk1 : 1 ≤ k := by linarith
     have hk4 : k ≤ 4 := by linarith
     interval_cases k
-    · linarith
-    · have hz3 : z = 3 := by linarith
+    · norm_num at h2x; linarith
+    · norm_num at h2x
+      have hz3 : z = 3 := by linarith
       rw [hz3] at heq2
       rcases hy_odd with ⟨q, hq⟩
+      rw [hq] at heq2
       have hmod3 : (2 ^ v2 * 3) % 3 = (3 * (2 * q + 1) + 1) % 3 := congrArg (· % 3) heq2
       simp at hmod3
-    · linarith
-    · linarith
+    · norm_num at h2x; linarith
+    · norm_num at h2x; linarith
   · have hv3_ge2 : 2 ≤ v3 := hv3_gt1
     have hP_ge4 : 4 * 2 ^ (v1 + v2) ≤ P := by
       dsimp only [P]
@@ -417,12 +432,16 @@ theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
         _ ≤ 2 ^ (v1 + v2) * 2 ^ v3 := Nat.mul_le_mul_left _ (MultiBlockLinearDrop.two_pow_le_two_pow hv3_ge2)
         _ = 2 ^ (v1 + v2 + v3) := (pow_add 2 (v1 + v2) v3).symm
     have hPx_le : P * x ≤ 27 * x + 9 + P := by linarith
-    have h31x : 31 * x ≤ P * x - x := by
-      have h32x : 32 * x ≤ P * x := Nat.mul_le_mul_right x hP32
-      zify [show x ≤ P * x by linarith] at h32x ⊢
-      linarith
+    have h31x : 31 * x ≤ (P - 1) * x := Nat.mul_le_mul_right x (Nat.le_sub_of_add_le (by linarith))
+    have hsub_eq : (P - 1) * x = P * x - x := by
+      zify [show 1 ≤ P by linarith, show x ≤ P * x by
+        calc x = 1 * x := (one_mul x).symm
+          _ ≤ P * x := Nat.mul_le_mul_right x (by linarith)]
+      ring
     have hx3_z : (3 : ℤ) ≤ (x : ℤ) := by exact_mod_cast hx3
-    zify [show x ≤ P * x by linarith] at hPx_le h31x
+    zify [show x ≤ P * x by
+      calc x = 1 * x := (one_mul x).symm
+        _ ≤ P * x := Nat.mul_le_mul_right x (by linarith)] at hPx_le h31x hsub_eq
     linarith
 
 end BealeCollatz.TrajectoryClosureLaws
