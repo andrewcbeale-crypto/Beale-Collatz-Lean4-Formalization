@@ -365,7 +365,7 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
   rcases eq_or_lt_of_le hv3_pos with hv3_eq1 | hv3_gt1
   · have hv3_1 : v3 = 1 := hv3_eq1.symm
     have h2x : 2 * x = 3 * z + 1 := by have h := heq3; rw [hv3_1, pow_one] at h; exact h
-    have hP_split : 2 ^ (v1 + v2 + v3) = 2 * 2 ^ (v1 + v2) := by rw [hv3_1, pow_succ']; ring
+    have hP_split : 2 ^ (v1 + v2 + v3) = 2 * 2 ^ (v1 + v2) := by rw [hv3_1, pow_succ']
     generalize hP_def : 2 ^ (v1 + v2 + v3) = P at hcomb0 hv_gt27 hP32_0 hP_split
     have hP_le : 4 * (P * x) ≤ 108 * x + 36 + 8 * P := by
       have h1 : 2 * 2 ^ v1 ≤ P := by linarith
@@ -488,10 +488,10 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
         · have h2 : v2 = 1 := hv2_1.symm; rw [h1, h2] at hcomb0; norm_num at hcomb0
-        · have h2 : v2 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        · have h2 : v2 = 2 := by omega
           rw [h1, h2] at hcomb0; norm_num at hcomb0
-      · have h1 : v1 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
-        have h2 : v2 = 1 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+      · have h1 : v1 = 2 := by omega
+        have h2 : v2 = 1 := by omega
         rw [h1, h2] at hcomb0; norm_num at hcomb0
     · norm_num at hcomb0 hPx_le
       have hv_sum5 : v1 + v2 + v3 = 5 := by
@@ -508,10 +508,10 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
         · have h2 : v2 = 1 := hv2_1.symm; rw [h1, h2] at hcomb0; norm_num at hcomb0
-        · have h2 : v2 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        · have h2 : v2 = 2 := by omega
           rw [h1, h2] at hcomb0; norm_num at hcomb0
-      · have h1 : v1 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
-        have h2 : v2 = 1 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+      · have h1 : v1 = 2 := by omega
+        have h2 : v2 = 1 := by omega
         rw [h1, h2] at hcomb0; norm_num at hcomb0
     · norm_num at hcomb0 hPx_le
       have hv_sum5 : v1 + v2 + v3 = 5 := by
@@ -528,10 +528,10 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
         · have h2 : v2 = 1 := hv2_1.symm; rw [h1, h2] at hcomb0; norm_num at hcomb0
-        · have h2 : v2 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        · have h2 : v2 = 2 := by omega
           rw [h1, h2] at hcomb0; norm_num at hcomb0
-      · have h1 : v1 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
-        have h2 : v2 = 1 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+      · have h1 : v1 = 2 := by omega
+        have h2 : v2 = 1 := by omega
         rw [h1, h2] at hcomb0; norm_num at hcomb0
 
 /-- **Unconditional 3-Cycle Exclusion**:
