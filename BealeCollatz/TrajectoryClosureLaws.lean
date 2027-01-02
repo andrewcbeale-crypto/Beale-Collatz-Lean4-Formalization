@@ -471,22 +471,31 @@ private lemma no_three_cycle_arith (x y z v1 v2 v3 : ℕ)
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
         · have h2 : v2 = 1 := hv2_1.symm; rw [h1, h2] at hcomb0; norm_num at hcomb0
-        · have h2 : v2 = 2 := by linarith; rw [h1, h2] at hcomb0; norm_num at hcomb0
-      · have h1 : v1 = 2 := by linarith; have h2 : v2 = 1 := by linarith; rw [h1, h2] at hcomb0; norm_num at hcomb0
+        · have h2 : v2 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+          rw [h1, h2] at hcomb0; norm_num at hcomb0
+      · have h1 : v1 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        have h2 : v2 = 1 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        rw [h1, h2] at hcomb0; norm_num at hcomb0
     · rw [hP_eq32] at hcomb0; norm_num at hcomb0
       rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
         · have h2 : v2 = 1 := hv2_1.symm; rw [h1, h2] at hcomb0; norm_num at hcomb0
-        · have h2 : v2 = 2 := by linarith; rw [h1, h2] at hcomb0; norm_num at hcomb0
-      · have h1 : v1 = 2 := by linarith; have h2 : v2 = 1 := by linarith; rw [h1, h2] at hcomb0; norm_num at hcomb0
+        · have h2 : v2 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+          rw [h1, h2] at hcomb0; norm_num at hcomb0
+      · have h1 : v1 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        have h2 : v2 = 1 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        rw [h1, h2] at hcomb0; norm_num at hcomb0
     · rw [hP_eq32] at hcomb0; norm_num at hcomb0
       rcases eq_or_lt_of_le hv1_pos with hv1_1 | hv1_2
       · have h1 : v1 = 1 := hv1_1.symm
         rcases eq_or_lt_of_le hv2_pos with hv2_1 | hv2_2
         · have h2 : v2 = 1 := hv2_1.symm; rw [h1, h2] at hcomb0; norm_num at hcomb0
-        · have h2 : v2 = 2 := by linarith; rw [h1, h2] at hcomb0; norm_num at hcomb0
-      · have h1 : v1 = 2 := by linarith; have h2 : v2 = 1 := by linarith; rw [h1, h2] at hcomb0; norm_num at hcomb0
+        · have h2 : v2 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+          rw [h1, h2] at hcomb0; norm_num at hcomb0
+      · have h1 : v1 = 2 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        have h2 : v2 = 1 := by clear hcomb0 hPx_le hP_ge4_0 hP_def heq1 heq2 heq3; linarith
+        rw [h1, h2] at hcomb0; norm_num at hcomb0
 
 /-- **Unconditional 3-Cycle Exclusion**:
 No odd integer `x ≥ 3` can return to `x` in 3 accelerated Syracuse steps (`syracuseIter 3 x ≠ x`). -/
