@@ -108,6 +108,7 @@ theorem climbing_streak_sink_strict_drop (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m)
   have hy_eq : y = 3 ^ (k - 1) * 2 * m - 1 := by
     have horb := climbing_streak_exact_orbit k m (k - 1) hm (by linarith)
     have hsub : k - (k - 1) = 1 := Nat.sub_sub_self hk
+    dsimp only [y, x]
     rw [horb, hsub, pow_one]
   have hodd_x : Odd x := by
     have hpow2 : 2 ≤ 2 ^ k := by
@@ -121,6 +122,7 @@ theorem climbing_streak_sink_strict_drop (k m : ℕ) (hk : 1 ≤ k) (hm : Odd m)
       have : 1 ≤ 2 ^ (k - 1) := Nat.one_le_two_pow
       nlinarith
     refine ⟨2 ^ (k - 1) * m - 1, ?_⟩
+    dsimp only [x]
     zify [hge_x, hge_half] at hsplit ⊢
     linarith
   have hodd_y : Odd y := odd_syracuseIter (k - 1) x hodd_x
