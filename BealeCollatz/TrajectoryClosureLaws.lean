@@ -280,4 +280,161 @@ theorem no_syracuse_two_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
   have hv1_le_x : 2 ^ v1 ≤ x := by nlinarith
   nlinarith
 
+
+/-- **General `L`-Step Affine Trajectory Law (`L = 0 → ∞`)**:
+For every odd integer `x` and step count `L`,
+`2 ^ cumNu2 x L * syracuseIter L x = 3 ^ L * x + BealeMod6nCycleGate.affineCarry x L`. -/
+theorem syracuseIter_affine_general (x L : ℕ) (hx : Odd x) :
+    2 ^ cumNu2 x L * syracuseIter L x = 3 ^ L * x + BealeMod6nCycleGate.affineCarry x L :=
+  BealeMod6nCycleGate.syracuseIter_affine_formula x L hx
+
+/-- **General `L`-Cycle Diophantine Balance (`L = 1 → ∞`)**:
+Any odd integer `x ≥ 3` returning to `x` in `L ≥ 1` accelerated steps satisfies
+`3 ^ L < 2 ^ cumNu2 x L` and `(2 ^ cumNu2 x L - 3 ^ L) * x = BealeMod6nCycleGate.affineCarry x L`. -/
+theorem cycle_affine_balance_general (x L : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) (hL : 1 ≤ L)
+    (hcyc : syracuseIter L x = x) :
+    3 ^ L < 2 ^ cumNu2 x L ∧
+    (2 ^ cumNu2 x L - 3 ^ L) * x = BealeMod6nCycleGate.affineCarry x L := by
+  have haff := syracuseIter_affine_general x L hx
+  rw [hcyc] at haff
+  have hL1 : L = (L - 1) + 1 := (Nat.sub_add_cancel hL).symm
+  have hC_pos : 1 ≤ BealeMod6nCycleGate.affineCarry x L := by
+    rw [hL1]
+    simp only [BealeMod6nCycleGate.affineCarry]
+    have hpow : 1 ≤ 2 ^ cumNu2 x (L - 1) := Nat.one_le_two_pow
+    linarith
+  have hpow_lt : 3 ^ L < 2 ^ cumNu2 x L := by nlinarith
+  have hle : 3 ^ L ≤ 2 ^ cumNu2 x L := le_of_lt hpow_lt
+  have hbal : (2 ^ cumNu2 x L - 3 ^ L) * x = BealeMod6nCycleGate.affineCarry x L := by
+    zify [hle] at haff ⊢
+    linarith
+  exact ⟨hpow_lt, hbal⟩
+
+/-- **Unconditional 3-Cycle Exclusion**:
+No odd integer `x ≥ 3` can return to `x` in 3 accelerated Syracuse steps (`syracuseIter 3 x ≠ x`). -/
+theorem no_syracuse_three_cycle (x : ℕ) (hx : Odd x) (hx3 : 3 ≤ x) :
+    syracuseIter 3 x ≠ x := by
+  intro hcyc
+  set y := syracuseOdd x
+  set z := syracuseOdd y
+  have hy_odd : Odd y := (syracuseOdd_spec x hx).1
+  have hz_odd : Odd z := (syracuseOdd_spec y hy_odd).1
+  have hz_step : syracuseOdd z = x := hcyc
+  set v1 := nu2 (3 * x + 1)
+  set v2 := nu2 (3 * y + 1)
+  set v3 := nu2 (3 * z + 1)
+  have heq1 : 2 ^ v1 * y = 3 * x + 1 := (syracuseOdd_spec x hx).2
+  have heq2 : 2 ^ v2 * z = 3 * y + 1 := (syracuseOdd_spec y hy_odd).2
+  have heq3 : 2 ^ v3 * x = 3 * z + 1 := by
+    have h := (syracuseOdd_spec z hz_odd).2
+    rwa [hz_step] at h
+  have hv1_pos : 1 ≤ v1 := (syracuseOdd_spec x hx).1 |> fun _ => by
+    by_contra hlt
+    have hv0 : v1 = 0 := Nat.eq_zero_of_not_pos hlt
+    have heq1' := heq1
+    rw [hv0, pow_zero, one_mul] at heq1'
+    rcases hx with ⟨a, ha⟩
+    rcases hy_odd with ⟨b, hb⟩
+    linarith
+  have hv2_pos : 1 ≤ v2 := by
+    by_contra hlt
+    have hv0 : v2 = 0 := Nat.eq_zero_of_not_pos hlt
+    have heq2' := heq2
+    rw [hv0, pow_zero, one_mul] at heq2'
+    rcases hy_odd with ⟨a, ha⟩
+    rcases hz_odd with ⟨b, hb⟩
+    linarith
+  have hv3_pos : 1 ≤ v3 := by
+    by_contra hlt
+    have hv0 : v3 = 0 := Nat.eq_zero_of_not_pos hlt
+    have heq3' := heq3
+    rw [hv0, pow_zero, one_mul] at heq3'
+    rcases hz_odd with ⟨a, ha⟩
+    rcases hx with ⟨b, hb⟩
+    linarith
+  have hcomb : 2 ^ (v1 + v2 + v3) * x = 27 * x + 9 + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by
+    calc 2 ^ (v1 + v2 + v3) * x
+        = 2 ^ (v1 + v2) * (2 ^ v3 * x) := by rw [pow_add]; ring
+      _ = 2 ^ (v1 + v2) * (3 * z + 1) := by rw [heq3]
+      _ = 3 * (2 ^ v1 * (2 ^ v2 * z)) + 2 ^ (v1 + v2) := by rw [pow_add]; ring
+      _ = 3 * (2 ^ v1 * (3 * y + 1)) + 2 ^ (v1 + v2) := by rw [heq2]
+      _ = 9 * (2 ^ v1 * y) + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by ring
+      _ = 9 * (3 * x + 1) + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by rw [heq1]
+      _ = 27 * x + 9 + 3 * 2 ^ v1 + 2 ^ (v1 + v2) := by ring
+  have hp1_pos : 1 ≤ 2 ^ v1 := Nat.one_le_two_pow
+  have hp12_pos : 1 ≤ 2 ^ (v1 + v2) := Nat.one_le_two_pow
+  have hv_gt27 : 27 * x < 2 ^ (v1 + v2 + v3) * x := by linarith
+  have hv_ge5 : 5 ≤ v1 + v2 + v3 := by
+    by_contra hlt
+    have hle4 : v1 + v2 + v3 ≤ 4 := Nat.le_of_lt_succ (Nat.lt_of_not_ge hlt)
+    have hpow_le : 2 ^ (v1 + v2 + v3) ≤ 2 ^ 4 := MultiBlockLinearDrop.two_pow_le_two_pow hle4
+    have h16 : 2 ^ 4 = 16 := by norm_num
+    nlinarith
+  have hpow32 : 32 ≤ 2 ^ (v1 + v2 + v3) := by
+    calc 32 = 2 ^ 5 := by norm_num
+      _ ≤ 2 ^ (v1 + v2 + v3) := MultiBlockLinearDrop.two_pow_le_two_pow hv_ge5
+  have hy_ge1 : 1 ≤ y := (Odd.pos hy_odd).nat_succ_le
+  have hz_ge1 : 1 ≤ z := (Odd.pos hz_odd).nat_succ_le
+  by_cases hv12_le3 : v1 + v2 ≤ 3
+  · have hpow12_le8 : 2 ^ (v1 + v2) ≤ 8 := by
+      calc 2 ^ (v1 + v2) ≤ 2 ^ 3 := MultiBlockLinearDrop.two_pow_le_two_pow hv12_le3
+        _ = 8 := by norm_num
+    have hv1_le2 : v1 ≤ 2 := by linarith
+    have hpow1_le4 : 2 ^ v1 ≤ 4 := by
+      calc 2 ^ v1 ≤ 2 ^ 2 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_le2
+        _ = 4 := by norm_num
+    nlinarith
+  · have hv12_ge4 : 4 ≤ v1 + v2 := Nat.lt_of_not_ge hv12_le3
+    have hpow12_ge16 : 16 ≤ 2 ^ (v1 + v2) := by
+      calc 16 = 2 ^ 4 := by norm_num
+        _ ≤ 2 ^ (v1 + v2) := MultiBlockLinearDrop.two_pow_le_two_pow hv12_ge4
+    have hpow12_bound : 2 ^ (v1 + v2) ≤ 9 * x + 3 + 2 ^ v1 := by
+      have h12_eq : 2 ^ (v1 + v2) * z = 9 * x + 3 + 2 ^ v1 := by
+        calc 2 ^ (v1 + v2) * z = 2 ^ v1 * (2 ^ v2 * z) := by rw [pow_add]; ring
+          _ = 2 ^ v1 * (3 * y + 1) := by rw [heq2]
+          _ = 3 * (2 ^ v1 * y) + 2 ^ v1 := by ring
+          _ = 3 * (3 * x + 1) + 2 ^ v1 := by rw [heq1]
+          _ = 9 * x + 3 + 2 ^ v1 := by ring
+      nlinarith
+    have hpow1_bound : 2 ^ v1 ≤ 3 * x + 1 := by nlinarith
+    have h32_eq : 32 * x ≤ 27 * x + 9 + 3 * (3 * x + 1) + (9 * x + 3 + (3 * x + 1)) := by nlinarith
+    have hx_le3 : x ≤ 3 := by linarith
+    have hx_eq3 : x = 3 := by linarith
+    subst hx_eq3
+    have heq1_3 : 2 ^ v1 * y = 10 := by linarith
+    have hv1_le3 : v1 ≤ 3 := by
+      by_contra hgt3
+      have hge4 : 4 ≤ v1 := Nat.lt_of_not_ge hgt3
+      have h16 : 16 ≤ 2 ^ v1 := by
+        calc 16 = 2 ^ 4 := by norm_num
+          _ ≤ 2 ^ v1 := MultiBlockLinearDrop.two_pow_le_two_pow hge4
+      nlinarith
+    have hpow1_le8 : 2 ^ v1 ≤ 8 := by
+      calc 2 ^ v1 ≤ 2 ^ 3 := MultiBlockLinearDrop.two_pow_le_two_pow hv1_le3
+        _ = 8 := by norm_num
+    have hy_ge2 : 2 ≤ y := by nlinarith
+    have hy_ge3 : 3 ≤ y := by
+      rcases hy_odd with ⟨q, hq⟩
+      have hq1 : 1 ≤ q := by linarith
+      linarith
+    have hpow1_le3 : 2 ^ v1 ≤ 3 := by nlinarith
+    have hv1_eq1 : v1 = 1 := by
+      by_contra hne1
+      have hge2 : 2 ≤ v1 := by
+        rcases eq_or_lt_of_le hv1_pos with h1 | hgt1
+        · exfalso; exact hne1 h1.symm
+        · exact hgt1
+      have h4 : 4 ≤ 2 ^ v1 := by
+        calc 4 = 2 ^ 2 := by norm_num
+          _ ≤ 2 ^ v1 := MultiBlockLinearDrop.two_pow_le_two_pow hge2
+      linarith
+    rw [hv1_eq1, pow_one] at heq1_3
+    have hy5 : y = 5 := by linarith
+    rw [hy5] at heq2
+    have heq2_5 : 2 ^ v2 * z = 16 := by linarith
+    have h12_16 : 2 ^ (v1 + v2) * z = 32 := by
+      rw [hv1_eq1, pow_add, pow_one]
+      linarith
+    nlinarith
+
 end BealeCollatz.TrajectoryClosureLaws
